@@ -1,0 +1,161 @@
+import type { Metadata, Viewport } from "next";
+import { Manrope, Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import "./globals.css";
+import "./brand.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Animations from "@/components/Animations";
+import Analytics from "@/components/Analytics";
+import NavLoader from "@/components/NavLoader";
+import JsonLd from "@/components/JsonLd";
+import { Icon } from "@/components/Icon";
+import { site, whatsappLink } from "@/lib/site";
+
+const display = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+
+const title = "Web Development & Website Design from $100 | WebWorry";
+const description =
+  "Fast, mobile-friendly, SEO-ready websites for small businesses and startups. Professional packages from just $100: fixed price, no hidden fees, and you own it.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: title, template: "%s | WebWorry" },
+  description,
+  applicationName: site.name,
+  keywords: [
+    "web development company",
+    "affordable website design",
+    "$100 website",
+    "software development",
+    "website design for small business usa",
+    "cheap website design",
+    "small business website",
+    "website development company",
+    "responsive web design",
+    "SEO friendly website",
+    "web design for startups",
+    "landing page design",
+    "ecommerce website development",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    locale: "en_US",
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  formatDetection: { telephone: false },
+  category: "technology",
+  alternates: {
+    canonical: "/",
+    languages: { "en-US": "/", "x-default": "/" },
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: "WebWorry guides" }] },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#05060c",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+const globalSchema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${site.url}/#organization`,
+    name: site.name,
+    url: site.url,
+    logo: { "@type": "ImageObject", "@id": `${site.url}/#logo`, url: `${site.url}/logo-mark.png`, contentUrl: `${site.url}/logo-mark.png`, width: 320, height: 320, caption: site.name },
+    image: `${site.url}/opengraph-image`,
+    slogan: site.slogan,
+    email: site.email,
+    telephone: site.telephone,
+    description: site.description,
+    foundingLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressCountry: "PK" } },
+    areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Place", name: "Worldwide" }],
+    knowsAbout: ["Web development", "Website design", "Software development", "Web application development", "E-commerce development", "Website redesign", "Local SEO", "Landing page design", "Next.js", "React"],
+    ...(site.socials.length ? { sameAs: site.socials } : {}),
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: site.email,
+        telephone: site.telephone,
+        availableLanguage: ["English"],
+        areaServed: ["US", "Worldwide"],
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    publisher: { "@id": `${site.url}/#organization` },
+    inLanguage: "en",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "@id": `${site.url}/#catalog`,
+    name: "Website packages",
+    url: `${site.url}/pricing`,
+    itemListElement: [
+      { "@type": "Offer", name: "Starter website (up to 3 pages)", price: "100", priceCurrency: "USD", url: `${site.url}/100-dollar-website` },
+      { "@type": "Offer", name: "Business website (up to 8 pages)", price: "199", priceCurrency: "USD", url: `${site.url}/pricing` },
+      { "@type": "Offer", name: "Growth website (up to 12 pages)", price: "349", priceCurrency: "USD", url: `${site.url}/pricing` },
+    ],
+  },
+];
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Enables scroll-reveal styles only when JS is running, so content is always visible to crawlers & no-JS users. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <JsonLd data={globalSchema} />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <a
+          className="wa-float"
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with WebWorry on WhatsApp"
+        >
+          <Icon name="message" size={26} />
+          <span>Chat with us</span>
+        </a>
+        <Animations />
+        <Analytics />
+        <NavLoader />
+      </body>
+    </html>
+  );
+}
