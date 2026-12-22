@@ -96,7 +96,7 @@ export const guidePosts: Post[] = [
         h: "Where your website fits in",
         p: [
           "Your profile gets you found, and your website helps people decide. It also counts toward prominence, because Google looks at how many websites link to yours. Make sure the name, address and phone number match on both, and give each main service its own page.",
-          "If you don't have a website yet, our Starter package is $100 for up to three pages, with basic on-page SEO built in. If you already have one, run it through our free website checker to see what's holding it back.",
+          "If you don't have a website yet, our Starter package is $100 for up to five pages, with basic on-page SEO built in. If you already have one, run it through our free website checker to see what's holding it back.",
         ],
       },
     ],

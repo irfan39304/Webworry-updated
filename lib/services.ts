@@ -56,7 +56,7 @@ export const services: Service[] = [
     forWho: ["Small businesses needing a professional website", "Startups validating an idea", "Agencies and freelancers needing extra development capacity", "Businesses replacing a slow or outdated site"],
     faqs: [
       { q: "What does a web development company do?", a: "A web development company designs, builds and maintains websites and web applications. That includes front-end design, back-end logic, integrations, performance and technical SEO." },
-      { q: "How much does web development cost?", a: "Our websites start at $100 for a 3-page Starter site, $199 for Business and $349 for Growth. Custom web applications are scoped individually after we understand your requirements." },
+      { q: "How much does web development cost?", a: "Our websites start at $100 for a Starter site of up to 5 pages, $249 for Business and $499 for Growth. Custom web applications are scoped individually after we understand your requirements." },
       { q: "Do you work with US clients?", a: "Yes. The USA is our main market. We're based in Pakistan, work remotely, price in USD and schedule calls around US business hours." },
     ],
     priceNote: "Websites from $100 · custom builds quoted individually",
@@ -96,7 +96,7 @@ export const services: Service[] = [
     tech: ["Responsive CSS", "Accessible components", "Optimized images", "Google Fonts", "Next.js"],
     forWho: ["Local businesses without a website", "Businesses with an outdated design", "Startups needing a credible first site", "Freelancers and creatives"],
     faqs: [
-      { q: "How much does website design cost?", a: "Starter website design starts at $100 for up to 3 pages. Larger designs with more pages and features are priced in our Business ($199) and Growth ($349) packages." },
+      { q: "How much does website design cost?", a: "Starter website design starts at $100 for up to 5 pages. Larger designs with more pages and features are priced in our Business ($249) and Growth ($499) packages." },
       { q: "Can I choose a design?", a: "Yes. Browse our design gallery, pick the direction you like, and we'll customize it with your logo, colors, content and photos." },
       { q: "Will my website work on mobile?", a: "Always. Every site is designed mobile-first and tested across screen sizes." },
     ],
@@ -218,7 +218,7 @@ export const services: Service[] = [
     tech: ["Next.js", "Stripe", "PayPal", "Shopify & WooCommerce options", "Image optimization"],
     forWho: ["Boutiques and product brands", "Makers and craft sellers", "Local shops going online", "Businesses leaving marketplaces"],
     faqs: [
-      { q: "Is e-commerce included in the $100 package?", a: "No. The Starter package is for up to three information pages. Online stores are scoped individually based on products and features." },
+      { q: "Is e-commerce included in the $100 package?", a: "No. The Starter package is for up to five information pages. Online stores are scoped individually based on products and features." },
       { q: "Which platforms do you use?", a: "We recommend what fits your products and budget, which may be a hosted platform or a custom build, and confirm details in your quote." },
     ],
     priceNote: "Quoted individually",
@@ -259,7 +259,7 @@ export const services: Service[] = [
     forWho: ["Businesses with a dated website", "Sites that aren't mobile-friendly", "Websites with slow load times", "Brands that have rebranded"],
     faqs: [
       { q: "Will I lose my Google rankings in a redesign?", a: "We plan the migration carefully with URL mapping and 301 redirects to minimize ranking risk." },
-      { q: "How much does a redesign cost?", a: "Redesigns follow our package pricing based on the number of pages (from $100 for up to 3 pages), with scope confirmed in writing." },
+      { q: "How much does a redesign cost?", a: "Redesigns follow our package pricing based on the number of pages (from $100 for up to 5 pages), with scope confirmed in writing." },
     ],
     priceNote: "From $100",
     keywords: ["website redesign services", "website redesign cost", "modernize old website", "small business website redesign"],

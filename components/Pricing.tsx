@@ -51,9 +51,19 @@ export default function Pricing({ id = "pricing", heading = true }: { id?: strin
           ))}
         </div>
 
+        <div className="price-big" data-reveal>
+          <div>
+            <h3>Need more than {packages[2].maxPages} pages?</h3>
+            <p>Big websites, online stores and custom software get their own quote, with one fixed price in writing.</p>
+          </div>
+          <a className="btn btn-ghost btn-lg" href="#contact" data-plan="custom">
+            Get a custom quote <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+
         <p className="fine" data-reveal>
-          Starting prices. Final scope, content, integrations, domain and hosting requirements are confirmed in your
-          written quote before work begins.
+          Starting prices. You pay for your domain and hosting separately. Final scope, content and integrations are
+          confirmed in your written quote before work begins.
         </p>
       </div>
     </section>

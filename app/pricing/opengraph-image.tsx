@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ eyebrow: "Website pricing", title: "Clear prices. No hidden fees.", sub: "Starter $100 · Business $199 · Growth $349"});
+  return ogImage({ eyebrow: "Website pricing", title: "Clear prices. No hidden fees.", sub: "Starter $100 · Business $249 · Growth $499"});
 }

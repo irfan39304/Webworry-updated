@@ -25,7 +25,7 @@ export type Industry = {
   keywords: string[];
 };
 
-const PRICE_LINE = `Our Starter site is $100 for up to 3 pages, Business is $199 for up to 8 and Growth is $349 for up to 12. Domain and hosting are separate: ${runningCostsText}.`;
+const PRICE_LINE = `Our Starter site is $100 for up to 5 pages, Business is $249 for up to 12 and Growth is $499 for up to 30. Domain and hosting are separate: ${runningCostsText}.`;
 
 export const industries: Industry[] = [
   {
@@ -66,7 +66,7 @@ export const industries: Industry[] = [
       "Links to your reviews and social pages",
     ],
     faqs: [
-      { q: "How much does a restaurant website cost?", a: "With us, $100 for a 3-page site (home, menu, contact) or $199 if you want separate pages for events, catering or private dining. Domain and hosting are extra. Online ordering is quoted on its own." },
+      { q: "How much does a restaurant website cost?", a: "With us, $100 for up to 5 pages (such as home, menu, about, gallery and contact) or $249 if you want separate pages for events, catering or private dining. Domain and hosting are extra. Online ordering is quoted on its own." },
       { q: "Can you put my menu online instead of a PDF?", a: "Yes, and we recommend it. We type your menu into a proper web page with sections and prices. It's faster for customers and Google can read it." },
       { q: "Can customers book a table on the website?", a: "We can link a button to the booking tool you already use (OpenTable, Resy, SevenRooms and others) or to WhatsApp or a phone call. A custom booking system is quoted separately." },
       { q: "Can I change my menu or hours myself?", a: "Small changes like prices and hours are easy to send to us, and the Business and Growth packages can include simple editing. Tell us how often your menu changes and we'll suggest the best setup." },
@@ -112,7 +112,7 @@ export const industries: Industry[] = [
       "Built for visitors coming from Instagram",
     ],
     faqs: [
-      { q: "How much does a salon website cost?", a: "$100 for a 3-page site (home, services and prices, book), or $199 if you want a full gallery and team pages. Domain and hosting are extra." },
+      { q: "How much does a salon website cost?", a: "$100 for up to 5 pages (such as home, services and prices, team, gallery and booking), or $249 if you want a page for each service and stylist. Domain and hosting are extra." },
       { q: "Will it work with my booking app?", a: "Yes. We link your booking buttons to Square, Fresha, Vagaro, Booksy, GlossGenius or whatever you already use, so nothing changes for your front desk." },
       { q: "Can I show before-and-after photos?", a: "Yes, in a fast gallery. Just make sure your clients have agreed to their photos being used." },
       { q: "Do I need a website if I'm busy on Instagram?", a: "Instagram finds people who already follow you. A website gets you found on Google and Maps by people searching \"hair salon near me\", which Instagram can't do." },
@@ -158,7 +158,7 @@ export const industries: Industry[] = [
       "WhatsApp inquiry button",
     ],
     faqs: [
-      { q: "How much does a plumber website cost?", a: "$100 for a 3-page site (home, services, contact), $199 if you want separate pages for each service and area you cover. Domain and hosting are extra." },
+      { q: "How much does a plumber website cost?", a: "$100 for up to 5 pages (such as home, services, about, reviews and contact), $249 if you want separate pages for each service and area you cover. Domain and hosting are extra." },
       { q: "Will my website help me show up on Google Maps?", a: "It helps. We add your services, towns, phone and address in a way Google understands, which supports your Google Business Profile. Reviews and your profile matter a lot for the map results too." },
       { q: "Can you make pages for each town I cover?", a: "Yes. Business and Growth packages have room for service-area pages, and we write each one around that area so they aren't copies of each other." },
       { q: "Can I show my license and insurance?", a: "Yes, and you should. We put them near the top where nervous homeowners will see them." },
@@ -204,7 +204,7 @@ export const industries: Industry[] = [
       "Tap-to-call and WhatsApp buttons",
     ],
     faqs: [
-      { q: "How much does a realtor website cost?", a: "$100 for a 3-page site, $199 or $349 if you want neighborhood guides and more listing pages. No monthly platform fee from us. Domain and hosting are extra." },
+      { q: "How much does a realtor website cost?", a: "$100 for up to 5 pages, $249 or $499 if you want neighborhood guides and more listing pages. No monthly platform fee from us. Domain and hosting are extra." },
       { q: "Can you connect MLS or IDX listings?", a: "Yes, as a custom add-on. It depends on your MLS and IDX provider, so we quote it after checking what you have access to. Starter sites show featured listings you send us." },
       { q: "Can I add new listings myself?", a: "On Business and Growth we can set up simple listing editing. Otherwise send us the details and we'll add them." },
       { q: "Will it work alongside my brokerage site?", a: "Yes. Many agents keep their brokerage profile and use their own site for their personal brand and direct leads. Check your brokerage's branding rules first." },
@@ -249,7 +249,7 @@ export const industries: Industry[] = [
       "Fast pages that work well on phones",
     ],
     faqs: [
-      { q: "How much does a gym website cost?", a: "$100 for a 3-page site, $199 if you want separate pages for classes, coaches and memberships. Domain and hosting are extra." },
+      { q: "How much does a gym website cost?", a: "$100 for up to 5 pages, $249 if you want separate pages for classes, coaches and memberships. Domain and hosting are extra." },
       { q: "Can I show my class schedule?", a: "Yes. We can build a clear weekly timetable page, or link to Mindbody, Glofox, PushPress or whatever booking software you use." },
       { q: "Does this work for personal trainers?", a: "Yes. For a solo trainer we usually build a simple site with your story, packages, results and a consultation form." },
       { q: "Can I add a free-trial form?", a: "Yes. It's included and we design it to be short, so more people fill it in." },
@@ -294,7 +294,7 @@ export const industries: Industry[] = [
       "Fast, simple mobile pages",
     ],
     faqs: [
-      { q: "How much does a dental website cost?", a: "$100 for a 3-page site, $199 or $349 if you want a page for each treatment. Domain and hosting are extra. Online booking and patient portals are quoted separately." },
+      { q: "How much does a dental website cost?", a: "$100 for up to 5 pages, $249 or $499 if you want a page for each treatment. Domain and hosting are extra. Online booking and patient portals are quoted separately." },
       { q: "Does the website store patient information?", a: "No. Our standard forms send a short request to your email and are not a patient records system, so don't ask for medical details in them. If you need HIPAA-compliant forms or a patient portal, we'll scope that with a suitable provider." },
       { q: "Can you link my online booking system?", a: "Yes. We can link buttons to tools like NexHealth, Zocdoc or your practice software's booking page." },
       { q: "Who writes the medical content?", a: "We structure and edit it, but clinical claims must come from or be approved by you as the qualified professional." },
@@ -339,7 +339,7 @@ export const industries: Industry[] = [
       "Links to Instagram and client reviews",
     ],
     faqs: [
-      { q: "How much does a photography website cost?", a: "$100 for a 3-page portfolio, $199 if you want separate galleries for each kind of shoot. Domain and hosting are extra, and there's no monthly portfolio-platform fee from us." },
+      { q: "How much does a photography website cost?", a: "$100 for a portfolio of up to 5 pages, $249 if you want separate galleries for each kind of shoot. Domain and hosting are extra, and there's no monthly portfolio-platform fee from us." },
       { q: "Will my photos look sharp but still load fast?", a: "Yes. We resize and compress each image for the screen it's shown on and use modern formats, so quality stays high and pages stay quick." },
       { q: "Can I add new work later?", a: "Yes. Send it to us, or on Business and Growth we can set up simple gallery editing." },
       { q: "Is this only for photographers?", a: "No. It suits videographers, designers, illustrators, makeup artists and any creative whose work sells itself." },
@@ -384,7 +384,7 @@ export const industries: Industry[] = [
       "Fast, optimized product images",
     ],
     faqs: [
-      { q: "Is an online store included in the $100 package?", a: "No. The $100 Starter is for up to 3 information pages. Stores get a fixed quote based on product count, payments and features, so you know the full price before we start." },
+      { q: "Is an online store included in the $100 package?", a: "No. The $100 Starter is for up to 5 information pages. Stores get a fixed quote based on product count, payments and features, so you know the full price before we start." },
       { q: "Do you build on Shopify?", a: "Often, yes. For most small shops Shopify or a similar hosted platform is the simplest choice. For unusual needs we can build something custom. We'll recommend one in your quote." },
       { q: "Can you add my products for me?", a: "Yes. Send a spreadsheet and photos and we'll set them up. Larger catalogs are priced into the quote." },
       { q: "What will I pay each month?", a: "Mainly your store platform plan and payment processing fees. We list the likely running costs in your quote." },
@@ -429,7 +429,7 @@ export const industries: Industry[] = [
       "Social sharing preview images",
     ],
     faqs: [
-      { q: "How much does a startup landing page cost?", a: "$100 for a landing page or up to 3 pages. If you also need pricing, docs or a blog, the $199 and $349 packages cover more pages." },
+      { q: "How much does a startup landing page cost?", a: "$100 for a landing page or up to 5 pages. If you also need pricing, docs or a blog, the $249 and $499 packages cover more pages." },
       { q: "Can it grow into a full website later?", a: "Yes. We build on the same modern stack as larger sites, so adding pages later doesn't mean starting again." },
       { q: "Can you connect my email or CRM tool?", a: "Usually, yes. Mailchimp, ConvertKit, HubSpot and most form tools connect easily. We confirm it in your quote." },
       { q: "How fast can it go live?", a: "Often within a week of getting your copy and logo. Tell us your launch date." },
@@ -474,7 +474,7 @@ export const industries: Industry[] = [
       "Local and service SEO structure",
     ],
     faqs: [
-      { q: "How much does a law firm website cost?", a: "$100 for a 3-page site, $199 or $349 if you want a page for each practice area plus articles. Domain and hosting are extra." },
+      { q: "How much does a law firm website cost?", a: "$100 for up to 5 pages, $249 or $499 if you want a page for each practice area plus articles. Domain and hosting are extra." },
       { q: "Can the site include articles or a blog?", a: "Yes. Business and Growth have room for it, and it's one of the best ways for firms to get found for specific questions." },
       { q: "Do you write the legal or financial content?", a: "We structure and edit it for clarity, but anything regulated must be written or approved by you." },
       { q: "Does this suit coaches and consultants too?", a: "Yes. Any business that sells expertise works the same way: explain clearly, show credentials, offer an easy first call." },

@@ -57,7 +57,7 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
 
   const faqs = [
     { q: `Can I customize the ${ds.name} design?`, a: "Yes. We adapt colors, fonts, imagery and wording to your brand, so the finished website is unique to your business." },
-    { q: `Is the ${ds.name} design included in the $100 package?`, a: `Yes. You can choose it for the Starter package (up to 3 pages). ${ds.name} works best for: ${ds.bestFor}` },
+    { q: `Is the ${ds.name} design included in the $100 package?`, a: `Yes. You can choose it for the Starter package (up to 5 pages). ${ds.name} works best for: ${ds.bestFor}` },
     ...(designGuides[ds.slug] ? [designGuides[ds.slug].faq] : []),
     { q: "What if I want something different?", a: "Mix it with sections from other themes, or ask for a fully custom design made from scratch. A custom Starter website also starts at $100, and bigger custom projects get a fixed quote first." },
   ];
@@ -167,7 +167,7 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
                 ))}
               </dd>
               <dt>Starting price</dt>
-              <dd><b>$100</b> (Starter, up to 3 pages)</dd>
+              <dd><b>$100</b> (Starter, up to 5 pages)</dd>
             </dl>
             <a className="btn btn-ghost spec-custom" href="#contact" data-design="custom" data-plan="starter">
               Prefer something original? Go custom <Icon name="sparkles" size={16} />

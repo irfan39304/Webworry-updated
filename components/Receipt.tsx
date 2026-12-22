@@ -7,7 +7,7 @@ const range = ([lo, hi]: readonly [number, number]) => `$${lo}–$${hi}`;
 /** The whole cost on one till receipt, including the parts that are paid to other companies. */
 export default function Receipt() {
   const rows: [string, string, string][] = [
-    ["Starter website", "Up to 3 pages, paid to WebWorry once", `from $${site.startingPrice}`],
+    ["Starter website", "Up to 5 pages, paid to WebWorry once", `from $${site.startingPrice}`],
     ["Domain name", "yourbusiness.com, paid to the registrar", `about ${range(runningCosts.domain)}`],
     ["Hosting, first year", "Keeps the site online, paid to the host", `about ${range(runningCosts.hostingFirstYear)}`],
     ["WebWorry monthly fee", "There isn't one", "$0"],

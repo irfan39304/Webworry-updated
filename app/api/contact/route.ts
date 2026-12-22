@@ -15,8 +15,8 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
 
 const planNames: Record<string, string> = {
   starter: "Starter ($100)",
-  business: "Business ($199)",
-  growth: "Growth ($349)",
+  business: "Business ($249)",
+  growth: "Growth ($499)",
   custom: "Custom project (quote)",
   "not-sure": "Not sure yet",
 };

@@ -25,7 +25,7 @@ export type Competitor = {
 };
 
 const us = {
-  cost: "$100 one-time (Starter, up to 3 pages). Business $199, Growth $349. You pay for your domain and hosting separately.",
+  cost: "$100 one-time (Starter, up to 5 pages). Business $249, Growth $499. You pay for your domain and hosting separately.",
   who: "We design and build it for you",
   time: "Typically 5–7 days, with little of your time needed",
   design: "Designed for your business from a premium theme or from scratch",

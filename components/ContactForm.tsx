@@ -199,8 +199,8 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
               Package
               <select name="plan" defaultValue="starter" onChange={syncPicks}>
                 <option value="starter">Starter, from $100</option>
-                <option value="business">Business, from $199</option>
-                <option value="growth">Growth, from $349</option>
+                <option value="business">Business, from $249</option>
+                <option value="growth">Growth, from $499</option>
                 <option value="custom">Custom project, fixed quote</option>
                 <option value="not-sure">Not sure yet</option>
               </select>

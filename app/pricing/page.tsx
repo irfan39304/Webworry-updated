@@ -17,7 +17,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Website Design Pricing — Packages from $100",
   description:
-    "Transparent website design pricing: Starter $100 (3 pages), Business $199 (8 pages), Growth $349 (12 pages). Fixed-price quotes, no hidden fees.",
+    "Transparent website design pricing: Starter $100 (up to 5 pages), Business $249 (up to 12), Growth $499 (up to 30), custom quotes for bigger sites.",
   path: "/pricing",
   keywords: ["website design pricing", "website packages", "cheap website packages", "how much does a website cost"],
 });
@@ -51,7 +51,7 @@ export default function PricingPage() {
             Website packages from <span className="hl">$100.</span>
           </>
         }
-        sub="Three clear packages with the scope written down before you pay. Start small, upgrade whenever your business is ready."
+        sub="Three clear packages, and a custom quote for anything bigger. Start small, upgrade whenever your business is ready."
         visual={<HeroDevices design="shoply" phone="brightside" sticker={{ small: "from", big: "$100" }} chips={[{ icon: "check", text: "Fixed price" },{ icon: "shield", text: "You own it" },{ icon: "zap", text: "5–7 day launch" }]} />}
       />
       <Pricing id="pricing" />

@@ -18,7 +18,10 @@ const features: { id: string; label: string; icon: IconName; tier: Tier; note: s
   { id: "app", label: "Web app / custom software", icon: "code", tier: 3, note: "Quoted individually" },
 ];
 
-const pageTier = (n: number): Tier => (n <= 3 ? 0 : n <= 8 ? 1 : n <= 12 ? 2 : 3);
+const [starterMax, businessMax, growthMax] = packages.map((p) => p.maxPages);
+const SLIDER_MAX = growthMax + 5; // the end of the slider means "bigger than Growth", a custom quote
+const pageTier = (n: number): Tier => (n <= starterMax ? 0 : n <= businessMax ? 1 : n <= growthMax ? 2 : 3);
+const pos = (n: number) => `${((n - 1) / (SLIDER_MAX - 1)) * 100}%`;
 
 function useAnimatedNumber(value: number) {
   const [shown, setShown] = useState(value);
@@ -59,7 +62,7 @@ export default function PriceBuilder() {
   }. Recommended: ${pkg ? `${pkg.name} ($${pkg.price})` : "custom quote"}. Can you confirm the quote?`;
 
   const chosen = features.filter((f) => picked.includes(f.id)).map((f) => f.label);
-  const brief = `I'd like a website with ${pages}${pages > 12 ? "+" : ""} page${pages > 1 ? "s" : ""}${chosen.length ? `, including: ${chosen.join(", ")}` : ""}.\n\nAbout my business: `;
+  const brief = `I'd like a website with ${pages}${pages > growthMax ? "+" : ""} page${pages > 1 ? "s" : ""}${chosen.length ? `, including: ${chosen.join(", ")}` : ""}.\n\nAbout my business: `;
 
   return (
     <section className="sec pb-sec" id="builder" aria-labelledby="builder-title">
@@ -78,7 +81,7 @@ export default function PriceBuilder() {
                 <label htmlFor="pb-pages">How many pages?</label>
                 <output htmlFor="pb-pages" className="pb-pages-out">
                   {pages}
-                  {pages > 12 ? "+" : ""} page{pages > 1 ? "s" : ""}
+                  {pages > growthMax ? "+" : ""} page{pages > 1 ? "s" : ""}
                 </output>
               </div>
               <input
@@ -86,13 +89,16 @@ export default function PriceBuilder() {
                 className="pb-range"
                 type="range"
                 min={1}
-                max={15}
+                max={SLIDER_MAX}
                 value={pages}
                 onChange={(e) => setPages(Number(e.target.value))}
-                style={{ "--p": `${((pages - 1) / 14) * 100}%` } as React.CSSProperties}
+                style={{ "--p": pos(pages) } as React.CSSProperties}
               />
               <div className="pb-ticks" aria-hidden="true">
-                <span>1</span><span>3</span><span>8</span><span>12</span><span>15+</span>
+                {[1, starterMax, businessMax, growthMax].map((n) => (
+                  <span key={n} style={{ left: pos(n) }}>{n}</span>
+                ))}
+                <span>{SLIDER_MAX}+</span>
               </div>
             </div>
 

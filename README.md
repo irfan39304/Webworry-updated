@@ -38,7 +38,7 @@ GitHub runs the same checks on every pull request (`.github/workflows/ci.yml`).
 
 ## Edit content (no component changes needed)
 - `lib/site.ts` — email, WhatsApp, reply time, turnaround
-- `lib/content.ts` — packages & prices, FAQs, trust points, promise, **testimonials**
+- `lib/content.ts` — packages, prices and page limits (`packages`), FAQs, trust points, promise, **testimonials**
 - `lib/designs.ts` — add or edit selectable designs (colours, copy, layout, artwork style)
 - `lib/services.ts`, `lib/industries.ts`, `lib/posts*.ts` — page content; adding an entry creates the page, sitemap entry and links
 - `lib/links.ts` — internal-linking rules

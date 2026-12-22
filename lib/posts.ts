@@ -39,7 +39,7 @@ const basePosts: Post[] = [
         p: [
           "A small business website can cost anything from almost nothing (if you build it yourself) to $10,000 or more (if a full-service agency builds it). That range is so wide because \"a website\" can mean a simple three-page site that explains what you do, or a custom platform with online payments, bookings and customer accounts.",
           "For most small businesses in the US, the honest answer looks like this: a DIY builder costs roughly $4 to $40 a month plus your own time, a freelancer typically charges about $300 to $3,000, and agencies usually start around $2,500 and go well past $10,000. These are typical published ranges, and every provider prices differently.",
-          "At WebWorry, a professional Starter website is $100 for up to three pages, with Business ($199) and Growth ($349) packages for bigger sites. The rest of this guide explains what drives those numbers, so you can compare any quote fairly, including ours.",
+          "At WebWorry, a professional Starter website is $100 for up to five pages, with Business ($249) and Growth ($499) packages for bigger sites. The rest of this guide explains what drives those numbers, so you can compare any quote fairly, including ours.",
         ],
       },
       {
@@ -81,7 +81,7 @@ const basePosts: Post[] = [
         h: "Option 4: Small studios with fixed packages",
         p: [
           "Small studios like WebWorry sit between freelancers and agencies. A small team designs and builds the site, but the scope is packaged so the price can be fixed and low. You talk directly to the people building your site, without account managers in between.",
-          "The trade-off is focus. A $100 Starter site is deliberately simple: up to three pages, a contact form and strong basics. It is not a 40-page custom platform, and a good studio will tell you that upfront.",
+          "The trade-off is focus. A $100 Starter site is deliberately simple: up to five pages, a contact form and strong basics. It is not a 40-page custom platform, and a good studio will tell you that upfront.",
         ],
       },
       {
@@ -161,7 +161,7 @@ const basePosts: Post[] = [
         h: "Exactly what's included in the $100 Starter",
         p: ["Here is everything in the Starter package:"],
         list: [
-          "Up to three pages, for example Home, Services and Contact",
+          "Up to five pages, for example Home, About, Services, Gallery and Contact",
           "Your choice of one of our premium themes, or a simple custom design",
           "Your logo, colors, words and photos added for you",
           "Mobile-friendly, responsive layout tested on phones, tablets and desktops",
@@ -179,7 +179,7 @@ const basePosts: Post[] = [
         ],
         list: [
           "Your domain name and hosting (you own these in your own name)",
-          "Extra pages beyond three",
+          "Extra pages beyond five",
           "Online stores, booking systems, memberships and other custom features",
           "Writing all of your website copy from scratch",
           "Additional revision rounds beyond the one included",
@@ -189,7 +189,7 @@ const basePosts: Post[] = [
         h: "How a $100 website compares with the alternatives",
         p: [
           "A DIY builder may cost less upfront, but you do all the work and pay a subscription every month. A freelancer or agency will usually charge hundreds or thousands of dollars for a similar small site. The $100 Starter sits in between: professional work at a price a new business can say yes to today.",
-          "The honest trade-off is scope. If you need a large site, complex features or a fully bespoke brand on day one, the Business ($199), Growth ($349) or a custom quote will fit better.",
+          "The honest trade-off is scope. If you need a large site, complex features or a fully bespoke brand on day one, the Business ($249), Growth ($499) or a custom quote will fit better.",
         ],
       },
       {
@@ -512,7 +512,7 @@ const basePosts: Post[] = [
       {
         h: "What it costs",
         p: [
-          "A website doesn't have to be expensive. DIY builders charge a monthly fee and take your time; freelancers and agencies typically charge hundreds to thousands of dollars. With WebWorry, a professional three-page Starter site is $100, and you own it.",
+          "A website doesn't have to be expensive. DIY builders charge a monthly fee and take your time; freelancers and agencies typically charge hundreds to thousands of dollars. With WebWorry, a professional Starter site of up to five pages is $100, and you own it.",
           "Start small, see what your customers ask about, and grow the site as your business grows.",
         ],
       },

@@ -24,7 +24,7 @@ const homeSchema = [
     description: site.description,
     email: site.email,
     telephone: site.telephone,
-    priceRange: "$100 - $349+",
+    priceRange: "$100 - $499+",
     areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Place", name: "Worldwide" }],
     provider: { "@id": `${site.url}/#organization` },
     serviceType: services.map((s) => s.name),

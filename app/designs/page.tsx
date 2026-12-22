@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMeta({
 const faqs = [
   { q: "Do I have to pick one of your themes?", a: "No. Themes are a fast starting point, not a limit. You can choose a theme, mix sections from several, or ask for a completely custom design made from scratch." },
   { q: "How does a custom design work?", a: "Send us websites you like, a Pinterest board, your logo or a rough sketch. We design an original layout around your brand, share it with you for feedback, then build it. You get a fixed price before any work starts." },
-  { q: "Is a custom design also $100?", a: "A custom Starter website (up to 3 pages) starts at $100, the same as a theme. Bigger custom projects with more pages or features get a fixed quote first." },
+  { q: "Is a custom design also $100?", a: "A custom Starter website (up to 5 pages) starts at $100, the same as a theme. Bigger custom projects with more pages or features get a fixed quote first." },
   { q: "Can I change a theme's colors, fonts and photos?", a: "Yes. Every theme is fully tailored: your colors, fonts, words, logo and photos. Nobody will know it started as a theme." },
   { q: "What are the photos in the previews?", a: "Previews use sample brands and licensed stock photos so you can see the feel of each theme. Your site uses your own content, your own photos, or licensed images we pick with you." },
 ];

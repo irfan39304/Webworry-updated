@@ -6,6 +6,8 @@ export type Pkg = {
   id: "starter" | "business" | "growth";
   name: string;
   price: number;
+  /** most pages this package covers; the price calculator and page text read it from here */
+  maxPages: number;
   label: string;
   blurb: string;
   features: string[];
@@ -19,10 +21,11 @@ export const packages: Pkg[] = [
     id: "starter",
     name: "Starter",
     price: 100,
+    maxPages: 5,
     label: "Start here",
     blurb: "A clean, credible website that gets your business online and easy to find.",
     features: [
-      "Up to 3 pages (Home, Services, Contact)",
+      "Up to 5 pages (for example Home, About, Services, Gallery, Contact)",
       "Pick any of our ready-made themes",
       "Mobile-friendly responsive design",
       "Contact form + WhatsApp button",
@@ -35,11 +38,12 @@ export const packages: Pkg[] = [
   {
     id: "business",
     name: "Business",
-    price: 199,
+    price: 249,
+    maxPages: 12,
     label: "More room to grow",
     blurb: "A fuller online presence for businesses that want to look established and rank.",
     features: [
-      "Up to 8 pages",
+      "Up to 12 pages",
       "Tailored page layouts & animations",
       "Maps, gallery & social integrations",
       "SEO foundations (sitemap, metadata, schema)",
@@ -53,11 +57,12 @@ export const packages: Pkg[] = [
   {
     id: "growth",
     name: "Growth",
-    price: 349,
+    price: 499,
+    maxPages: 30,
     label: "Go bigger",
     blurb: "For brands that need more pages, more features and a performance-focused build.",
     features: [
-      "Up to 12 pages",
+      "Up to 30 pages",
       "Advanced sections & custom features",
       "Expanded functionality & integrations",
       "Performance-focused build",
@@ -131,11 +136,11 @@ export const visibleTestimonials: Testimonial[] = testimonials.length ? testimon
 export const faqs: { q: string; a: string }[] = [
   {
     q: "How much does a website cost with WebWorry?",
-    a: "Our website packages start at $100 for the Starter package (up to 3 pages), $199 for Business (up to 8 pages) and $349 for Growth (up to 12 pages). You pay for your domain and hosting separately. Final scope, content and integrations are confirmed in a written quote before any work begins.",
+    a: "Our website packages start at $100 for the Starter package (up to 5 pages), $249 for Business (up to 12 pages) and $499 for Growth (up to 30 pages). Bigger projects get a custom quote. You pay for your domain and hosting separately. Final scope, content and integrations are confirmed in a written quote before any work begins.",
   },
   {
     q: "Is a $100 website really professional?",
-    a: "Yes. The Starter package is deliberately focused: a clean, responsive, fast-loading 3-page site built from one of our ready-made themes, with a contact form, WhatsApp button and basic on-page SEO. We keep the price low by keeping the scope tight and the process efficient, not by cutting corners on quality.",
+    a: "Yes. The Starter package is deliberately focused: a clean, responsive, fast-loading site of up to 5 pages built from one of our ready-made themes, with a contact form, WhatsApp button and basic on-page SEO. We keep the price low by keeping the scope tight and the process efficient, not by cutting corners on quality.",
   },
   {
     q: "How does WebWorry compare with Wix, a freelancer or an agency?",
@@ -151,7 +156,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What is included in the $100 Starter website?",
-    a: "Up to three pages (for example Home, Services and Contact), your choice of our ready-made themes, mobile-friendly responsive design, a contact form with a WhatsApp button, basic on-page SEO (titles, meta descriptions and headings), a fast-loading SSL-ready build and one revision round.",
+    a: "Up to five pages (for example Home, About, Services, Gallery and Contact), your choice of our ready-made themes, mobile-friendly responsive design, a contact form with a WhatsApp button, basic on-page SEO (titles, meta descriptions and headings), a fast-loading SSL-ready build and one revision round.",
   },
   {
     q: "Are domain name and hosting included?",

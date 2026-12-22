@@ -128,9 +128,9 @@ const globalSchema = [
     name: "Website packages",
     url: `${site.url}/pricing`,
     itemListElement: [
-      { "@type": "Offer", name: "Starter website (up to 3 pages)", price: "100", priceCurrency: "USD", url: `${site.url}/100-dollar-website` },
-      { "@type": "Offer", name: "Business website (up to 8 pages)", price: "199", priceCurrency: "USD", url: `${site.url}/pricing` },
-      { "@type": "Offer", name: "Growth website (up to 12 pages)", price: "349", priceCurrency: "USD", url: `${site.url}/pricing` },
+      { "@type": "Offer", name: "Starter website (up to 5 pages)", price: "100", priceCurrency: "USD", url: `${site.url}/100-dollar-website` },
+      { "@type": "Offer", name: "Business website (up to 12 pages)", price: "249", priceCurrency: "USD", url: `${site.url}/pricing` },
+      { "@type": "Offer", name: "Growth website (up to 30 pages)", price: "499", priceCurrency: "USD", url: `${site.url}/pricing` },
     ],
   },
 ];

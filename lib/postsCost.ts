@@ -23,7 +23,7 @@ export const costPosts: Post[] = [
         p: [
           "A restaurant website can cost almost nothing if you build it yourself, or $10,000 and up if an agency builds a custom one. Most independent restaurants and cafés land somewhere between those two, and the right number depends far more on what you need the site to do than on how fancy it looks.",
           "Typical published ranges right now: DIY builders cost little or nothing upfront and roughly $17 to $159 a month. Freelancers usually charge $1,500 to $4,000 for a restaurant site. Custom agency builds commonly run $3,000 to $10,000, and some quote much more. Restaurant marketing platforms often charge a monthly fee of $199 or more, sometimes with a setup fee on top.",
-          "Our Starter restaurant website is $100 for up to three pages. We'll come back to what that does and doesn't include, so you can compare it fairly.",
+          "Our Starter restaurant website is $100 for up to five pages. We'll come back to what that does and doesn't include, so you can compare it fairly.",
         ],
       },
       {
@@ -72,7 +72,7 @@ export const costPosts: Post[] = [
       {
         h: "Option 4: A fixed-price package",
         p: [
-          "This is where WebWorry sits. You choose a restaurant theme (or ask for a custom design), send us your menu, photos and logo, and we build it for a fixed price. Starter is $100 for up to three pages, which for most restaurants means home, menu and contact. Business is $199 for up to eight pages if you want separate pages for events, catering or private dining.",
+          "This is where WebWorry sits. You choose a restaurant theme (or ask for a custom design), send us your menu, photos and logo, and we build it for a fixed price. Starter is $100 for up to five pages, such as home, menu, about, gallery and contact. Business is $249 for up to twelve pages if you want separate pages for events, catering or private dining.",
           `What's not in that price: your domain and hosting (${runningCostsText}), and online ordering, which we quote separately if you need it. We'd rather tell you that now than surprise you later.`,
         ],
       },
@@ -113,7 +113,7 @@ export const costPosts: Post[] = [
       {
         h: "The short answer",
         p: [
-          "Most independent plumbers and contractors spend somewhere between a few hundred dollars and $4,500 on a website, plus small yearly costs. Builders made for trades cost about $9 to $20 a month. A custom site from a designer typically costs $1,500 to $4,500 upfront. Our Starter site is $100 for up to three pages.",
+          "Most independent plumbers and contractors spend somewhere between a few hundred dollars and $4,500 on a website, plus small yearly costs. Builders made for trades cost about $9 to $20 a month. A custom site from a designer typically costs $1,500 to $4,500 upfront. Our Starter site is $100 for up to five pages.",
           "The more useful question is what the site needs to do. For a trade business, a website has one job: turn a Google search into a phone call. Anything that doesn't help with that is optional.",
         ],
       },
@@ -155,7 +155,7 @@ export const costPosts: Post[] = [
       {
         h: "Option 4: A fixed-price package",
         p: [
-          "Our FixIt Pro and Greenleaf themes were designed specifically for trades: a sticky call button, trust badges, a services grid and a quote form. Starter is $100 for up to three pages (home, services, contact). Business is $199 for up to eight pages, which is usually what you want if you'd like separate pages for each service or for the main towns you cover.",
+          "Our FixIt Pro and Greenleaf themes were designed specifically for trades: a sticky call button, trust badges, a services grid and a quote form. Starter is $100 for up to five pages (such as home, services, about, reviews and contact). Business is $249 for up to twelve pages, which is usually what you want if you'd like separate pages for each service or for the main towns you cover.",
           `Domain and hosting are separate: ${runningCostsText}. We don't charge a monthly fee for the website itself.`,
         ],
       },
@@ -191,7 +191,7 @@ export const costPosts: Post[] = [
       {
         h: "The short answer",
         p: [
-          "A salon website can cost nothing (your booking app's free profile page), roughly $4 to $40 a month on a DIY builder, $1,000 to $3,000 from a typical freelancer, or more from an agency. Our Starter salon website is $100 for up to three pages, with your booking app linked on every page.",
+          "A salon website can cost nothing (your booking app's free profile page), roughly $4 to $40 a month on a DIY builder, $1,000 to $3,000 from a typical freelancer, or more from an agency. Our Starter salon website is $100 for up to five pages, with your booking app linked on every page.",
         ],
       },
       {
@@ -218,7 +218,7 @@ export const costPosts: Post[] = [
         h: "Comparing your options",
         p: [
           "DIY builders are cheap upfront and flexible, but it takes time to make a salon site look as good as your work does. Freelancers vary hugely; look at their portfolio for other beauty businesses. Agencies are usually more than a small salon needs.",
-          `With us, Starter ($100) covers home, services and prices, and a book page. Business ($199) adds room for a full gallery, team profiles and separate pages for, say, bridal or men's grooming. Domain and hosting are separate: ${runningCostsText}.`,
+          `With us, Starter ($100) covers up to five pages, such as home, services and prices, team, gallery and booking. Business ($249) adds room for a page for each stylist and separate pages for, say, bridal or men's grooming. Domain and hosting are separate: ${runningCostsText}.`,
         ],
       },
       {
@@ -252,7 +252,7 @@ export const costPosts: Post[] = [
       {
         h: "The short answer",
         p: [
-          "Dental websites are sold in a very wide price range. A DIY builder costs a monthly fee. Freelancers typically charge $1,000 to $3,000 for a small business site. Specialist dental and medical marketing agencies often charge more, and many bundle the website with a monthly marketing fee. Our Starter practice website is $100 for up to three pages.",
+          "Dental websites are sold in a very wide price range. A DIY builder costs a monthly fee. Freelancers typically charge $1,000 to $3,000 for a small business site. Specialist dental and medical marketing agencies often charge more, and many bundle the website with a monthly marketing fee. Our Starter practice website is $100 for up to five pages.",
           "The right choice depends on whether you're buying a website or a marketing service. Those are different things, and it helps to price them separately.",
         ],
       },
@@ -280,7 +280,7 @@ export const costPosts: Post[] = [
       {
         h: "A fixed-price website",
         p: [
-          "Our CareWell theme was designed for dental and health practices: calm colors, a big appointment button, insurance badges and doctor profiles. Starter is $100 for up to three pages. Most practices choose Business ($199, up to eight pages) or Growth ($349, up to twelve) so each main treatment gets its own page, which also helps you show up when people search for that treatment.",
+          "Our CareWell theme was designed for dental and health practices: calm colors, a big appointment button, insurance badges and doctor profiles. Starter is $100 for up to five pages. Business ($249, up to twelve pages) and Growth ($499, up to thirty) have room for each main treatment to get its own page, which also helps you show up when people search for that treatment.",
           `Domain and hosting are separate: ${runningCostsText}. Online booking integrations and patient portals are quoted separately.`,
         ],
       },
@@ -316,7 +316,7 @@ export const costPosts: Post[] = [
       {
         h: "The short answer",
         p: [
-          "Real estate agents usually choose between four options: the free profile on their brokerage's site, a real estate website platform with a monthly subscription, a custom site from a designer, or a fixed-price site of their own. Custom builds typically start in the low thousands, and platforms charge every month. Our Starter agent website is $100 for up to three pages.",
+          "Real estate agents usually choose between four options: the free profile on their brokerage's site, a real estate website platform with a monthly subscription, a custom site from a designer, or a fixed-price site of their own. Custom builds typically start in the low thousands, and platforms charge every month. Our Starter agent website is $100 for up to five pages.",
         ],
       },
       {
@@ -349,7 +349,7 @@ export const costPosts: Post[] = [
         h: "Pricing it out over three years",
         p: [
           "Monthly platforms are easy to start but add up. Before choosing, add up the three-year total of each option, including setup fees, IDX fees, domain and hosting.",
-          `With us: Starter is $100, Business is $199 and Growth is $349, with no monthly fee from us for the website. Domain and hosting are separate: ${runningCostsText}. IDX is quoted separately if you want it.`,
+          `With us: Starter is $100, Business is $249 and Growth is $499, with no monthly fee from us for the website. Domain and hosting are separate: ${runningCostsText}. IDX is quoted separately if you want it.`,
         ],
       },
     ],
@@ -371,7 +371,7 @@ export const costPosts: Post[] = [
       {
         h: "The short answer",
         p: [
-          "A gym or studio website typically costs roughly $4 to $40 a month on a DIY builder, $1,000 to $3,000 from a freelancer, and more from an agency. Gym management software sometimes includes a basic site. Our Starter gym website is $100 for up to three pages, and works with the booking software you already use.",
+          "A gym or studio website typically costs roughly $4 to $40 a month on a DIY builder, $1,000 to $3,000 from a freelancer, and more from an agency. Gym management software sometimes includes a basic site. Our Starter gym website is $100 for up to five pages, and works with the booking software you already use.",
         ],
       },
       {
@@ -398,13 +398,13 @@ export const costPosts: Post[] = [
       {
         h: "Personal trainers: start small",
         p: [
-          "If you're a solo trainer, a one or three-page site is plenty: who you are, who you help, your packages, a couple of client results (with permission) and a consultation form. Our $100 Starter covers that. Spend the rest on content that shows what you know, like short videos or simple guides.",
+          "If you're a solo trainer, a small site is plenty: who you are, who you help, your packages, a couple of client results (with permission) and a consultation form. Our $100 Starter covers that. Spend the rest on content that shows what you know, like short videos or simple guides.",
         ],
       },
       {
         h: "Pricing with WebWorry",
         p: [
-          `Our Pulse theme was designed for gyms and studios: bold, energetic, with a free-trial form and class schedule built in. Starter is $100 for up to three pages. Business ($199) adds room for separate class, coach and membership pages. Domain and hosting are separate: ${runningCostsText}.`,
+          `Our Pulse theme was designed for gyms and studios: bold, energetic, with a free-trial form and class schedule built in. Starter is $100 for up to five pages. Business ($249) adds room for separate class, coach and membership pages. Domain and hosting are separate: ${runningCostsText}.`,
         ],
       },
     ],
@@ -457,7 +457,7 @@ export const costPosts: Post[] = [
         h: "How a low price can be done properly",
         p: [
           "Small, well-run studios keep prices low through scope, not shortcuts. Starting from a proven theme means the layout, spacing and mobile behavior are already done well, so the time goes into your content and branding. Limiting the number of pages keeps the work predictable. Fixed packages remove back-and-forth about pricing.",
-          "That's how our $100 Starter works: up to three pages, built from one of our themes or a simple custom design, mobile-first, with SEO basics, a contact form and a WhatsApp button. Domain and hosting are separate.",
+          "That's how our $100 Starter works: up to five pages, built from one of our themes or a simple custom design, mobile-first, with SEO basics, a contact form and a WhatsApp button. Domain and hosting are separate.",
         ],
       },
       {

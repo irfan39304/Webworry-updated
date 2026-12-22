@@ -32,7 +32,7 @@ const extras = [
   "Domain name and hosting (you pay those companies directly; we'll explain the options and costs first)",
   "Online stores / e-commerce and payment setup",
   "Booking systems and custom features",
-  "More than 3 pages (see Business and Growth)",
+  "More than 5 pages (see Business and Growth)",
   "Extra revision rounds beyond the one included",
   "Copywriting and professional photography",
 ];
@@ -40,7 +40,7 @@ const fit = ["New businesses getting online for the first time", "Local service 
 const notFit = ["Large online stores with hundreds of products", "Complex custom web apps (see software development)", "Sites needing many pages and advanced features (see Business / Growth)"];
 
 const faqs = [
-  { q: "Is the $100 website a real, finished website?", a: "Yes. It's a complete, live website of up to three pages, built from one of our professional designs and customized with your branding and content." },
+  { q: "Is the $100 website a real, finished website?", a: "Yes. It's a complete, live website of up to five pages, built from one of our professional designs and customized with your branding and content." },
   { q: "Is $100 the final price?", a: "$100 is the starting price for the Starter package. Your written quote confirms the exact scope. Domain, hosting and optional extras are separate and explained upfront." },
   { q: "Will a $100 website rank on Google?", a: "It includes basic on-page SEO and a fast, mobile-friendly build, which gives you a solid base. Rankings depend on competition, content and authority, so no one can honestly guarantee a position." },
   { q: "Can I upgrade later?", a: "Absolutely. You can add pages and features later or move to the Business or Growth packages." },
@@ -93,7 +93,7 @@ export default function HundredDollarPage() {
       </PageHero>
       <AnswerBox
         q="Is a $100 website real, and what do you get?"
-        a="Yes. WebWorry's Starter package is a complete, live website of up to three pages, from $100: a professional ready-made design customized with your branding, mobile-friendly, with basic on-page SEO, a contact form and a WhatsApp button. Domain, hosting and optional extras are separate and explained before you pay."
+        a="Yes. WebWorry's Starter package is a complete, live website of up to five pages, from $100: a professional ready-made design customized with your branding, mobile-friendly, with basic on-page SEO, a contact form and a WhatsApp button. Domain, hosting and optional extras are separate and explained before you pay."
         points={["Fixed price, written scope before payment", "Typical build time 5–7 days", "You own your website and content"]}
       />
 

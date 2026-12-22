@@ -25,7 +25,7 @@ export const designLink = (slug: string): LinkItem | null => {
 
 /** Key pages that most visitors need at some point. Linked from page bodies so they aren't footer-only. */
 export const keyPages = {
-  pricing: { href: "/pricing", title: "Pricing & packages", text: "Starter $100, Business $199, Growth $349. Fixed prices, agreed in writing." },
+  pricing: { href: "/pricing", title: "Pricing & packages", text: "Starter $100, Business $249, Growth $499. Fixed prices, agreed in writing." },
   hundred: { href: "/100-dollar-website", title: "What the $100 website includes", text: "Exactly what you get, what costs extra and who it's for." },
   compare: { href: "/compare", title: "WebWorry vs Wix, Squarespace & WordPress", text: "Side-by-side costs over 3 years and when a builder is the better fit." },
   checker: { href: "/free-website-checker", title: "Free website checker", text: "A free 70+ point audit of your site's speed, SEO, mobile and security." },
