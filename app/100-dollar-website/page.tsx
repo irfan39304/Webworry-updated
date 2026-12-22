@@ -75,17 +75,16 @@ export default function HundredDollarPage() {
       />
       <PageHero
         crumbs={[{ name: "$100 Website", href: "/100-dollar-website" }]}
-        eyebrow="Starter package"
         title={
           <>
-            A professional website from <span className="hl">$100.</span>
+            A professional website from $100.
           </>
         }
         sub="Choose a ready-made design, tell us about your business and get a fast, mobile-friendly, SEO-ready website. You see the exact price in writing before you pay."
-        visual={<HeroDevices design="savor" phone="luxe-cuts" url="your-business.com" sticker={{ small: "from", big: "$100" }} chips={[{ icon: "smartphone", text: "Mobile-friendly" },{ icon: "search", text: "SEO-ready" },{ icon: "zap", text: "Fast-loading" }]} />}
+        visual={<HeroDevices design="savor" phone="luxe-cuts" url="your-business.com" />}
       >
-        <a className="btn btn-lime btn-lg shine" href="#contact" data-plan="starter">
-          Get my $100 website <Icon name="arrow-up-right" size={18} />
+        <a className="btn btn-primary btn-lg" href="#contact" data-plan="starter">
+          Get a free quote
         </a>
         <Link className="btn btn-ghost btn-lg" href="/designs">
           Browse themes
@@ -100,8 +99,7 @@ export default function HundredDollarPage() {
       <section className="sec" aria-labelledby="inc-title">
         <div className="wrap detail-grid">
           <div data-reveal>
-            <span className="eyebrow">What&apos;s included</span>
-            <h2 id="inc-title">Everything you need to <span className="grad">get online.</span></h2>
+            <h2 id="inc-title">Everything you need to get online</h2>
             <ul className="checks">
               {starter.features.map((f) => (
                 <li key={f}><span className="tick"><Icon name="check" size={16} /></span> {f}</li>
@@ -125,8 +123,7 @@ export default function HundredDollarPage() {
       <section className="sec sec-alt" aria-labelledby="fit-title">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">Is it right for you?</span>
-            <h2 id="fit-title">Who the $100 website is <span className="grad">(and isn&apos;t)</span> for.</h2>
+            <h2 id="fit-title">Who the $100 website is (and isn&apos;t) for</h2>
           </div>
           <div className="fit-grid">
             <div className="card" data-reveal>
@@ -149,7 +146,7 @@ export default function HundredDollarPage() {
       <Receipt />
       <Process />
       <ProofCheck here="/100-dollar-website" />
-      <Faq items={faqs} title="$100 website FAQs" />
+      <Faq items={faqs} title="Common questions" />
       <RelatedLinks
         groups={[
           { heading: "Services", items: ["website-design", "seo-services", "landing-page-design"].map(serviceLink).filter((x): x is NonNullable<typeof x> => !!x) },
@@ -157,7 +154,7 @@ export default function HundredDollarPage() {
           { heading: "Before you decide", items: [keyPages.pricing, keyPages.compare, keyPages.about, keyPages.usa] },
         ]}
       />
-      <ContactSection title={<>Get your <span className="grad">$100 website</span> started.</>} />
+      <ContactSection title={<>Get your $100 website started</>} />
     </>
   );
 }

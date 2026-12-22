@@ -7,7 +7,6 @@ import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
 import RelatedLinks from "@/components/RelatedLinks";
-import { Icon } from "@/components/Icon";
 import { designs } from "@/lib/designs";
 import { pageMeta, faqSchema } from "@/lib/seo";
 import { serviceLink, industryLink } from "@/lib/links";
@@ -44,21 +43,13 @@ export default function DesignsPage() {
       />
       <PageHero
         crumbs={[{ name: "Themes", href: "/designs" }]}
-        eyebrow={`${designs.length} premium themes + custom design`}
         title={
           <>
-            Pick a theme you love, or <span className="hl">go fully custom.</span>
+            Choose a design and see your name on it
           </>
         }
-        sub="Type your business name and pick your color to try all of them on. Prefer something original? We'll design it from scratch. Both start from $100."
-      >
-        <a className="btn btn-lime btn-lg shine" href="#themes">
-          Try them on <Icon name="chevron" size={18} />
-        </a>
-        <a className="btn btn-ghost btn-lg" href="#contact" data-design="custom" data-plan="starter">
-          Start a custom design
-        </a>
-      </PageHero>
+        sub="Type your business name and choose a color to try all twelve. If you want something original, we draw it from scratch, also from $100."
+      />
 
       <section className="sec themes-sec" id="themes" aria-labelledby="themes-title">
         <div className="wrap">
@@ -84,7 +75,7 @@ export default function DesignsPage() {
           { heading: "Popular industries", items: ["restaurants", "home-services", "salons"].map(industryLink).filter((x): x is NonNullable<typeof x> => !!x) },
         ]}
       />
-      <ContactSection title={<>Found a theme you love, or have your own idea? <span className="grad">Let&apos;s build it.</span></>} />
+      <ContactSection title={<>Found one you like?</>} />
     </>
   );
 }

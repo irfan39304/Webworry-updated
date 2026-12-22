@@ -15,7 +15,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])} />
-      <ContactSection page title="Get your free website quote." />
+      <ContactSection page title="Get your free website quote" />
     </>
   );
 }

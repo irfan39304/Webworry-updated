@@ -16,7 +16,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <h1>That&apos;s on us, not you.</h1>
         <p className="lead">Try again. If it keeps happening, message us and we&apos;ll help you directly.</p>
         <div className="hero-cta nf-cta">
-          <button type="button" className="btn btn-lime btn-lg" onClick={reset}>
+          <button type="button" className="btn btn-primary btn-lg" onClick={reset}>
             Try again
           </button>
           <a className="btn btn-ghost btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">

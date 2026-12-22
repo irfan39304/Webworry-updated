@@ -13,10 +13,10 @@ export default function Receipt() {
     ["WebWorry monthly fee", "There isn't one", "$0"],
   ];
   return (
-    <section className="sec rc-sec" id="total-cost" aria-labelledby="receipt-title">
+    <section className="sec sec-alt" id="total-cost" aria-labelledby="receipt-title">
       <div className="wrap rc-grid">
         <div className="rc-copy" data-reveal>
-          <h2 id="receipt-title">What it really costs, all of it.</h2>
+          <h2 id="receipt-title">The full cost of your first year</h2>
           <p className="lead">
             ${site.startingPrice} pays for the website. Keeping any website online also needs a domain name and hosting. You
             pay those companies directly, so the accounts are in your name.
@@ -26,7 +26,7 @@ export default function Receipt() {
             the price in your quote before you decide.
           </p>
           <div className="hero-cta">
-            <a className="btn btn-lime btn-lg" href="#contact" data-plan="starter">Get my price in writing</a>
+            <a className="btn btn-primary btn-lg" href="#contact" data-plan="starter">Get a free quote</a>
             <Link className="btn btn-ghost btn-lg" href="/compare">Compare with Wix</Link>
           </div>
         </div>

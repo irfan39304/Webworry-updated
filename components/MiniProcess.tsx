@@ -10,7 +10,7 @@ const steps: { icon: IconName; t: string; d: string; day: string }[] = [
 /** Compact visual timeline used beside long text on inner pages. */
 export default function MiniProcess({ title = "How your project runs" }: { title?: string }) {
   return (
-    <aside className="mini-proc" data-reveal data-spot>
+    <aside className="mini-proc" data-reveal>
       <b className="mini-proc-t">{title}</b>
       <ol>
         {steps.map((s, i) => (

@@ -54,17 +54,16 @@ export default function ServicesPage() {
       />
       <PageHero
         crumbs={[{ name: "Services", href: "/services" }]}
-        eyebrow="Web development company"
         title={
           <>
-            Which service do you need? <span className="grad">Find it in seconds.</span>
+            Websites, online stores and custom software
           </>
         }
-        sub="From a $100 starter website to custom software, we build fast, secure, search-friendly websites and tools for small businesses and startups. Pick the situation that sounds like you."
-        visual={<HeroDevices design="launchpad" chips={[{ icon: "code", text: "Custom builds" },{ icon: "search", text: "SEO-ready" },{ icon: "zap", text: "Fast-loading" }]} />}
+        sub="From a $100 starter website to custom software, we build fast, secure, search-friendly websites and tools for small businesses and startups. "
+        visual={<HeroDevices design="launchpad" />}
       >
-        <a className="btn btn-lime btn-lg shine" href="#finder">
-          Find my service <Icon name="arrow-up-right" size={18} />
+        <a className="btn btn-primary btn-lg" href="#finder">
+          Find my service
         </a>
         <Link className="btn btn-ghost btn-lg" href="/pricing">
           View pricing
@@ -74,15 +73,13 @@ export default function ServicesPage() {
       <section className="sec sec-light" id="finder" aria-labelledby="finder-title">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">Start here</span>
             <h2 id="finder-title">
-              What sounds <span className="grad">like you?</span>
+              What do you need?
             </h2>
           </div>
           <div className="finder">
             {finder.map((f, i) => (
               <Link className="finder-card" href={f.href} key={f.need} data-reveal style={d((i % 4) * 0.05)}>
-                <span className="icon-box"><Icon name={f.icon} size={20} /></span>
                 <span className="f-need">&ldquo;{f.need}&rdquo;</span>
                 <span className="f-ans">
                   You need: <b>{f.answer}</b>
@@ -100,9 +97,8 @@ export default function ServicesPage() {
       <section className="sec" aria-labelledby="all-services-title">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">All services</span>
             <h2 id="all-services-title">
-              Everything we build, <span className="grad">in one place.</span>
+              All services
             </h2>
           </div>
           <div className="svc-groups">
@@ -116,7 +112,6 @@ export default function ServicesPage() {
                     return (
                       <li key={slug}>
                         <Link href={`/services/${slug}`}>
-                          <span className="icon-box"><Icon name={s.icon} size={18} /></span>
                           <span>
                             <b>{s.name}</b>
                             <small>{s.short}</small>
@@ -133,7 +128,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <Faq items={faqs} title="Services FAQ" />
+      <Faq items={faqs} title="Common questions" />
       <CtaBand />
     </>
   );

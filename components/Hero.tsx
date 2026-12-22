@@ -1,32 +1,56 @@
 import { WhatsAppIcon } from "./Icon";
-import HeroName from "./HeroName";
-import PriceTag from "./PriceTag";
-import ThemeShelf from "./ThemeShelf";
+import DesignPreview, { BrowserFrame, PhoneFrame } from "./DesignPreview";
+import ThemeShowcase from "./ThemeShowcase";
+import { designs } from "@/lib/designs";
 import { site, whatsappLink } from "@/lib/site";
+
+/** The themes people can try straight away, each made for one of the main kinds of client. */
+const tried: [slug: string, label: string][] = [
+  ["savor", "Restaurant"],
+  ["shoply", "Online store"],
+  ["carewell", "Clinic"],
+  ["brightside", "Law or accounting"],
+  ["launchpad", "Startup"],
+  ["fixit-pro", "Home services"],
+];
+
+/** Live previews for the theme picker (home hero and the $100 page). */
+export function themeItems() {
+  return tried.flatMap(([slug, label], i) => {
+    const ds = designs.find((d) => d.slug === slug);
+    if (!ds) return [];
+    return {
+      slug,
+      name: ds.name,
+      label,
+      tint: ds.palette.ac,
+      desktop: <BrowserFrame><DesignPreview design={ds} /></BrowserFrame>,
+      phone: <PhoneFrame><DesignPreview design={ds} mobile eager={i === 0} /></PhoneFrame>,
+    };
+  });
+}
 
 export default function Hero() {
   return (
-    <section className="hero on-blue" aria-labelledby="hero-title">
-      <div className="wrap hero-in">
-        <h1 id="hero-title">
-          <span className="hero-line">Professional websites for startups &amp; small businesses.</span>{" "}
-          <PriceTag className="hero-tag">
-            <small>from</small> <b>${site.startingPrice}</b>
-          </PriceTag>
-        </h1>
-        <p className="hero-sub">
-          No website yet? We design, build and launch your first one, typically in{" "}
-          <span className="nowrap">{site.turnaround}</span>. You see one fixed price in writing before you pay, and the
-          website is yours to keep.
-        </p>
-        <div className="hero-act">
-          <HeroName />
-          <p className="hero-alt">
-            Free, no email needed. Rather talk? <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={17} /> Message us on WhatsApp</a>
-          </p>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="wrap">
+        <div className="hero-top">
+          <h1 id="hero-title">Professional websites for startups and small businesses</h1>
+          <div className="hero-side">
+            <p>
+              We design, build and launch your website, usually in {site.turnaround}. You agree one fixed price in writing first,
+              from ${site.startingPrice}, and the site is yours to keep.
+            </p>
+            <div className="hero-cta">
+              <a className="btn btn-primary btn-lg" href="#contact">Get a free quote</a>
+              <a className="btn btn-ghost btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon size={20} /> WhatsApp us
+              </a>
+            </div>
+          </div>
         </div>
+        <ThemeShowcase items={themeItems()} total={designs.length} />
       </div>
-      <ThemeShelf />
     </section>
   );
 }

@@ -7,7 +7,6 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import RelatedLinks from "@/components/RelatedLinks";
 import { Trust } from "@/components/Sections";
-import { Icon } from "@/components/Icon";
 import { pageMeta } from "@/lib/seo";
 import { serviceLink, keyPages } from "@/lib/links";
 import { d } from "@/lib/ui";
@@ -25,24 +24,23 @@ export default function AboutPage() {
     <>
       <PageHero
         crumbs={[{ name: "About", href: "/about" }]}
-        eyebrow="About WebWorry"
         title={
           <>
-            A web development studio that makes <span className="grad">great websites affordable.</span>
+            A small studio that makes good websites affordable
           </>
         }
         sub="We started WebWorry because too many good small businesses were priced out of a professional website. So we built a studio around clear scope, modern technology and fair prices."
-        visual={<HeroDevices design="studio-nine" phone="launchpad" chips={[{ icon: "users", text: "Real team" },{ icon: "shield", text: "Clear scope" },{ icon: "zap", text: "Modern tech" }]} />}
+        visual={<HeroDevices design="studio-nine" phone="launchpad" />}
       >
-        <Link className="btn btn-lime btn-lg shine" href="/contact">
-          Get a free quote <Icon name="arrow-up-right" size={18} />
+        <Link className="btn btn-primary btn-lg" href="/contact">
+          Get a free quote
         </Link>
       </PageHero>
 
-      <section className="sec sec-light" aria-labelledby="story-title">
+      <section className="sec" aria-labelledby="story-title">
         <div className="wrap split-text">
           <div data-reveal>
-                        <h2 id="story-title">Small studio. <span className="grad">Serious craft.</span></h2>
+                        <h2 id="story-title">Who we are</h2>
           </div>
           <div className="prose" data-reveal style={d(0.1)}>
             <p>
@@ -58,12 +56,6 @@ export default function AboutPage() {
               When you need more, like extra pages, an online store, custom software or a web app, we scope it
               clearly and quote it fairly. You can start small and grow with us.
             </p>
-            <ul className="fact-row">
-              <li><b>$100</b><span>where prices start</span></li>
-              <li><b>5–7</b><span>days, typical build</span></li>
-              <li><b>24h</b><span>to hear back from us</span></li>
-              <li><b>100%</b><span>yours to keep</span></li>
-            </ul>
           </div>
         </div>
       </section>

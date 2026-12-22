@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Icon } from "./Icon";
 import { caseStudies } from "@/lib/work";
 import { d } from "@/lib/ui";
 
@@ -11,16 +10,15 @@ export default function WorkTeaser({ limit = 3 }: { limit?: number }) {
     <section className="sec sec-light" id="work" aria-labelledby="work-title">
       <div className="wrap">
         <div className="head" data-reveal>
-          <span className="eyebrow">Our work</span>
           <h2 id="work-title">
-            Real businesses. <span className="grad">Real results.</span>
+            Real businesses. Real results
           </h2>
         </div>
         <WorkGrid items={caseStudies.slice(0, limit)} />
         {caseStudies.length > limit && (
           <div className="center-cta" data-reveal>
             <Link className="btn btn-ghost btn-lg" href="/work">
-              See all our work <Icon name="arrow-up-right" size={18} />
+              See all our work
             </Link>
           </div>
         )}

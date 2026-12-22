@@ -20,7 +20,7 @@ export function BrowserFrame({ url = "yourbusiness.com", scroll, children }: { u
       <div className="bbar">
         <i /><i /><i />
         <span>
-          <Icon name="lock" size={11} /> {url}
+          {url}
         </span>
         <em className="bsample" title="Sample brand and stock photos for illustration">Sample site</em>
       </div>

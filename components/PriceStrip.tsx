@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Icon } from "./Icon";
 import { packages } from "@/lib/packages";
 import { costOver } from "@/lib/runningCosts";
 
@@ -8,41 +7,37 @@ const [low, high] = costOver(1, 0);
 /** The packages at a glance. The feature lists, price calculator and full cost are on /pricing. */
 export default function PriceStrip({ id = "pricing" }: { id?: string }) {
   return (
-    <section className="sec price-strip-sec" id={id} aria-labelledby={`${id}-title`}>
+    <section className="sec" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <div className="price-strip" data-reveal>
-          <div className="ps-intro">
-            <span className="eyebrow">Simple pricing</span>
-            <h2 id={`${id}-title`}>Fixed prices, <span className="grad">agreed before you pay.</span></h2>
-            <p>Every package includes mobile design, SEO setup and a written scope before you pay.</p>
+        <div className="head head-row" data-reveal>
+          <div>
+            <h2 id={`${id}-title`}>Simple, fixed prices</h2>
+            <p className="lead">Choose by how many pages you need. Every package works on phones, loads fast and is ready for Google.</p>
           </div>
-          <ul className="ps-plans">
-            {packages.map((p) => (
-              <li key={p.id} className={p.featured ? "feat" : undefined}>
-                <b>{p.name}</b>
-                <span className="ps-price">${p.price}</span>
-                <small>Up to {p.maxPages} pages</small>
-              </li>
-            ))}
-            <li>
-              <b>Bigger project</b>
-              <span className="ps-price ps-custom">Custom quote</span>
-              <small>Over {packages[2].maxPages} pages, stores and apps</small>
-            </li>
-          </ul>
-          <p className="ps-note">
-            You pay for your domain and hosting separately, usually about ${low} to ${high} in the first year.{" "}
-            <Link href="/pricing#total-cost">See the full cost</Link>
-          </p>
-          <div className="ps-actions">
-            <a className="btn btn-lime" href="#contact" data-plan="starter">
-              Get my $100 website <Icon name="arrow-up-right" size={16} />
-            </a>
-            <Link className="btn btn-ghost" href="/pricing#builder">
-              Work out my price
-            </Link>
-          </div>
+          <Link className="btn btn-ghost" href="/pricing">Compare packages</Link>
         </div>
+        <ul className="ps" data-reveal>
+          {packages.map((p) => (
+            <li key={p.id} className={p.featured ? "feat" : undefined}>
+              <b className="ps-name">{p.name}</b>
+              <span className="ps-price">${p.price}</span>
+              <span className="ps-pages">Up to {p.maxPages} pages</span>
+              <p>{p.blurb}</p>
+              <a className={`btn ${p.featured ? "btn-primary" : "btn-ghost"} btn-block`} href="#contact" data-plan={p.id}>{p.cta}</a>
+            </li>
+          ))}
+          <li>
+            <b className="ps-name">Bigger project</b>
+            <span className="ps-price ps-custom">Custom quote</span>
+            <span className="ps-pages">Over {packages[2].maxPages} pages</span>
+            <p>Hospitals, chains, large stores and custom software, planned with you.</p>
+            <a className="btn btn-ghost btn-block" href="#contact" data-plan="custom">Ask for a quote</a>
+          </li>
+        </ul>
+        <p className="fine">
+          Starting prices. You pay for your domain and hosting separately, usually about ${low} to ${high} in the first year.{" "}
+          <Link href="/pricing#total-cost">See the full cost</Link>
+        </p>
       </div>
     </section>
   );

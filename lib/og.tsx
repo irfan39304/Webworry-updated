@@ -15,41 +15,38 @@ function logoUri() {
   return logo;
 }
 
-const displayFont = () => fs.readFileSync(path.join(process.cwd(), "lib/fonts/sofia-sans-condensed-latin-800-normal.woff"));
+const font = (weight: 400 | 600) => ({
+  name: "Figtree",
+  data: fs.readFileSync(path.join(process.cwd(), `lib/fonts/figtree-latin-${weight}-normal.woff`)),
+  weight,
+  style: "normal" as const,
+});
 
-/** Branded 1200x630 share image: blue field, big title and the price tag. Used for every page type. */
+/** Branded 1200x630 share image, used for every page type. */
 export function ogImage({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
-  const big = title.length > 48 ? 84 : title.length > 30 ? 98 : 116;
+  const big = title.length > 48 ? 68 : title.length > 30 ? 80 : 92;
   const mark = logoUri();
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: "#1d3588", color: "#ffffff" }}>
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 830, padding: 60 }}>
-          <div style={{ display: "flex" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 40, fontWeight: 800, background: "#ffffff", color: "#0c1230", padding: "10px 20px 10px 14px", borderRadius: 10 }}>
-              {mark ? <img src={mark} width={52} height={51} alt="" /> : null}
-              <div style={{ display: "flex" }}>WebWorry</div>
-            </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#ffffff", color: "#0d1526", borderBottom: "14px solid #0b5fe0", fontFamily: "Figtree" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 40, fontWeight: 600, letterSpacing: -1 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {mark ? <img src={mark} width={62} height={61} alt="" /> : null}
+            <div style={{ display: "flex" }}>Web<span style={{ color: "#0a78ff" }}>Worry</span></div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            <div style={{ display: "flex", fontSize: 34, fontWeight: 700, color: "#ffd05a" }}>{eyebrow}</div>
-            <div style={{ display: "flex", fontSize: big, fontWeight: 800, lineHeight: 0.96, letterSpacing: -2 }}>{title}</div>
-            {sub ? <div style={{ display: "flex", fontSize: 34, color: "#e3e8ff", lineHeight: 1.3 }}>{sub}</div> : null}
-          </div>
-          <div style={{ display: "flex", fontSize: 32, color: "#e3e8ff" }}>webworry.com</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#535e76" }}>{eyebrow}</div>
         </div>
-        <svg width="330" height="440" viewBox="0 0 330 440" style={{ position: "absolute", right: 40, top: 0 }}>
-          <path d="M165 0 V130" stroke="#ffffff" strokeWidth="4" />
-          <path d="M72 116 H282 L330 164 V440 H24 V164 Z" fill="#0c1a8c" />
-          <path d="M62 104 H268 L316 152 V428 H14 V152 Z" fill="#ffd05a" />
-          <circle cx="165" cy="140" r="14" fill="#1d3588" />
-        </svg>
-        <div style={{ position: "absolute", right: 54, top: 185, width: 302, display: "flex", flexDirection: "column", alignItems: "center", color: "#0c1230" }}>
-          <div style={{ display: "flex", fontSize: 44, fontWeight: 800 }}>from</div>
-          <div style={{ display: "flex", fontSize: 146, fontWeight: 800, letterSpacing: -7, lineHeight: 1 }}>$100</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
+          <div style={{ display: "flex", fontSize: big, fontWeight: 600, lineHeight: 1.06, letterSpacing: -3 }}>{title}</div>
+          {sub ? <div style={{ display: "flex", fontSize: 32, color: "#535e76", lineHeight: 1.35 }}>{sub}</div> : null}
+        </div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#535e76" }}>
+          <div style={{ display: "flex" }}>webworry.com</div>
+          <div style={{ display: "flex", color: "#0d1526", fontWeight: 600 }}>Websites from $100</div>
         </div>
       </div>
     ),
-    { ...ogSize, fonts: [{ name: "Sofia Sans Condensed", data: displayFont(), weight: 800, style: "normal" }] },
+    { ...ogSize, fonts: [font(400), font(600)] },
   );
 }

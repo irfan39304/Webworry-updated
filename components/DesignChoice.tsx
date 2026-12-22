@@ -24,7 +24,7 @@ export function CustomDesignCard() {
           <span>From $100</span>
         </div>
         <div className="dcard-actions">
-          <a className="btn btn-lime" href="#contact" data-design="custom" data-plan="starter">
+          <a className="btn btn-primary" href="#contact" data-design="custom" data-plan="starter">
             Start a custom design
           </a>
         </div>

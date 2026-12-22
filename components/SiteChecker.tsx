@@ -247,8 +247,8 @@ export default function SiteChecker() {
           onChange={(e) => setInput(e.target.value)}
           disabled={state === "running"}
         />
-        <button className="btn btn-lime btn-lg" type="submit" disabled={state === "running"}>
-          {state === "running" ? "Analyzing…" : "Check my website"} {state !== "running" && <Icon name="arrow-up-right" size={18} />}
+        <button className="btn btn-primary btn-lg" type="submit" disabled={state === "running"}>
+          {state === "running" ? "Analyzing…" : "Check my website"}
         </button>
       </form>
       <p className="ck-note no-print">
@@ -312,7 +312,7 @@ export default function SiteChecker() {
               </span>
             </div>
             <div className="ar-actions no-print">
-              <button type="button" className="btn btn-lime" onClick={() => setPrinting(true)}>
+              <button type="button" className="btn btn-primary" onClick={() => setPrinting(true)}>
                 <Icon name="file" size={16} /> Download PDF report
               </button>
               <button type="button" className="btn btn-ghost" onClick={() => run()}>
@@ -597,8 +597,8 @@ export default function SiteChecker() {
                 these issues are solved by a new, fast website from $100.
               </span>
             </div>
-            <Link className="btn btn-lime btn-lg" href="/contact" data-plan="starter">
-              Get my free fix plan <Icon name="arrow-up-right" size={18} />
+            <Link className="btn btn-primary btn-lg" href="/contact" data-plan="starter">
+              Get my free fix plan
             </Link>
           </div>
           <div className="ar-print-foot print-only">

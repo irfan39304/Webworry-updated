@@ -1,4 +1,4 @@
-# WebWorry — Next.js website (v11)
+# WebWorry — Next.js website (v12)
 
 Animated, SEO-focused marketing site for WebWorry's $100 starter websites, aimed at US small businesses.
 
@@ -85,28 +85,27 @@ Any link or button can pre-fill the form, even from another page:
 - Hero and page headers use CSS entrance animations (no JS wait) for better LCP.
 - Preview the production build: `npm run build; npm start`.
 
+## v12: one consistent, professional design
+- **Styles**: `app/globals.css` holds the design tokens (colors, type sizes, spacing, corners) at the top, then buttons, header, home page, inner pages and breakpoints. `app/content.css` holds articles, comparisons, case studies and the website checker. Change a color once, in the tokens.
+- **Type**: Figtree everywhere, bundled in `lib/fonts/`. The name in the header is the real logo lettering (`components/Wordmark.tsx`).
+- **One main button**: "Get a free quote" is always the solid blue button and WhatsApp the outlined one. Keep it that way when you add a section.
+- **Home page**: hero with a live theme picker (`components/Hero.tsx`, `ThemeShowcase.tsx`), reasons and sample quote (`WhyUs.tsx`), themes (`ThemeRow.tsx`), prices, steps, work, industries, questions, form.
+- **Theme pictures**: `public/images/theme-shelf/`. Retake one if you change that theme.
+- **Guide covers** without their own photo are chosen in `lib/photos.ts`.
+
 ## v11 — faster, shorter, easier to contact
 - **To see the real speed** run `npm run build` once, then `npm start`. `npm run dev` is for editing: it prepares each page the first time you open it, so it always feels slower. It now uses Turbopack.
 - **Packages** live in `lib/packages.ts`: Starter $100 (up to 5 pages), Business $249 (up to 12), Growth $499 (up to 30), then a custom quote. A few guides and page descriptions repeat the prices in their text, so search for the old price when you change one.
 - **WhatsApp links** open with the visitor's business name, theme, color and package already written (`lib/enquiry.ts`, `components/ClickSignals.tsx`).
-- **Phones**: the last block of `app/shop.css` keeps pages short.
-- **Colors**: calmer blue, honey yellow and cream, set at the top of `app/globals.css`.
 - **Home page**: `WhyUs` (reasons in `lib/content.ts`) and `OtherProjects` (existing websites and big projects).
 
 ## v10 — make it theirs, and tell the whole price
-- **Try it with your business**: the name and color a visitor types (`components/HeroName.tsx`, `components/PreviewForm.tsx`) appear in every theme preview and in the quote form. Kept in the browser (`lib/quote.ts`). Colors are in `lib/brandColors.ts`.
+- **Try it with your business**: the name and color a visitor types (`components/ThemeShowcase.tsx`, `components/PreviewForm.tsx`) appear in every theme preview and in the quote form. Kept in the browser (`lib/quote.ts`). Colors are in `lib/brandColors.ts`.
 - **Sample themes make no claims**: no ratings, customer counts or invented reviews. Keep it that way when you edit `lib/designs.ts`.
 - **Cost receipt** (`components/Receipt.tsx`): domain and hosting figures come from `runningCosts` in `lib/runningCosts.ts`, which also feeds the compare pages, guides and FAQ. Checked December 2026; check them again once a year.
 - **Quote form**: only a name and one way to reply (email or WhatsApp number) are required. "Send it on WhatsApp" opens a message with everything typed so far. The chosen package and theme sit under "Change".
 - **Team section on /about**: hidden until you add real names and photos to `team` in `lib/site.ts`.
 - **Page loading** shows a thin bar (`components/NavProgress.tsx`) and never covers the page.
-
-## v9 — new look
-- **Idea**: the price is on the tag. White pages, cobalt blue, marigold yellow and a swinging price tag (`components/PriceTag.tsx`).
-- **Styles**: `app/globals.css` holds the colors and type, `app/brand.css` the content components and checker report, `app/shop.css` (loaded last) the page layouts.
-- **Color blocks**: add `on-blue` or `on-sun` to a section and its text, lines and buttons adjust.
-- **Theme shelf** (`components/ThemeShelf.tsx`): screenshots of the 12 themes in `public/images/theme-shelf/`. Retake one if you change that theme.
-- **Fonts**: Sofia Sans Condensed for headings, Instrument Sans for text. All fonts are bundled in `lib/fonts/`, so starting or building the site needs no download from Google.
 
 ## v8 — enquiries, speed, accessibility
 - **Quote form** remembers the package, theme and price-builder answers a visitor picked, on any page (`lib/quote.ts`, `components/ClickSignals.tsx`).

@@ -69,9 +69,9 @@ export default function PriceBuilder() {
       <div className="wrap">
         <div className="head" data-reveal>
           <h2 id="builder-title">
-            Know your price <span className="grad">before we even talk.</span>
+            Not sure which package fits?
           </h2>
-          <p className="lead">Pick how many pages you need and what the site should do. We&apos;ll show the right package instantly.</p>
+          <p className="lead">Choose the pages and features you need and we&apos;ll point you to the right one.</p>
         </div>
 
         <div className="pb" data-reveal>
@@ -155,14 +155,14 @@ export default function PriceBuilder() {
               </ul>
             )}
             <div className="pb-cta">
-              <a className="btn btn-lime btn-block" href="#contact" data-plan={pkg?.id ?? "custom"} data-brief={brief}>
-                Get a free quote <Icon name="arrow-up-right" size={17} />
+              <a className="btn btn-primary btn-block" href="#contact" data-plan={pkg?.id ?? "custom"} data-brief={brief}>
+                Get a free quote
               </a>
-              <a className="btn btn-wa btn-block" href={whatsappLink(summary)} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-ghost btn-block" href={whatsappLink(summary)} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon size={18} /> Send on WhatsApp
               </a>
             </div>
-            <small className="pb-fine">Final scope and price confirmed in your written quote. Domain &amp; hosting are separate: see the full cost below.</small>
+            <small className="pb-fine">Final scope and price confirmed in your written quote. Domain &amp; hosting are separate: see the full cost above.</small>
           </aside>
         </div>
       </div>

@@ -61,17 +61,16 @@ export default function UsaPage() {
       />
       <PageHero
         crumbs={[{ name: "Web design for US businesses", href: "/website-design-usa" }]}
-        eyebrow="Serving the USA"
         title={
           <>
-            Affordable web design &amp; development for <span className="grad">US small businesses.</span>
+            Affordable web design &amp; development for US small businesses.
           </>
         }
         sub="A remote-first web development team serving businesses across the United States. Professional, mobile-friendly, SEO-ready websites from $100, with clear USD pricing and no agency overhead."
-        visual={<HeroDevices design="haven-realty" phone="fixit-pro" url="yourcompany.us" chips={[{ icon: "globe", text: "Serving all 50 states" },{ icon: "clock", text: "Overlap with US hours" },{ icon: "shield", text: "USD pricing" }]} />}
+        visual={<HeroDevices design="haven-realty" phone="fixit-pro" url="yourcompany.us" />}
       >
-        <a className="btn btn-lime btn-lg shine" href="#contact" data-plan="starter">
-          Get a free quote <Icon name="arrow-up-right" size={18} />
+        <a className="btn btn-primary btn-lg" href="#contact" data-plan="starter">
+          Get a free quote
         </a>
         <Link className="btn btn-ghost btn-lg" href="/designs">
           Browse themes
@@ -86,9 +85,8 @@ export default function UsaPage() {
       <section className="sec" aria-labelledby="tz-title">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">Working across time zones</span>
             <h2 id="tz-title">
-              Your morning is our <span className="grad">evening.</span>
+              Your morning is our evening
             </h2>
             <p className="lead">
               We&apos;re in Pakistan (PKT, UTC+5, no daylight saving). Here is what 9:00 am in your time zone looks like for us, so calls and WhatsApp replies are easy to plan.
@@ -127,14 +125,12 @@ export default function UsaPage() {
       <section className="sec" aria-labelledby="usa-why">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">Built for US customers</span>
-            <h2 id="usa-why">Why US businesses work with <span className="grad">WebWorry.</span></h2>
+            <h2 id="usa-why">Why US businesses work with WebWorry</h2>
             <p className="lead">We&apos;re upfront about where we are and how we work, and we build every site with US customers and Google in mind.</p>
           </div>
           <div className="why-grid">
             {points.map((p, i) => (
-              <article className="card" key={p.t} data-reveal data-spot style={d((i % 3) * 0.08)}>
-                <span className="icon-box"><Icon name={p.icon} size={22} /></span>
+              <article className="card" key={p.t} data-reveal style={d((i % 3) * 0.08)}>
                 <h3>{p.t}</h3>
                 <p>{p.d}</p>
               </article>
@@ -146,8 +142,7 @@ export default function UsaPage() {
       <section className="sec sec-alt" aria-labelledby="usa-ind">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">Industries</span>
-            <h2 id="usa-ind">Websites for the businesses <span className="grad">Americans rely on.</span></h2>
+            <h2 id="usa-ind">Websites for the businesses Americans rely on</h2>
           </div>
           <ul className="chips" data-reveal>
             {industries.map((i) => (
@@ -169,7 +164,7 @@ export default function UsaPage() {
           { heading: "Before you decide", items: [keyPages.pricing, keyPages.about, keyPages.compare] },
         ]}
       />
-      <ContactSection title={<>Let&apos;s build your <span className="grad">US business website.</span></>} />
+      <ContactSection title={<>Let&apos;s build your US business website</>} />
     </>
   );
 }

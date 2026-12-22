@@ -124,14 +124,6 @@ export const faqs: { q: string; a: string }[] = [
 ];
 
 /** Seal badges under the home hero. Each one is a promise the site already makes elsewhere: keep them true. */
-export const seals: { icon: IconName; v: string; t: string; d: string }[] = [
-  { icon: "wallet", v: "$100", t: "Starting price", d: "Yours is fixed in writing first" },
-  { icon: "lock", v: "100%", t: "Yours to keep", d: "You own the site & content" },
-  { icon: "headphones", v: "24h", t: "Real replies", d: "From the people building it" },
-  { icon: "rocket", v: "5–7", t: "Days to launch", d: "Typical Starter build" },
-  { icon: "refresh", v: "0", t: "Subscriptions", d: "No WebWorry lock-in" },
-  { icon: "shield", v: "SSL", t: "Secure by default", d: "HTTPS-ready on every site" },
-];
 
 /** "Check us yourself": verifiable proof instead of reviews we don't have yet. */
 export const proofChecks: { icon: IconName; t: string; d: string; cta: string; href: string; external?: boolean }[] = [

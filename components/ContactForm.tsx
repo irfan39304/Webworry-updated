@@ -235,11 +235,11 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
           </label>
         </div>
 
-        <button className="btn btn-lime shine form-submit" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Get my free quote"} <Icon name="send" size={16} />
+        <button className="btn btn-primary form-submit" type="submit" disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Get my free quote"}
         </button>
         <a
-          className="btn btn-wa btn-block form-wa"
+          className="btn btn-ghost btn-block form-wa"
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
@@ -247,7 +247,7 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
             if (formRef.current) e.currentTarget.href = whatsappLink(textFrom(formRef.current));
           }}
         >
-          <WhatsAppIcon size={18} /> Or send it on WhatsApp
+          <WhatsAppIcon size={18} /> Send it on WhatsApp instead
         </a>
 
         {status === "error" && (

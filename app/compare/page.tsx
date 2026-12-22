@@ -21,8 +21,8 @@ export default function CompareHub() {
     <>
       <PageHero
         crumbs={[{ name: "Compare", href: "/compare" }]}
-        eyebrow={`Honest comparisons · prices checked ${pricesChecked}`}
-        title={<>Website builder or a pro? <span className="grad">Compare honestly.</span></>}
+        meta={`Honest comparisons · prices checked ${pricesChecked}`}
+        title={<>Website builder or a pro? Compare honestly</>}
         sub="Builders like Wix, Squarespace and WordPress.com are great for some businesses. Here's when they make sense, when they don't, and what each really costs over time."
       />
       <section className="sec sec-light" aria-label="Comparisons">

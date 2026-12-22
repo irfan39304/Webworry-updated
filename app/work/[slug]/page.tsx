@@ -63,7 +63,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
       <PageHero
         crumbs={[{ name: "Our work", href: "/work" }, { name: c.client, href: `/work/${c.slug}` }]}
-        eyebrow={`${c.industry} · ${c.location}`}
+        meta={`${c.industry} · ${c.location}`}
         title={c.client}
         sub={c.summary}
         visual={
@@ -73,8 +73,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         }
       >
         {c.url && (
-          <a className="btn btn-lime btn-lg" href={c.url} target="_blank" rel="noopener">
-            Visit the live site <Icon name="arrow-up-right" size={18} />
+          <a className="btn btn-primary btn-lg" href={c.url} target="_blank" rel="noopener">
+            Visit the live site
           </a>
         )}
         <Link className="btn btn-ghost btn-lg" href="/contact">
@@ -113,14 +113,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       <section className="sec sec-light" aria-labelledby="story-title">
         <div className="wrap cs-story">
           <div data-reveal>
-            <span className="eyebrow">The challenge</span>
-            <h2 id="story-title">Where they started.</h2>
+            <h2 id="story-title">Where they started</h2>
             {c.challenge.map((p) => (
               <p className="lead" key={p}>{p}</p>
             ))}
           </div>
           <div className="card cs-approach" data-reveal style={d(0.1)}>
-            <span className="eyebrow">What we did</span>
             <ol>
               {c.approach.map((a, i) => (
                 <li key={a}>
@@ -137,9 +135,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <section className="sec ba-sec" aria-labelledby="result-title">
           <div className="wrap">
             <div className="head center" data-reveal>
-              <span className="eyebrow">{c.beforeAfter ? "Drag to compare" : "The finished homepage"}</span>
               <h2 id="result-title">
-                {c.beforeAfter ? <>Before and <span className="grad">after.</span></> : <>The new <span className="grad">website.</span></>}
+                {c.beforeAfter ? <>Before and after.</> : <>The new website.</>}
               </h2>
             </div>
             <div className="ba-frame" data-reveal>

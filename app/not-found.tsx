@@ -11,7 +11,7 @@ export default function NotFound() {
         <h1>This page wandered off.</h1>
         <p className="lead">But your website doesn&apos;t have to. Let&apos;s get your business online.</p>
         <div className="hero-cta nf-cta">
-          <Link className="btn btn-lime btn-lg" href="/">
+          <Link className="btn btn-primary btn-lg" href="/">
             Back to home
           </Link>
           <Link className="btn btn-ghost btn-lg" href="/contact">

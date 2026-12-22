@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon, WhatsAppIcon, type IconName } from "./Icon";
 import { whatsappLink } from "@/lib/site";
+import Wordmark from "./Wordmark";
 
 type Dd = "services" | "industries" | null;
 
@@ -83,20 +84,21 @@ export default function Header({ services, industries }: { services: NavItem[]; 
 
   return (
     <>
-      <div className="progress" aria-hidden="true" />
       <header className={`hdr${scrolled || open ? " scrolled" : ""}`}>
         <div className="wrap hdr-in">
           <Link href="/" className="brand" aria-label="WebWorry home" onClick={close}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="brand-logo" src="/logo-mark-80.webp" alt="" width={40} height={40} />
-            <span className="brand-name">
-              Web<i>Worry</i>
-            </span>
+            <Wordmark />
           </Link>
 
           <nav ref={navRef} id="main-nav" className={`nav${open ? " open" : ""}`} aria-label="Main navigation">
             <Link href="/designs" onClick={close}>
               Themes
+            </Link>
+
+            <Link href="/pricing" onClick={close}>
+              Pricing
             </Link>
 
             <div className={`dd${dd === "services" ? " dd-open" : ""}`}>
@@ -123,13 +125,9 @@ export default function Header({ services, industries }: { services: NavItem[]; 
               </div>
             </div>
 
-            <Link href="/pricing" onClick={close}>
-              Pricing
-            </Link>
-
             <div className={`dd${dd === "industries" ? " dd-open" : ""}`}>
               <Link href="/websites-for" onClick={close}>
-                Who we help
+                Industries
               </Link>
               <button className="dd-btn" aria-label="Show industries menu" aria-expanded={dd === "industries"} onClick={() => toggle("industries")}>
                 <Icon name="chevron" size={16} />
@@ -146,26 +144,26 @@ export default function Header({ services, industries }: { services: NavItem[]; 
               </div>
             </div>
 
-            <Link className="nav-check" href="/free-website-checker" onClick={close}>
-              <Icon name="gauge" size={15} /> Check my website <span className="nav-free">Free</span>
-            </Link>
-            <Link href="/blog" onClick={close}>
-              Blog
-            </Link>
             <Link href="/about" onClick={close}>
               About
+            </Link>
+            <Link className="nav-m-only" href="/free-website-checker" onClick={close}>
+              Free website checker
+            </Link>
+            <Link className="nav-m-only" href="/blog" onClick={close}>
+              Guides
             </Link>
             <Link className="nav-m-only" href="/contact" onClick={close}>
               Contact
             </Link>
 
-            <Link className="btn btn-lime nav-cta-m" href="/contact" data-plan="starter" onClick={close}>
-              Get my $100 website <Icon name="arrow-up-right" size={16} />
+            <Link className="btn btn-primary nav-cta-m" href="/contact" data-plan="starter" onClick={close}>
+              Get a free quote
             </Link>
           </nav>
 
-          <Link className="btn btn-lime hdr-cta" href="/contact" data-plan="starter">
-            Get my $100 website <Icon name="arrow-up-right" size={16} />
+          <Link className="btn btn-primary hdr-cta" href="/contact" data-plan="starter">
+            Get a free quote
           </Link>
 
           <button ref={burgerRef} className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen((v) => !v)}>
@@ -175,10 +173,10 @@ export default function Header({ services, industries }: { services: NavItem[]; 
       </header>
 
       <aside className={`mcta${showBar && !atForm ? " show" : ""}`} aria-label="Quick contact" inert={!showBar || atForm}>
-        <Link className="btn btn-lime" href="/contact" data-plan="starter">
-          Get my $100 website
+        <Link className="btn btn-primary" href="/contact" data-plan="starter">
+          Get a free quote
         </Link>
-        <a className="btn btn-wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <a className="btn btn-ghost" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
           <WhatsAppIcon size={20} /> <span>WhatsApp</span>
         </a>
       </aside>

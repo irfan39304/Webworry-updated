@@ -19,7 +19,7 @@ export default function PreviewForm() {
           value={business}
           maxLength={MAX_BUSINESS}
           autoComplete="organization"
-          placeholder="Type it and watch the preview"
+          placeholder="Type your business name"
           onChange={(e) => saveQuote({ business: e.target.value })}
           onBlur={() => business.trim() && track("preview_name")}
         />
@@ -28,7 +28,7 @@ export default function PreviewForm() {
         <legend>Your color</legend>
         <label className="pv-own" title="The theme's own colors">
           <input type="radio" name={id} checked={!color} onChange={() => saveQuote({ color: "" })} />
-          <span>Theme&apos;s own</span>
+          <span>Original</span>
         </label>
         {brandColors.map((c) => (
           <label key={c.id} title={c.name} className="pv-dot" style={{ "--c": c.hex, "--ci": c.ink } as React.CSSProperties}>

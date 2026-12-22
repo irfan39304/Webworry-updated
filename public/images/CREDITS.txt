@@ -14,7 +14,6 @@ professional-services/hero.webp  <-  photo-1778873750399-338b94f7feda
 site/story-design.webp  <-  photo-1559028012-481c04fa702d
 site/story-sketch.webp  <-  photo-1581291518857-4e27b48ff24e
 site/story-phone.webp  <-  photo-1592179900370-57ae776846a2
-site/cta.webp  <-  photo-1531297484001-80022131f5a1
 services/web-development.webp  <-  photo-1571171637578-41bc2dd41cd2
 services/website-design.webp  <-  photo-1626968361222-291e74711449
 services/software-development.webp  <-  photo-1607799279861-4dd421887fb3
@@ -24,7 +23,6 @@ services/website-redesign.webp  <-  photo-1581291518570-03a26006fb21
 services/seo-services.webp  <-  photo-1594663653925-365bcbf7ef86
 services/landing-page-design.webp  <-  photo-1678690832311-bb6e361989ca
 blog/how-much-does-a-website-cost.webp  <-  photo-1711606815631-38d32cdaec3e
-blog/what-does-a-100-dollar-website-include.webp  <-  photo-1619597455322-4fbbd820250a
 blog/web-development-vs-web-design.webp  <-  photo-1602576666092-bf6447a729fc
 blog/local-seo-checklist-small-business-website.webp  <-  photo-1548345680-f5475ea5df84
 blog/do-small-businesses-need-a-website.webp  <-  photo-1791297754540-e10f0bf8a900
@@ -88,4 +86,3 @@ themes/luxe-cuts/1.webp  <-  photo-1675034743339-0b0747047727
 themes/luxe-cuts/2.webp  <-  photo-1712213396688-c6f2d536671f
 themes/luxe-cuts/3.webp  <-  photo-1634449571010-02389ed0f9b0
 people/a2.webp  <-  photo-1705645930353-0e335311ef20
-site/proof.webp - Unsplash photo-1773146916231-e6aeae932080 (maker at her workshop desk)

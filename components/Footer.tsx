@@ -5,6 +5,7 @@ import SocialIcon, { socialName } from "./SocialIcon";
 import { services } from "@/lib/services";
 import { posts } from "@/lib/posts";
 import { site, whatsappLink } from "@/lib/site";
+import Wordmark from "./Wordmark";
 
 /** Short footer labels, so nothing wraps or gets cut off. */
 const industryLabels: [string, string][] = [
@@ -43,7 +44,7 @@ export default function Footer() {
           <Link href="/" className="brand" aria-label="WebWorry home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="brand-logo" src="/logo-mark-80.webp" alt="" width={40} height={40} />
-            <span className="brand-name">WebWorry</span>
+            <Wordmark />
           </Link>
           <p>Websites for small businesses and startups, from ${site.startingPrice}. Designed, built and launched for you.</p>
           <ul className="f2-contact">
@@ -74,7 +75,7 @@ export default function Footer() {
         </nav>
 
         <nav className="f2-col" aria-label="Websites by industry">
-          <h2>Who we help</h2>
+          <h2>Industries</h2>
           <ul>
             {industryLabels.map(([slug, label]) => (
               <li key={slug}><Link href={`/websites-for/${slug}`}>{label}</Link></li>
@@ -98,7 +99,7 @@ export default function Footer() {
         </nav>
 
         <nav className="f2-col" aria-label="Guides">
-          <h2>Popular guides</h2>
+          <h2>Guides</h2>
           <ul>
             {guides.map(([slug, label]) => (
               <li key={slug}><Link href={`/blog/${slug}`}>{label}</Link></li>

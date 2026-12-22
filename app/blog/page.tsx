@@ -23,10 +23,9 @@ export default function BlogPage() {
     <>
       <PageHero
         crumbs={[{ name: "Blog", href: "/blog" }]}
-        eyebrow="Guides & resources"
         title={
           <>
-            Website &amp; SEO advice for <span className="grad">small business owners.</span>
+            Guides for small business owners
           </>
         }
         sub="Straightforward guides on website costs, design, development and local SEO, so you can make confident decisions."
@@ -34,7 +33,7 @@ export default function BlogPage() {
       <section className="sec blog-index" aria-label="Articles">
         <div className="wrap post-grid">
           {posts.map((p, i) => (
-            <Link href={`/blog/${p.slug}`} className="card post-card" key={p.slug} data-reveal data-spot style={d((i % 3) * 0.08)}>
+            <Link href={`/blog/${p.slug}`} className="card post-card" key={p.slug} data-reveal style={d((i % 3) * 0.08)}>
               <PostCover slug={p.slug} />
               <span className="tag">{p.tag}</span>
               <h2 className="post-h">{p.title}</h2>

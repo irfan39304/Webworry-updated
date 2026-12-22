@@ -101,16 +101,15 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
       />
       <PageHero
         crumbs={[{ name: "Themes", href: "/designs" }, { name: ds.name, href: `/designs/${ds.slug}` }]}
-        eyebrow={ds.category}
         title={
           <>
-            {ds.name}, a <span className="grad">{tpl.toLowerCase()}</span> we set up for you
+            {ds.name}, a {tpl.toLowerCase()} we set up for you
           </>
         }
         sub={`${ds.tagline} Scroll the preview below to see every section. Pick it and we swap in your logo, photos, colors and words, from $100. Or use it as a starting point for something fully custom.`}
       >
-        <a className="btn btn-lime btn-lg shine" href="#contact" data-design={ds.slug} data-plan="starter">
-          Choose this theme <Icon name="arrow-up-right" size={18} />
+        <a className="btn btn-primary btn-lg" href="#contact" data-design={ds.slug} data-plan="starter">
+          Use this design
         </a>
         <Link className="btn btn-ghost btn-lg" href="/designs">
           All themes
@@ -140,8 +139,7 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
       <section className="sec sec-alt" aria-labelledby="details-title">
         <div className="wrap detail-grid">
           <div data-reveal>
-            <span className="eyebrow">What&apos;s included</span>
-            <h2 id="details-title">Inside the {ds.name} template.</h2>
+            <h2 id="details-title">Inside the {ds.name} template</h2>
             <p className="lead">
               <b>Best for:</b> {ds.bestFor}
             </p>
@@ -170,7 +168,7 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
               <dd><b>$100</b> (Starter, up to 5 pages)</dd>
             </dl>
             <a className="btn btn-ghost spec-custom" href="#contact" data-design="custom" data-plan="starter">
-              Prefer something original? Go custom <Icon name="sparkles" size={16} />
+              Prefer something original? Go custom
             </a>
             <Link className="more" href={`/websites-for/${ds.industry}`}>
               {ds.category} website design guide <Icon name="arrow-up-right" size={15} />
@@ -183,8 +181,7 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
         <section className="sec" aria-labelledby="why-theme-title">
           <div className="wrap guide-grid">
             <div data-reveal>
-              <span className="eyebrow">Why it works</span>
-              <h2 id="why-theme-title">Why this layout works.</h2>
+              <h2 id="why-theme-title">Why this layout works</h2>
               {g.why.map((p) => (
                 <p className="lead" key={p}>{p}</p>
               ))}
@@ -213,9 +210,9 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
         </section>
       )}
 
-      <Faq items={faqs} title={`${ds.name} theme FAQs`} id="faq" />
+      <Faq items={faqs} title={`${ds.name} theme questions`} id="faq" />
       <RelatedLinks groups={relatedForDesign(ds.slug, ds.industry)} />
-      <ContactSection title={<>Get the {ds.name} design for <span className="grad">your business.</span></>} />
+      <ContactSection title={<>Get the {ds.name} design for your business</>} />
     </>
   );
 }

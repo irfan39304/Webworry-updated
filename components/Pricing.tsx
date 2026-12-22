@@ -3,30 +3,15 @@ import { whatsappLink } from "@/lib/site";
 import { d } from "@/lib/ui";
 import { packages } from "@/lib/content";
 
-export default function Pricing({ id = "pricing", heading = true }: { id?: string; heading?: boolean }) {
+export default function Pricing({ id = "pricing" }: { id?: string }) {
   return (
     <section className="sec pricing" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <div className="head" data-reveal>
-          <h2 id={`${id}-title`}>
-            {heading ? (
-              <>
-                Clear prices. <span className="grad">No hidden fees.</span>
-              </>
-            ) : (
-              <>Website packages</>
-            )}
-          </h2>
-          <p className="lead">
-            These are starting prices. You get one exact price in writing before you pay, and the final invoice matches it.
-          </p>
-        </div>
-
+        <h2 id={`${id}-title`} className="sr-only">Website packages</h2>
         <div className="price-grid">
           {packages.map((p, i) => (
-            <article className={`price-card${p.featured ? " feat" : ""}`} key={p.id} data-tilt="4" data-reveal style={d(i * 0.1)}>
+            <article className={`price-card${p.featured ? " feat" : ""}`} key={p.id} data-reveal style={d(i * 0.1)}>
               {p.badge && <span className="ribbon">{p.badge}</span>}
-              <span className="price-label">{p.label}</span>
               <h3>{p.name}</h3>
               <div className="price">
                 <span className="cur">$</span>
@@ -42,11 +27,11 @@ export default function Pricing({ id = "pricing", heading = true }: { id?: strin
                 ))}
               </ul>
               <a
-                className={`btn ${p.featured || p.id === "starter" ? "btn-lime shine" : "btn-ghost"} btn-block`}
+                className={`btn ${p.featured ? "btn-primary" : "btn-ghost"} btn-block`}
                 href="#contact"
                 data-plan={p.id}
               >
-                {p.cta} <Icon name="arrow-up-right" size={16} />
+                {p.cta}
               </a>
             </article>
           ))}
@@ -58,9 +43,9 @@ export default function Pricing({ id = "pricing", heading = true }: { id?: strin
             <p>Big websites, online stores and custom software get their own quote, with one fixed price in writing.</p>
           </div>
           <a className="btn btn-ghost btn-lg" href="#contact" data-plan="custom">
-            Get a custom quote <Icon name="arrow-up-right" size={16} />
+            Get a custom quote
           </a>
-          <a className="btn btn-wa btn-lg" href={whatsappLink()} data-plan="custom" target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-ghost btn-lg" href={whatsappLink()} data-plan="custom" target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} /> WhatsApp
           </a>
         </div>

@@ -6,8 +6,8 @@ import type { Design } from "@/lib/designs";
 
 export default function DesignCard({ design, index = 0, contactHref = "#contact" }: { design: Design; index?: number; contactHref?: string }) {
   return (
-    <article className="dcard" data-tilt="5" data-reveal style={delay((index % 3) * 0.08)}>
-      <Link href={`/designs/${design.slug}`} className="dcard-media" aria-label={`Preview the ${design.name} theme`}>
+    <article className="dcard" data-reveal style={delay((index % 3) * 0.08)}>
+      <Link href={`/designs/${design.slug}`} className="dcard-media" aria-label={`View full theme: ${design.name}`}>
         <BrowserFrame>
           <DesignPreview design={design} />
         </BrowserFrame>
@@ -27,11 +27,11 @@ export default function DesignCard({ design, index = 0, contactHref = "#contact"
           ))}
         </div>
         <div className="dcard-actions">
-          <Link className="btn btn-ghost" href={`/designs/${design.slug}`} aria-label={`Preview the ${design.name} theme`}>
+          <Link className="btn btn-ghost" href={`/designs/${design.slug}`} aria-label={`Preview ${design.name}`}>
             Preview
           </Link>
-          <a className="btn btn-lime" href={contactHref} data-design={design.slug} data-plan="starter" aria-label={`Choose the ${design.name} theme`}>
-            Choose this theme
+          <a className="btn btn-primary" href={contactHref} data-design={design.slug} data-plan="starter" aria-label={`Use this design: ${design.name}`}>
+            Use this design
           </a>
         </div>
       </div>

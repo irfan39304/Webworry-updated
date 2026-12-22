@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import "./content.css";
 import "./globals.css";
-import "./brand.css";
-import "./shop.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Animations from "@/components/Animations";
@@ -17,8 +16,7 @@ import { services } from "@/lib/services";
 import { site, whatsappLink } from "@/lib/site";
 
 // The fonts are bundled with the site, so nothing is downloaded from Google when it starts or builds.
-const display = localFont({ src: "../lib/fonts/sofia-sans-condensed.woff2", weight: "1 1000", variable: "--font-display", display: "swap" });
-const body = localFont({ src: "../lib/fonts/instrument-sans.woff2", weight: "400 700", variable: "--font-body", display: "swap" });
+const sans = localFont({ src: "../lib/fonts/figtree.woff2", weight: "300 900", variable: "--font-sans", display: "swap" });
 // Only the theme previews use these, so the browser fetches them when a page needs them.
 const themeDisplay = localFont({ src: "../lib/fonts/manrope.woff2", weight: "200 800", variable: "--font-theme", display: "swap", preload: false });
 const themeBody = localFont({ src: "../lib/fonts/inter.woff2", weight: "100 900", variable: "--font-theme-body", display: "swap", preload: false });
@@ -141,7 +139,7 @@ const navItems = (list: { slug: string; name: string; icon: IconName }[]) => lis
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${themeDisplay.variable} ${themeBody.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${themeDisplay.variable} ${themeBody.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables scroll-reveal styles only when JS is running, so content is always visible to crawlers & no-JS users. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

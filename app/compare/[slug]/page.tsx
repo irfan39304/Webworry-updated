@@ -38,12 +38,12 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
       <JsonLd data={faqSchema(c.faqs)} />
       <PageHero
         crumbs={[{ name: "Compare", href: "/compare" }, { name: `WebWorry vs ${c.name}`, href: `/compare/${c.slug}` }]}
-        eyebrow={`Side by side · prices checked ${pricesChecked}`}
-        title={<>WebWorry vs {c.name}: <span className="grad">which is right for you?</span></>}
+        meta={`Side by side · prices checked ${pricesChecked}`}
+        title={<>WebWorry vs {c.name}: which is right for you?</>}
         sub={c.intro}
       >
-        <Link className="btn btn-lime btn-lg" href="/contact">
-          Get a free quote <Icon name="arrow-up-right" size={18} />
+        <Link className="btn btn-primary btn-lg" href="/contact">
+          Get a free quote
         </Link>
         <Link className="btn btn-ghost btn-lg" href="/free-website-checker">
           Check your current site
@@ -55,9 +55,8 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
       <section className="sec sec-light" aria-labelledby="cmp-table-title">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">Side by side</span>
             <h2 id="cmp-table-title">
-              {c.name} vs WebWorry, <span className="grad">point by point.</span>
+              {c.name} vs WebWorry, point by point
             </h2>
           </div>
           <div className="cmp-table" role="table" aria-label={`${c.name} compared with WebWorry`} data-reveal>
@@ -85,9 +84,8 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
       <section className="sec" aria-labelledby="cmp-cost-title">
         <div className="wrap split-text">
           <div data-reveal>
-            <span className="eyebrow">The real cost</span>
             <h2 id="cmp-cost-title">
-              What you pay <span className="grad">over three years.</span>
+              What you pay over three years
             </h2>
             <p className="lead">
               Small bills add up on both sides, so here are both: {c.name}&apos;s entry plan for a business with its own
@@ -121,8 +119,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
       <section className="sec sec-light" aria-labelledby="cmp-about-title">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">About {c.name}</span>
-            <h2 id="cmp-about-title">What {c.name} does well, <span className="grad">and the trade-offs.</span></h2>
+            <h2 id="cmp-about-title">What {c.name} does well, and the trade-offs</h2>
           </div>
           <div className="prose" data-reveal style={{ maxWidth: 780 }}>
             {c.about.map((p) => (
@@ -145,15 +142,15 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
                   <li key={t}><Icon name="check" size={16} /> {t}</li>
                 ))}
               </ul>
-              <Link className="btn btn-lime" href="/contact">
-                Get my $100 website <Icon name="arrow-up-right" size={16} />
+              <Link className="btn btn-primary" href="/contact">
+                Get a free quote
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <Faq items={c.faqs} title={`WebWorry vs ${c.name} FAQs`} />
+      <Faq items={c.faqs} title={`WebWorry vs ${c.name} questions`} />
       <RelatedLinks
         groups={[
           { heading: "Other comparisons", items: others.map((o) => ({ href: `/compare/${o.slug}`, title: `WebWorry vs ${o.name}` })) },

@@ -1,9 +1,9 @@
 import Hero from "@/components/Hero";
 import { Process, Industries } from "@/components/Sections";
-import ThemePreview from "@/components/ThemePreview";
+import ThemeRow from "@/components/ThemeRow";
 import OtherProjects from "@/components/OtherProjects";
 import PriceStrip from "@/components/PriceStrip";
-import { WhyUs, TrustSeals } from "@/components/TrustProof";
+import WhyUs from "@/components/WhyUs";
 import WorkTeaser from "@/components/WorkTeaser";
 import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
@@ -50,15 +50,14 @@ export default function Home() {
     <>
       <JsonLd data={homeSchema} />
       <Hero />
-      <ThemePreview />
-      <TrustSeals />
-      <PriceStrip />
       <WhyUs />
+      <ThemeRow />
+      <PriceStrip />
       <Process />
       <WorkTeaser />
       <Industries />
       <OtherProjects />
-      <Faq items={faqs} title="Website design questions, answered." />
+      <Faq items={faqs} title="Common questions" />
       <ContactSection />
     </>
   );

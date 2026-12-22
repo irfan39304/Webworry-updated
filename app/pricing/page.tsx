@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import HeroDevices from "@/components/HeroDevices";
 import Receipt from "@/components/Receipt";
 import PageHero from "@/components/PageHero";
 import Pricing from "@/components/Pricing";
@@ -45,18 +44,16 @@ export default function PricingPage() {
       />
       <PageHero
         crumbs={[{ name: "Pricing", href: "/pricing" }]}
-        eyebrow="Simple pricing"
         title={
           <>
-            Website packages from <span className="hl">$100.</span>
+            Website prices, fixed before you pay
           </>
         }
-        sub="Three clear packages, and a custom quote for anything bigger. Start small, upgrade whenever your business is ready."
-        visual={<HeroDevices design="shoply" phone="brightside" sticker={{ small: "from", big: "$100" }} chips={[{ icon: "check", text: "Fixed price" },{ icon: "shield", text: "You own it" },{ icon: "zap", text: "5–7 day launch" }]} />}
+        sub="Three packages from $100, and a custom quote for anything bigger. These are starting prices. Your exact price is in writing first, and the final invoice matches it."
       />
       <Pricing id="pricing" />
-      <PriceBuilder />
       <Receipt />
+      <PriceBuilder />
       <MarketCompare id="compare-pricing" />
       <Faq items={faqs.slice(0, 7)} title="Pricing questions" />
       <RelatedLinks

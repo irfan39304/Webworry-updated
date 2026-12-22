@@ -38,7 +38,6 @@ export const photoAlts: Record<string, string> = {
   "site/story-design": "Website design on a large monitor in a designer's studio",
   "site/story-sketch": "Designer sketching website wireframes by hand on paper",
   "site/story-phone": "Hands holding a smartphone showing a mobile website",
-  "site/cta": "Laptop glowing in the dark",
   "services/web-development": "Code on screens lit by a warm backlit keyboard",
   "services/website-design": "Designer's desk with a website layout on screen under purple light",
   "services/software-development": "Source code on a dark monitor",
@@ -48,7 +47,6 @@ export const photoAlts: Record<string, string> = {
   "services/seo-services": "Google search open on a phone",
   "services/landing-page-design": "Laptop showing a modern landing page",
   "blog/how-much-does-a-website-cost": "Calculator on top of budget charts",
-  "blog/what-does-a-100-dollar-website-include": "Desk setup with a monitor and keyboard under teal light",
   "blog/web-development-vs-web-design": "Interface design open on a laptop",
   "blog/local-seo-checklist-small-business-website": "Hand holding a phone showing a local map search",
   "blog/do-small-businesses-need-a-website": "Small shop front lit up at night",
@@ -64,12 +62,13 @@ Object.assign(photoAlts, {
   "blog/dental-website-cost": photoAlts["clinics"],
   "blog/real-estate-agent-website-cost": photoAlts["real-estate"],
   "blog/gym-website-cost": photoAlts["gyms-fitness"],
-  "blog/cheap-website-design": photoAlts["services/website-design"],
   "blog/wix-vs-hiring-a-web-designer": photoAlts["site/story-sketch"],
 });
 
 /** Guides without a photo of their own borrow one from elsewhere on the site. */
 const postCovers: Record<string, string> = {
+  "cheap-website-design": "services/landing-page-design",
+  "what-does-a-100-dollar-website-include": "site/story-design",
   "get-your-business-on-google-maps": "services/seo-services",
   "online-store-website-cost": "services/ecommerce-development",
   "website-accessibility-ada-small-business": "site/story-phone",

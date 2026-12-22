@@ -58,7 +58,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
       />
       <PageHero
         crumbs={[{ name: "Blog", href: "/blog" }, { name: p.tag, href: `/blog/${p.slug}` }]}
-        eyebrow={`${p.tag} · ${fmt(p.date)} · ${p.readMinutes} min read`}
+        meta={`${p.tag} · ${fmt(p.date)} · ${p.readMinutes} min read`}
         title={p.title}
         sub={p.description}
         visual={<PostCover slug={p.slug} className="stage" priority />}
@@ -104,8 +104,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                       <b>Need a website without the agency price?</b>
                       <small>Professional, mobile-friendly and SEO-ready from $100. Fixed price in writing before you pay.</small>
                     </div>
-                    <Link className="btn btn-lime" href="/contact">
-                      Get a free quote <Icon name="arrow-up-right" size={16} />
+                    <Link className="btn btn-primary" href="/contact">
+                      Get a free quote
                     </Link>
                   </aside>
                 )}
@@ -124,7 +124,8 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               </div>
             )}
             <div className="byline">
-              <span className="brand-mark">w.</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo-mark-80.webp" alt="" width={40} height={40} />
               <div>
                 <b>Written by the WebWorry team</b>
                 <small>Web development and website design for small businesses, from $100.</small>

@@ -1,9 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "./JsonLd";
-import { Icon, type IconName } from "./Icon";
 import { breadcrumbSchema } from "@/lib/seo";
-import { d } from "@/lib/ui";
 
 export type Crumb = { name: string; href: string };
 
@@ -23,53 +21,43 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
 
 export default function PageHero({
   crumbs,
-  eyebrow,
+  meta,
   title,
   sub,
-  icon,
   children,
   visual,
 }: {
   crumbs: Crumb[];
-  eyebrow?: string;
+  /** small line above the title, only for facts such as a date */
+  meta?: string;
   title: ReactNode;
   sub?: ReactNode;
-  icon?: IconName;
   children?: ReactNode;
   visual?: ReactNode;
 }) {
   return (
-    <section className={`page-hero on-blue${visual ? " has-visual" : ""}`} aria-labelledby="page-title">
+    <section className={`page-hero${visual ? " has-visual" : ""}`} aria-labelledby="page-title">
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, ...crumbs.map((c) => ({ name: c.name, path: c.href }))])} />
       <div className="wrap">
         <Breadcrumbs crumbs={crumbs} />
         <div className={visual ? "hero-split" : undefined}>
         <div className="page-hero-body">
-          {icon && (
-            <span className="ph-icon" data-enter>
-              <Icon name={icon} size={30} />
-            </span>
-          )}
-          {eyebrow && (
-            <p className="eyebrow" data-enter style={d(0.04)}>
-              {eyebrow}
-            </p>
-          )}
-          <h1 id="page-title" data-enter style={d(0.08)}>
+          {meta && <p className="ph-meta">{meta}</p>}
+          <h1 id="page-title">
             {title}
           </h1>
           {sub && (
-            <p className="hero-sub" data-enter style={d(0.14)}>
+            <p className="hero-sub">
               {sub}
             </p>
           )}
           {children && (
-            <div className="hero-cta" data-enter style={d(0.2)}>
+            <div className="hero-cta">
               {children}
             </div>
           )}
         </div>
-        {visual && <div className="hero-visual-slot" data-enter style={d(0.12)}>{visual}</div>}
+        {visual && <div className="hero-visual-slot">{visual}</div>}
         </div>
       </div>
     </section>

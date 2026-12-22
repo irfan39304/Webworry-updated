@@ -22,9 +22,8 @@ export default function IndustriesHub() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: "Who we help", href: "/websites-for" }]}
-        eyebrow="Who we help"
-        title={<>Find the website <span className="grad">built for your business.</span></>}
+        crumbs={[{ name: "Industries", href: "/websites-for" }]}
+        title={<>Websites made for your kind of business</>}
         sub="Pick your industry to see what your customers look for, a theme designed for you, real examples and prices from $100."
       />
       <section className="sec sec-light" aria-label="Industries">
@@ -53,8 +52,8 @@ export default function IndustriesHub() {
               <b>Don&apos;t see your business?</b>
               <span>We also build for flower shops, bakeries, food sellers and every other kind of business. Tell us what you do and we&apos;ll suggest the best fit.</span>
             </div>
-            <Link className="btn btn-lime" href="/contact">
-              Get a free quote <Icon name="arrow-up-right" size={16} />
+            <Link className="btn btn-primary" href="/contact">
+              Get a free quote
             </Link>
           </div>
         </div>

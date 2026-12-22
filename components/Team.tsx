@@ -7,7 +7,7 @@ export default function Team() {
   return (
     <section className="sec" aria-labelledby="team-title">
       <div className="wrap">
-        <div className="head"><h2 id="team-title">Who builds your website.</h2></div>
+        <div className="head"><h2 id="team-title">Who builds your website</h2></div>
         <ul className="team">
           {site.team.map((m) => (
             <li key={m.name}>

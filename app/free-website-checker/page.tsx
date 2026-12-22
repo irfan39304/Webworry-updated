@@ -5,7 +5,7 @@ import Faq from "@/components/Faq";
 import RelatedLinks from "@/components/RelatedLinks";
 import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
-import { Icon, type IconName } from "@/components/Icon";
+import { type IconName } from "@/components/Icon";
 import { faqSchema, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { d } from "@/lib/ui";
@@ -74,8 +74,7 @@ export default function CheckerPage() {
       />
       <PageHero
         crumbs={[{ name: "Free website checker", href: "/free-website-checker" }]}
-        eyebrow="Free tool · no sign-up"
-        title={<>How good is your website, <span className="grad">really?</span></>}
+        title={<>How good is your website, really?</>}
         sub="A full audit with 70+ checks in about 15 seconds: speed, SEO, mobile, security, leads and content. You get a grade, your top fixes, a Google preview and a detailed report you can download as a PDF."
       />
 
@@ -88,15 +87,13 @@ export default function CheckerPage() {
       <section className="sec sec-light" aria-labelledby="ck-what">
         <div className="wrap">
           <div className="head" data-reveal>
-            <span className="eyebrow">What we check</span>
             <h2 id="ck-what">
-              Six areas that decide whether <span className="grad">visitors become customers.</span>
+              Six areas that decide whether visitors become customers
             </h2>
           </div>
           <div className="why-grid">
             {checks.map((c, i) => (
               <article className="card" key={c.t} data-reveal style={d(i * 0.08)}>
-                <span className="icon-box"><Icon name={c.icon} size={22} /></span>
                 <h3>{c.t}</h3>
                 <p>{c.d}</p>
               </article>
@@ -108,9 +105,8 @@ export default function CheckerPage() {
       <section className="sec" aria-labelledby="ck-why">
         <div className="wrap split-text">
           <div data-reveal>
-            <span className="eyebrow">Why it matters</span>
             <h2 id="ck-why">
-              Slow, clunky websites <span className="grad">quietly lose customers.</span>
+              Slow, clunky websites quietly lose customers
             </h2>
           </div>
           <div className="prose" data-reveal style={d(0.1)}>

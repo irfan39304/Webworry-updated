@@ -12,14 +12,14 @@ const options = designs.map(({ slug, name, category }) => ({ slug, name, categor
 export default function ContactSection({ title, page = false }: { title?: ReactNode; page?: boolean }) {
   const Title = page ? "h1" : "h2";
   return (
-    <section className={`sec contact on-blue${page ? " contact-page" : ""}`} id="contact" aria-labelledby="contact-title">
+    <section className={`sec contact${page ? " contact-page" : ""}`} id="contact" aria-labelledby="contact-title">
       <div className={"wrap contact-grid"}>
         <div className="contact-copy" data-reveal>
           {page && <Breadcrumbs crumbs={[{ name: "Contact", href: "/contact" }]} />}
           <Title id="contact-title">
             {title ?? (
               <>
-                Ready for a website that <span className="grad">brings in customers?</span>
+                Tell us about your business
               </>
             )}
           </Title>
@@ -30,20 +30,20 @@ export default function ContactSection({ title, page = false }: { title?: ReactN
 
           <ul className="contact-list">
             <li>
-              <Icon name="clock" size={26} />
+              <Icon name="clock" size={22} />
               <div><b>A person replies within {site.replyTime}</b><small>From the team that builds your website.</small></div>
             </li>
             <li>
-              <Icon name="wallet" size={26} />
+              <Icon name="wallet" size={22} />
               <div><b>The quote is free</b><small>You only pay once you agree to it in writing.</small></div>
             </li>
             <li>
-              <Icon name="mail" size={26} />
+              <Icon name="mail" size={22} />
               <div><b><a href={`mailto:${site.email}`}>{site.email}</a></b><small>If you prefer your own email app.</small></div>
             </li>
           </ul>
 
-          <a className="btn-wa-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-ghost btn-lg contact-wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={20} /> Chat on WhatsApp <span className="wa-num">{site.phone}</span>
           </a>
         </div>
