@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Sofia_Sans_Condensed, Instrument_Sans, Manrope, Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./brand.css";
 import "./shop.css";
@@ -13,12 +13,13 @@ import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { site, whatsappLink } from "@/lib/site";
 
-const display = Sofia_Sans_Condensed({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// The fonts are bundled with the site, so nothing is downloaded from Google when it starts or builds.
+const display = localFont({ src: "../lib/fonts/sofia-sans-condensed.woff2", weight: "1 1000", variable: "--font-display", display: "swap" });
+const body = localFont({ src: "../lib/fonts/instrument-sans.woff2", weight: "400 700", variable: "--font-body", display: "swap" });
 // Only the theme previews use these, so the browser fetches them when a page needs them.
-const themeDisplay = Manrope({ subsets: ["latin"], variable: "--font-theme", display: "swap", preload: false });
-const themeBody = Inter({ subsets: ["latin"], variable: "--font-theme-body", display: "swap", preload: false });
-const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", display: "swap", preload: false });
+const themeDisplay = localFont({ src: "../lib/fonts/manrope.woff2", weight: "200 800", variable: "--font-theme", display: "swap", preload: false });
+const themeBody = localFont({ src: "../lib/fonts/inter.woff2", weight: "100 900", variable: "--font-theme-body", display: "swap", preload: false });
+const serif = localFont({ src: "../lib/fonts/playfair-display.woff2", weight: "400 900", variable: "--font-serif", display: "swap", preload: false, adjustFontFallback: "Times New Roman" });
 
 const title = "Web Development & Website Design from $100 | WebWorry";
 const description =

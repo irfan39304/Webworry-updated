@@ -321,7 +321,7 @@
 
 /* ---------- Closing band and footer ---------- */
 .cta-band { padding: clamp(48px, 6vw, 88px) 0; }
-.cta-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px 48px; }
+.cta-in { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; }
 .cta-copy { max-width: 760px; }
 .cta-copy p { margin-top: 14px; font-size: 19px; color: var(--muted); max-width: 50ch; }
 .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -586,7 +586,7 @@ a.card { display: block; }
 .path > p { margin-top: 12px; color: var(--muted); }
 .path-pts { display: grid; gap: 11px; margin: 20px 0 28px; }
 .path-pts li { display: flex; gap: 11px; line-height: 1.4; }
-.path-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-top: auto; }
+.path-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: auto; }
 .path-price { font: 800 64px/0.85 var(--font-display); }
 .path-price small { display: block; font: 600 16px/1.6 var(--font-body); }
 

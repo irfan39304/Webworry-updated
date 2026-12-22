@@ -89,7 +89,7 @@ Any link or button can pre-fill the form, even from another page:
 - **Styles**: `app/globals.css` holds the colors and type, `app/brand.css` the content components and checker report, `app/shop.css` (loaded last) the page layouts.
 - **Color blocks**: add `on-blue` or `on-sun` to a section and its text, lines and buttons adjust.
 - **Theme shelf** (`components/ThemeShelf.tsx`): screenshots of the 12 themes in `public/images/shelf/`. Retake one if you change that theme.
-- **Fonts**: Sofia Sans Condensed for headings, Instrument Sans for text. Share images use the copy in `lib/fonts/`.
+- **Fonts**: Sofia Sans Condensed for headings, Instrument Sans for text. All fonts are bundled in `lib/fonts/`, so starting or building the site needs no download from Google.
 
 ## v8 — enquiries, speed, accessibility
 - **Quote form** remembers the package, theme and price-builder answers a visitor picked, on any page (`lib/quote.ts`, `components/ClickSignals.tsx`).
