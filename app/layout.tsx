@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Sofia_Sans_Condensed, Instrument_Sans, Manrope, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import "./brand.css";
+import "./shop.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Animations from "@/components/Animations";
@@ -12,11 +13,12 @@ import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { site, whatsappLink } from "@/lib/site";
 
-const display = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-// Used in small doses (theme previews, labels), so the browser fetches them only when a page needs them.
+const display = Sofia_Sans_Condensed({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// Only the theme previews use these, so the browser fetches them when a page needs them.
+const themeDisplay = Manrope({ subsets: ["latin"], variable: "--font-theme", display: "swap", preload: false });
+const themeBody = Inter({ subsets: ["latin"], variable: "--font-theme-body", display: "swap", preload: false });
 const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", display: "swap", preload: false });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
 
 const title = "Web Development & Website Design from $100 | WebWorry";
 const description =
@@ -73,8 +75,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05060c",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -133,7 +135,7 @@ const globalSchema = [
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${body.variable} ${themeDisplay.variable} ${themeBody.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         {/* Enables scroll-reveal styles only when JS is running, so content is always visible to crawlers & no-JS users. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

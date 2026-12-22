@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "./JsonLd";
-import BrandRibbon from "./BrandRibbon";
 import { Icon, type IconName } from "./Icon";
 import { breadcrumbSchema } from "@/lib/seo";
 import { d } from "@/lib/ui";
@@ -40,20 +39,14 @@ export default function PageHero({
   visual?: ReactNode;
 }) {
   return (
-    <section className={`hero page-hero${visual ? " has-visual" : ""}`} aria-labelledby="page-title">
+    <section className={`page-hero on-blue${visual ? " has-visual" : ""}`} aria-labelledby="page-title">
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, ...crumbs.map((c) => ({ name: c.name, path: c.href }))])} />
-      <div className="hero-bg" aria-hidden="true">
-        <i className="blob b1" />
-        <i className="blob b2" />
-        <i className="gridlines" />
-        <BrandRibbon className="hero-ribbon" />
-      </div>
       <div className="wrap">
         <Breadcrumbs crumbs={crumbs} />
         <div className={visual ? "hero-split" : undefined}>
         <div className="page-hero-body">
           {icon && (
-            <span className="icon-box lime big" data-enter>
+            <span className="ph-icon" data-enter>
               <Icon name={icon} size={30} />
             </span>
           )}

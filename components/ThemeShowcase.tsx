@@ -76,7 +76,6 @@ export default function ThemeShowcase({ items }: { items: ShowcaseItem[] }) {
             className={`ts-tab${i === active ? " is-active" : ""}`}
             onClick={() => pick(i)}
           >
-            <span className="ts-num">{String(i + 1).padStart(2, "0")}</span>
             <span className="ts-meta">
               <b>{it.category}</b>
               <small>{it.tagline}</small>

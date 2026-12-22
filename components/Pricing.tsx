@@ -7,7 +7,6 @@ export default function Pricing({ id = "pricing", heading = true }: { id?: strin
     <section className="sec pricing" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="head" data-reveal>
-          <span className="eyebrow">Simple pricing</span>
           <h2 id={`${id}-title`}>
             {heading ? (
               <>

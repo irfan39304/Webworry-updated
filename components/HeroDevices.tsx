@@ -1,4 +1,5 @@
 import { Icon, type IconName } from "./Icon";
+import PriceTag from "./PriceTag";
 import DesignPreview, { BrowserFrame, PhoneFrame } from "./DesignPreview";
 import { designs, getDesign } from "@/lib/designs";
 
@@ -36,10 +37,9 @@ export default function HeroDevices({
         </div>
       ))}
       {sticker && (
-        <div className="sticker hd-sticker">
-          <small>{sticker.small}</small>
-          <b>{sticker.big}</b>
-        </div>
+        <PriceTag className="hd-tag">
+          <small>{sticker.small}</small> <b>{sticker.big}</b>
+        </PriceTag>
       )}
     </div>
   );

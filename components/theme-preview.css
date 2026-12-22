@@ -4,8 +4,8 @@
 
 .tp {
   container-type: inline-size;
-  --tf: var(--font-display);
-  --bf: var(--font-body);
+  --tf: var(--font-theme);
+  --bf: var(--font-theme-body);
   --r: 1.6cqw;
   position: relative; display: flex; flex-direction: column; width: 100%; overflow: hidden;
   background: var(--bg); color: var(--ink); font-family: var(--bf), system-ui, sans-serif;
@@ -19,7 +19,7 @@
 .tp-f-anton { --tf: var(--tf-anton); }
 .tp-f-grotesk { --tf: var(--tf-grotesk); --bf: var(--tf-grotesk); }
 .tp-f-playfair { --tf: var(--font-serif); }
-.tp-f-sans { --tf: var(--font-display); }
+.tp-f-sans { --tf: var(--font-theme); }
 
 /* ---- nav ---- */
 .tp-nav { position: relative; z-index: 5; display: flex; align-items: center; gap: 2.4cqw; padding: 2.2cqw 4cqw; font-size: 1.55cqw; }

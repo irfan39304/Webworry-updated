@@ -55,7 +55,6 @@ export function Services({ heading = true }: { heading?: boolean }) {
       <div className="wrap">
         {heading && (
           <div className="head" data-reveal>
-            <span className="eyebrow">Our services</span>
             <h2 id="services-title">
               Web development &amp; design services to <span className="grad">get you found.</span>
             </h2>
@@ -65,28 +64,24 @@ export function Services({ heading = true }: { heading?: boolean }) {
             </p>
           </div>
         )}
-        <div className="bento">
-          {services.map((s, i) => {
+        <ul className="svcs">
+          {services.map((s) => {
             const src = photo(`services/${s.slug}`);
             return (
-            <Link href={`/services/${s.slug}`} className={`card bento-card${src ? " svc-photo" : ""}`} key={s.slug} data-reveal data-spot style={d((i % 4) * 0.06)}>
-              {src && (
-                <span className="svc-img">
-                  <Image src={src} alt={photoAlt(`services/${s.slug}`, s.name)} fill sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 300px" />
-                </span>
-              )}
-              <span className="icon-box">
-                <Icon name={s.icon} size={22} />
-              </span>
-              <h3>{s.name}</h3>
-              <p>{s.short}</p>
-              <span className="more">
-                {s.priceNote} <Icon name="arrow-up-right" size={15} />
-              </span>
-            </Link>
+              <li key={s.slug} data-reveal>
+                <Link href={`/services/${s.slug}`}>
+                  <span className="svcs-pic">
+                    {src && <Image src={src} alt={photoAlt(`services/${s.slug}`, s.name)} fill sizes="(max-width: 640px) 90px, 200px" />}
+                  </span>
+                  <h3>{s.name}</h3>
+                  <p>{s.short}</p>
+                  <span className="svcs-price">{s.priceNote}</span>
+                  <Icon name="arrow-up-right" size={26} />
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );
@@ -97,7 +92,6 @@ export function Process() {
     <section className="sec sec-sun" id="process" aria-labelledby="process-title">
       <div className="wrap">
         <div className="head" data-reveal>
-          <span className="eyebrow">How it works</span>
           <h2 id="process-title">
             From first message to <span className="grad">live website</span> in 4 simple steps.
           </h2>
@@ -107,10 +101,7 @@ export function Process() {
         <ol className="steps">
           {steps.map((s, i) => (
             <li className="step" key={s.n} data-reveal style={d(i * 0.12)}>
-              <span className="step-n">{s.n}</span>
-              <span className="step-ic">
-                <Icon name={s.icon} size={22} />
-              </span>
+              <span className="step-n" aria-hidden="true">{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </li>
@@ -126,7 +117,6 @@ export function Industries() {
     <section className="sec" id="industries" aria-labelledby="ind-title">
       <div className="wrap">
         <div className="head" data-reveal>
-          <span className="eyebrow">Who we help</span>
           <h2 id="ind-title">
             Websites made for <span className="grad">your kind of business.</span>
           </h2>
@@ -135,33 +125,21 @@ export function Industries() {
           </p>
         </div>
 
-        <div className="mosaic">
+        <ul className="inds">
           {industries.map((ind, i) => {
             const src = heroPhoto(ind.slug);
-            const big = i === 0 || i === 5;
             return (
-              <Link href={`/websites-for/${ind.slug}`} className={`tile${big ? " tile-big" : ""}`} key={ind.slug} data-reveal style={d((i % 4) * 0.06)}>
-                {src && (
-                  <Image
-                    src={src}
-                    alt={photoAlt(ind.slug, ind.name)}
-                    fill
-                    sizes={big ? "(max-width: 640px) 100vw, (max-width: 1000px) 100vw, 640px" : "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 320px"}
-                  />
-                )}
-                <span className="tile-shade" aria-hidden="true" />
-                <span className="tile-body">
-                  <span className="tile-ic"><Icon name={ind.icon} size={18} /></span>
-                  <span className="tile-name">{ind.name}</span>
-                  <span className="tile-text">{ind.short}</span>
-                  <span className="tile-go">
-                    See how we build it <Icon name="arrow-up-right" size={15} />
+              <li key={ind.slug} data-reveal style={d((i % 5) * 0.05)}>
+                <Link href={`/websites-for/${ind.slug}`}>
+                  <span className="inds-pic">
+                    {src && <Image src={src} alt={photoAlt(ind.slug, ind.name)} fill sizes="(max-width: 640px) 46vw, (max-width: 1000px) 33vw, 240px" />}
                   </span>
-                </span>
-              </Link>
+                  <span className="inds-name">{ind.name}</span>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

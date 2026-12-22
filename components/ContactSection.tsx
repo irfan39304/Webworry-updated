@@ -10,11 +10,9 @@ const options = designs.map(({ slug, name, category }) => ({ slug, name, categor
 /** `formFirst` puts the form above the text on phones (used on /contact, where the hero already says the rest). */
 export default function ContactSection({ title, formFirst = false }: { title?: ReactNode; formFirst?: boolean }) {
   return (
-    <section className="sec contact" id="contact" aria-labelledby="contact-title">
-      <div className="contact-glow" aria-hidden="true" />
+    <section className={`sec contact ${formFirst ? "on-sun" : "on-blue"}`} id="contact" aria-labelledby="contact-title">
       <div className={`wrap contact-grid${formFirst ? " form-first" : ""}`}>
         <div className="contact-copy" data-reveal>
-          <span className="eyebrow">Let&apos;s build it</span>
           <h2 id="contact-title">
             {title ?? (
               <>
@@ -29,15 +27,15 @@ export default function ContactSection({ title, formFirst = false }: { title?: R
 
           <ul className="contact-list">
             <li>
-              <span className="icon-box lime"><Icon name="clock" size={20} /></span>
+              <Icon name="clock" size={26} />
               <div><b>Reply within {site.replyTime}</b><small>We aim to respond to every inquiry quickly.</small></div>
             </li>
             <li>
-              <span className="icon-box lime"><Icon name="wallet" size={20} /></span>
+              <Icon name="wallet" size={26} />
               <div><b>Free, fixed-price quote</b><small>No obligation. You see the full price first.</small></div>
             </li>
             <li>
-              <span className="icon-box lime"><Icon name="mail" size={20} /></span>
+              <Icon name="mail" size={26} />
               <div><b><a href={`mailto:${site.email}`}>{site.email}</a></b><small>Email us anytime.</small></div>
             </li>
           </ul>

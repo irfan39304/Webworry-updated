@@ -11,10 +11,9 @@ export default function Faq({
   id?: string;
 }) {
   return (
-    <section className="sec sec-alt" id={id} aria-labelledby={`${id}-title`}>
-      <div className="wrap narrow">
+    <section className="sec faq-sec" id={id} aria-labelledby={`${id}-title`}>
+      <div className="wrap faq-wrap">
         <div className="head" data-reveal>
-          <span className="eyebrow">FAQ</span>
           <h2 id={`${id}-title`}>{title}</h2>
         </div>
         <div className="faq">

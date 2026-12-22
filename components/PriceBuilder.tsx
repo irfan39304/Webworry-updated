@@ -64,8 +64,7 @@ export default function PriceBuilder() {
   return (
     <section className="sec pb-sec" id="builder" aria-labelledby="builder-title">
       <div className="wrap">
-        <div className="head center-head" data-reveal>
-          <span className="eyebrow">Build your website</span>
+        <div className="head" data-reveal>
           <h2 id="builder-title">
             Know your price <span className="grad">before we even talk.</span>
           </h2>

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Professional websites for small businesses, starting at $100.",
     start_url: "/",
     display: "standalone",
-    background_color: "#070710",
-    theme_color: "#070710",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     icons: [{ src: "/icon", sizes: "32x32", type: "image/png" }],
   };
 }

@@ -484,7 +484,7 @@ export default function SiteChecker() {
                     <div>
                       <h4>Page headings</h4>
                       {res.headings.length ? (
-                        <ol className="ar-outline">
+                        <ol className="ar-outline" tabIndex={0} aria-label="Page headings">
                           {res.headings.slice(0, printing ? 40 : 14).map((h, i) => (
                             <li key={i} style={{ paddingLeft: (h.level - 1) * 14 }}><em>H{h.level}</em> {h.text}</li>
                           ))}

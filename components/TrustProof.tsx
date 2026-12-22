@@ -1,27 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./Icon";
 import { proofChecks, seals } from "@/lib/content";
 import { whatsappLink } from "@/lib/site";
 import { d } from "@/lib/ui";
 
-/** Seal-style badges (like award seals, but each one is a real, checkable promise). */
+/** Row of big figures under the home hero. Each one is a real, checkable promise. */
 export function TrustSeals() {
   return (
-    <section className="seals" aria-label="What every WebWorry client gets">
-      <ul className="wrap seals-row">
-        {seals.map((s, i) => (
-          <li className="seal" key={s.t} data-reveal style={d(i * 0.05)}>
-            <span className="seal-ring" aria-hidden="true">
-              <span className="seal-core">
-                <Icon name={s.icon} size={15} />
-                <b>{s.v}</b>
-              </span>
-            </span>
-            <span className="seal-text">
-              <b>{s.t}</b>
-              <small>{s.d}</small>
-            </span>
+    <section className="facts" aria-label="What every WebWorry client gets">
+      <ul className="wrap facts-row">
+        {seals.map((s) => (
+          <li key={s.t}>
+            <b>{s.v}</b>
+            <span>{s.t}</span>
+            <small>{s.d}</small>
           </li>
         ))}
       </ul>
@@ -34,19 +26,7 @@ export function ProofCheck({ here }: { here?: string } = {}) {
   return (
     <section className="sec proof" id="check-us" aria-labelledby="proof-title">
       <div className="wrap proof-grid">
-        <div className="proof-media" data-reveal>
-          <Image src="/images/site/proof.webp" alt="Small business owner preparing orders at her workshop desk" fill sizes="(max-width: 900px) 100vw, 480px" />
-          <div className="proof-chip">
-            <span className="proof-dot" aria-hidden="true" />
-            <div>
-              <b>No payment to ask</b>
-              <small>Free quote, fixed price in writing</small>
-            </div>
-          </div>
-        </div>
-        <div className="proof-body">
-          <div className="head" data-reveal>
-            <span className="eyebrow">Don&apos;t take our word for it</span>
+        <div className="head proof-head" data-reveal>
             <h2 id="proof-title">
               Check us <span className="grad">before you pay a cent.</span>
             </h2>
@@ -54,7 +34,7 @@ export function ProofCheck({ here }: { here?: string } = {}) {
               We&apos;re a young studio, so we won&apos;t show you made-up reviews. Here&apos;s what you can check for
               yourself in a few minutes.
             </p>
-          </div>
+        </div>
           <ol className="proof-list">
             {proofChecks.map((p, i) => {
               const self = p.href === here;
@@ -67,9 +47,7 @@ export function ProofCheck({ here }: { here?: string } = {}) {
               );
               return (
                 <li key={p.t} data-reveal style={d(i * 0.06)}>
-                  <span className="icon-box lime">
-                    <Icon name={p.icon} size={20} />
-                  </span>
+                  <Icon name={p.icon} size={30} />
                   <div>
                     <b>{p.t}</b>
                     <p>{p.d}</p>
@@ -83,7 +61,6 @@ export function ProofCheck({ here }: { here?: string } = {}) {
               );
             })}
           </ol>
-        </div>
       </div>
     </section>
   );

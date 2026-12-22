@@ -1,7 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Icon } from "./Icon";
-import BrandRibbon from "./BrandRibbon";
 import { whatsappLink } from "@/lib/site";
 
 export default function CtaBand({
@@ -14,10 +12,8 @@ export default function CtaBand({
   href?: string;
 }) {
   return (
-    <section className="cta-band" aria-label="Get started">
+    <section className="cta-band on-sun" aria-label="Get started">
       <div className="wrap cta-in" data-reveal>
-        <Image className="cta-bg" src="/images/site/cta.webp" alt="" fill sizes="(max-width: 1240px) 100vw, 1200px" aria-hidden="true" />
-        <BrandRibbon className="cta-ribbon" />
         <div className="cta-copy">
           <h2>{title}</h2>
           <p>{sub}</p>

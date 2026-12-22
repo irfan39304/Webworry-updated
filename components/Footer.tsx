@@ -38,24 +38,6 @@ export default function Footer() {
   const guides = guideLabels.filter(([slug]) => posts.some((p) => p.slug === slug));
   return (
     <footer className="footer f2">
-      {/* Closing call to action */}
-      <div className="wrap">
-        <div className="f2-cta">
-          <div>
-            <h2>Ready for a website that brings in customers?</h2>
-            <p>Fixed price from ${site.startingPrice}. Live in about a week. Yours to keep.</p>
-          </div>
-          <div className="f2-cta-btns">
-            <Link className="btn btn-lime" href="/contact" data-plan="starter">
-              Get my ${site.startingPrice} website <Icon name="arrow-up-right" size={16} />
-            </Link>
-            <a className="btn btn-ghost" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-              <Icon name="message" size={16} /> Chat on WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-
       <div className="wrap f2-grid">
         <div className="f2-brand">
           <Link href="/" className="brand" aria-label="WebWorry home">
@@ -68,11 +50,6 @@ export default function Footer() {
             <li><Icon name="mail" size={16} /> <a href={`mailto:${site.email}`}>{site.email}</a></li>
             <li><Icon name="message" size={16} /> <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a></li>
             <li><Icon name="clock" size={16} /> Replies within {site.replyTime}</li>
-          </ul>
-          <ul className="f2-chips" aria-label="Why WebWorry">
-            <li><Icon name="check" size={13} /> Fixed price</li>
-            <li><Icon name="check" size={13} /> You own it</li>
-            <li><Icon name="check" size={13} /> Prices in USD</li>
           </ul>
           {site.socials.length > 0 && (
             <ul className="f2-social" aria-label="Follow WebWorry">
@@ -88,7 +65,7 @@ export default function Footer() {
         </div>
 
         <nav className="f2-col" aria-label="Services">
-          <h3>Services</h3>
+          <h2>Services</h2>
           <ul>
             {services.map((s) => (
               <li key={s.slug}><Link href={`/services/${s.slug}`}>{serviceLabels[s.slug] ?? s.name}</Link></li>
@@ -97,7 +74,7 @@ export default function Footer() {
         </nav>
 
         <nav className="f2-col" aria-label="Websites by industry">
-          <h3>Who we help</h3>
+          <h2>Who we help</h2>
           <ul>
             {industryLabels.map(([slug, label]) => (
               <li key={slug}><Link href={`/websites-for/${slug}`}>{label}</Link></li>
@@ -106,7 +83,7 @@ export default function Footer() {
         </nav>
 
         <nav className="f2-col" aria-label="Company">
-          <h3>Company</h3>
+          <h2>Company</h2>
           <ul>
             <li><Link href="/pricing">Pricing</Link></li>
             <li><Link href="/100-dollar-website">The $100 website</Link></li>
@@ -121,7 +98,7 @@ export default function Footer() {
         </nav>
 
         <nav className="f2-col" aria-label="Guides">
-          <h3>Popular guides</h3>
+          <h2>Popular guides</h2>
           <ul>
             {guides.map(([slug, label]) => (
               <li key={slug}><Link href={`/blog/${slug}`}>{label}</Link></li>

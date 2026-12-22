@@ -1,4 +1,4 @@
-# WebWorry — Next.js website (v8)
+# WebWorry — Next.js website (v9)
 
 Animated, SEO-focused marketing site for WebWorry's $100 starter websites, aimed at US small businesses.
 
@@ -79,11 +79,17 @@ Any link or button can pre-fill the form, even from another page:
 - `site.socials` in `lib/site.ts` holds your real profile URLs (footer icons and `sameAs`).
 
 ## v7 — brand theme, comparison & price builder
-- **Brand theme** (`app/brand.css`, loaded after `globals.css`): near-black + the logo's electric blue, cyan and violet, with light sections for rhythm.
 - **Market comparison** (`components/MarketCompare.tsx`, data in `lib/content.ts` → `marketRows`): WebWorry vs DIY builders, freelancers and agencies, with cited sources. Re-check figures yearly and bump `marketCheckedOn`. Also exported to `/llms.txt` for AI answer engines.
 - **Price builder** (`components/PriceBuilder.tsx`): visitors pick pages + features and see the recommended package; sends a pre-filled WhatsApp message or pre-selects the contact form. It only maps to your real packages, never invents prices.
 - Hero and page headers use CSS entrance animations (no JS wait) for better LCP.
 - Preview the production build: `npm run build; npm start`.
+
+## v9 — new look
+- **Idea**: the price is on the tag. White pages, cobalt blue, marigold yellow and a swinging price tag (`components/PriceTag.tsx`).
+- **Styles**: `app/globals.css` holds the colors and type, `app/brand.css` the content components and checker report, `app/shop.css` (loaded last) the page layouts.
+- **Color blocks**: add `on-blue` or `on-sun` to a section and its text, lines and buttons adjust.
+- **Theme shelf** (`components/ThemeShelf.tsx`): screenshots of the 12 themes in `public/images/shelf/`. Retake one if you change that theme.
+- **Fonts**: Sofia Sans Condensed for headings, Instrument Sans for text. Share images use the copy in `lib/fonts/`.
 
 ## v8 — enquiries, speed, accessibility
 - **Quote form** remembers the package, theme and price-builder answers a visitor picked, on any page (`lib/quote.ts`, `components/ClickSignals.tsx`).

@@ -51,10 +51,10 @@ export default function Home() {
       <JsonLd data={homeSchema} />
       <Hero />
       <TrustSeals />
-      <PhotoStory />
       <DesignRing />
       <Industries />
       <PriceBuilder />
+      <PhotoStory />
       <Services />
       <Process />
       <WorkTeaser />

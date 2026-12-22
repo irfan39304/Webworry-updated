@@ -12,7 +12,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     eyebrow: c ? `Case study · ${c.industry}` : "Case study",
     title: c?.client ?? "WebWorry case study",
     sub: c?.summary,
-    c1: "#22d3ee",
-    c2: "#8b5cf6",
   });
 }

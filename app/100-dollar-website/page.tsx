@@ -105,7 +105,7 @@ export default function HundredDollarPage() {
         badge="Your $100 website, your colors"
         points={["Pick a ready-made design for your industry", "We add your logo, colors, text and photos", "Mobile-friendly and fast from day one"]}
       >
-        <p>Move your mouse over the picture and try the color dots. That is how quickly a design can take on your brand. The $100 Starter package gives you a finished, professional website built from one of these designs.</p>
+        <p>Pick a design and we swap in your logo, colors, words and photos. The $100 Starter package gives you a finished, professional website built from one of these designs.</p>
       </SplitSection>
 
       <section className="sec" aria-labelledby="inc-title">

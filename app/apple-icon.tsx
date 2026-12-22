@@ -12,8 +12,8 @@ export default function AppleIcon() {
   } catch {}
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#070710" }}>
-        {src ? <img src={src} width={130} height={128} alt="" /> : <div style={{ display: "flex", color: "#5cc8ff", fontSize: 100, fontWeight: 800 }}>w.</div>}
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff" }}>
+        {src ? <img src={src} width={130} height={128} alt="" /> : <div style={{ display: "flex", color: "#1a3dff", fontSize: 100, fontWeight: 800 }}>w.</div>}
       </div>
     ),
     { ...size },

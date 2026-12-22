@@ -24,24 +24,23 @@ export default function DesignRing() {
     ),
   }));
   return (
-    <section className="sec sec-dark ring-sec" aria-labelledby="ring-title">
+    <section className="sec ring-sec on-sun" aria-labelledby="ring-title">
       <div className="wrap">
-        <div className="head center" data-reveal>
-          <span className="eyebrow">Premium themes</span>
+        <div className="head" data-reveal>
           <h2 id="ring-title">See your website before you pay.</h2>
-          <p className="lead" style={{ marginInline: "auto" }}>
+          <p className="lead">
             Pick your industry and watch a real theme appear on desktop and phone. {designs.length} themes to start from, or a fully custom design.
           </p>
         </div>
         <ThemeShowcase items={items} />
-      </div>
-      <div className="center-cta">
-        <Link className="btn btn-lime btn-lg" href="/designs">
-          See all {designs.length} themes <Icon name="arrow-up-right" size={18} />
-        </Link>
-        <Link className="btn btn-ghost btn-lg" href="/designs#two-ways">
-          Or go fully custom
-        </Link>
+        <div className="center-cta">
+          <Link className="btn btn-lime btn-lg" href="/designs">
+            See all {designs.length} themes <Icon name="arrow-up-right" size={18} />
+          </Link>
+          <Link className="btn btn-ghost btn-lg" href="/designs#two-ways">
+            Or go fully custom
+          </Link>
+        </div>
       </div>
     </section>
   );

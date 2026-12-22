@@ -18,7 +18,7 @@ export function DesignPaths({ id = "two-ways" }: { id?: string }) {
           <h2 id={`${id}-title`}>
             Pick a theme or go <span className="grad">fully custom.</span>
           </h2>
-          <p className="lead" style={{ marginInline: "auto" }}>
+          <p className="lead">
             Our themes are a shortcut, not a box. Start from one you love, or bring your own idea and we&apos;ll design it from
             scratch. Either way you get a fixed price before we start.
           </p>

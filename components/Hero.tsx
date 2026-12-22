@@ -1,56 +1,34 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
-import HeroStage from "./HeroStage";
-import { d } from "@/lib/ui";
+import PriceTag from "./PriceTag";
+import ThemeShelf from "./ThemeShelf";
 import { site } from "@/lib/site";
 import { designs } from "@/lib/designs";
 
 export default function Hero() {
   return (
-    <section className="hero7" aria-labelledby="hero-title">
-      <div className="h7-bg" aria-hidden="true">
-        <i className="h7-glow g1" />
-        <i className="h7-glow g2" />
-        <i className="h7-grid" />
-      </div>
-
-      <div className="wrap h7-in">
-        <div className="h7-copy">
-          <p className="pill" data-enter>
-            <span className="ping" /> Web design studio for US businesses
-          </p>
-
-          <h1 id="hero-title" data-enter style={d(0.08)}>
-            Professional websites for startups &amp; small businesses.{" "}
-            <span className="grad">Just ${site.startingPrice}.</span>
-          </h1>
-
-          <p className="hero-sub" data-enter style={d(0.16)}>
-            <span className="h7-lead">Agencies quote thousands. DIY builders cost you weekends. </span>
-            WebWorry designs and builds a fast, mobile-first, SEO-ready website for a <b>fixed ${site.startingPrice}</b>,
-            typically live in <span className="nowrap">{site.turnaround}</span>, and it&apos;s yours to keep.
-          </p>
-
-          <div className="hero-cta" data-enter style={d(0.24)}>
-            <Link className="btn btn-lime btn-lg" href="#builder">
-              Price my website <Icon name="chevron" size={18} />
-            </Link>
-            <Link className="btn btn-ghost btn-lg" href="/designs">
-              See {designs.length} themes
-            </Link>
-          </div>
-
-          <ul className="ticks" data-enter style={d(0.32)}>
-            <li><Icon name="check" size={15} /> Fixed price in USD</li>
-            <li><Icon name="check" size={15} /> You own everything</li>
-            <li><Icon name="check" size={15} /> Reply within {site.replyTime}</li>
-          </ul>
-        </div>
-
-        <div className="h7-visual">
-          <HeroStage />
+    <section className="hero on-blue" aria-labelledby="hero-title">
+      <div className="wrap hero-in">
+        <h1 id="hero-title">
+          <span className="hero-line">Professional websites for startups &amp; small businesses.</span>{" "}
+          <PriceTag className="hero-tag">
+            <small>Just</small> <b>${site.startingPrice}</b>
+          </PriceTag>
+        </h1>
+        <p className="hero-sub">
+          We design it, build it and launch it, typically in <span className="nowrap">{site.turnaround}</span>. The price
+          is fixed and the website is yours to keep.
+        </p>
+        <div className="hero-cta">
+          <Link className="btn btn-lime btn-lg" href="#builder">
+            Price my website
+          </Link>
+          <Link className="btn btn-ghost btn-lg" href="/designs">
+            See {designs.length} themes <Icon name="arrow-up-right" size={18} />
+          </Link>
         </div>
       </div>
+      <ThemeShelf />
     </section>
   );
 }
