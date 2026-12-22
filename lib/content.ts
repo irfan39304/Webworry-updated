@@ -131,7 +131,7 @@ export const visibleTestimonials: Testimonial[] = testimonials.length ? testimon
 export const faqs: { q: string; a: string }[] = [
   {
     q: "How much does a website cost with WebWorry?",
-    a: "Our website packages start at $100 for the Starter package (up to 3 pages), $199 for Business (up to 8 pages) and $349 for Growth (up to 12 pages). Final scope, content, integrations, domain and hosting are confirmed in a written quote before any work begins.",
+    a: "Our website packages start at $100 for the Starter package (up to 3 pages), $199 for Business (up to 8 pages) and $349 for Growth (up to 12 pages). You pay for your domain and hosting separately. Final scope, content and integrations are confirmed in a written quote before any work begins.",
   },
   {
     q: "Is a $100 website really professional?",
@@ -155,7 +155,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Are domain name and hosting included?",
-    a: `Domain registration and hosting are separate unless your written quote says otherwise: ${runningCostsText}. You can use your own hosting or ask us about options. We'll explain the costs clearly upfront.`,
+    a: `No. You pay for both separately, straight to the companies that provide them: ${runningCostsText}. You can use hosting you already have or ask us about options, and we'll explain the costs before you decide.`,
   },
   {
     q: "How long does it take to build my website?",

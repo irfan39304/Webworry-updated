@@ -25,7 +25,7 @@ export type Competitor = {
 };
 
 const us = {
-  cost: "$100 one-time (Starter, up to 3 pages). Business $199, Growth $349. Domain and hosting quoted upfront.",
+  cost: "$100 one-time (Starter, up to 3 pages). Business $199, Growth $349. You pay for your domain and hosting separately.",
   who: "We design and build it for you",
   time: "Typically 5–7 days, with little of your time needed",
   design: "Designed for your business from a premium theme or from scratch",
@@ -85,7 +85,7 @@ export const competitors: Competitor[] = [
     faqs: [
       {
         q: "Is Wix cheaper than WebWorry?",
-        a: "Wix has a free plan, but most businesses need a paid plan for their own domain and no Wix ads. At about $17–$39 a month billed yearly, that's roughly $600–$1,400 over three years, plus your own time. WebWorry's Starter website is $100 one-time, with domain and hosting quoted upfront.",
+        a: "Wix has a free plan, but most businesses need a paid plan for their own domain and no Wix ads. At about $17–$39 a month billed yearly, that's roughly $600–$1,400 over three years, plus your own time. WebWorry's Starter website is $100 one-time, and you pay for your domain and hosting separately.",
       },
       {
         q: "Can I move my Wix site to WebWorry?",
@@ -145,7 +145,7 @@ export const competitors: Competitor[] = [
     faqs: [
       {
         q: "How much does Squarespace really cost over time?",
-        a: "Plans run about $19–$99 a month billed yearly (more if billed monthly). Even the Basic plan is roughly $680 over three years, before paid add-ons. WebWorry's Starter website is $100 one-time, with domain and hosting quoted upfront.",
+        a: "Plans run about $19–$99 a month billed yearly (more if billed monthly). Even the Basic plan is roughly $680 over three years, before paid add-ons. WebWorry's Starter website is $100 one-time, and you pay for your domain and hosting separately.",
       },
       {
         q: "Is Squarespace better for design?",
@@ -205,7 +205,7 @@ export const competitors: Competitor[] = [
     faqs: [
       {
         q: "Is WordPress.com cheaper than WebWorry?",
-        a: "On price alone, it often is. The entry plans are cheap, especially in the first year, but you design and look after the site yourself, and plugins need a higher plan. WebWorry's Starter website is $100 one-time, built for you, with domain and hosting quoted upfront.",
+        a: "On price alone, it often is. The entry plans are cheap, especially in the first year, but you design and look after the site yourself, and plugins need a higher plan. WebWorry's Starter website is $100 one-time, built for you, and you pay for your domain and hosting separately.",
       },
       {
         q: "Do you build on WordPress?",

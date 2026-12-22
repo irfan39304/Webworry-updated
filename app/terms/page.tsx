@@ -22,8 +22,8 @@ export default function Terms() {
 
         <h2>Domains &amp; hosting</h2>
         <p>
-          Domain registration, hosting and third-party tools are separate costs unless your written quote states
-          otherwise.
+          You pay for your domain registration and hosting separately. They are not part of our price. Third-party
+          tools are also separate costs unless your written quote states otherwise.
         </p>
 
         <h2>Revisions</h2>

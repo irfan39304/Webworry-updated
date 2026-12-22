@@ -29,7 +29,7 @@ export const metadata: Metadata = pageMeta({
 
 const starter = packages[0];
 const extras = [
-  "Domain name and hosting (we'll explain options and costs upfront)",
+  "Domain name and hosting (you pay those companies directly; we'll explain the options and costs first)",
   "Online stores / e-commerce and payment setup",
   "Booking systems and custom features",
   "More than 3 pages (see Business and Growth)",
