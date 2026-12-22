@@ -16,7 +16,11 @@ export const site = {
   lastUpdated: "2026-12-21",
   slogan: "Professional websites for startups and small businesses, from just $100",
   /** Add your real profile URLs (LinkedIn, Facebook, Instagram, X, GitHub, Clutch…). They feed Organization.sameAs schema. */
-  socials: [] as string[],
+  socials: [
+    "https://www.linkedin.com/company/web-worry/",
+    "https://www.facebook.com/profile.php?id=61597768506061",
+    "https://www.instagram.com/webw.orry/",
+  ] as string[],
   replyTime: "24 hours",
   turnaround: "5–7 days",
   description:
