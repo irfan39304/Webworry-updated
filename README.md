@@ -87,7 +87,7 @@ Any link or button can pre-fill the form, even from another page:
 ## v10 — make it theirs, and tell the whole price
 - **Try it with your business**: the name and color a visitor types (`components/HeroName.tsx`, `components/PreviewForm.tsx`) appear in every theme preview and in the quote form. Kept in the browser (`lib/quote.ts`). Colors are in `lib/brandColors.ts`.
 - **Sample themes make no claims**: no ratings, customer counts or invented reviews. Keep it that way when you edit `lib/designs.ts`.
-- **Cost receipt** (`components/Receipt.tsx`): domain and hosting figures come from `runningCosts` in `lib/content.ts`. Check them against the providers you use.
+- **Cost receipt** (`components/Receipt.tsx`): domain and hosting figures come from `runningCosts` in `lib/runningCosts.ts`, which also feeds the compare pages, guides and FAQ. Checked December 2026; check them again once a year.
 - **Quote form**: only name and email are required. The chosen package and theme sit under "Change".
 - **Team section on /about**: hidden until you add real names and photos to `team` in `lib/site.ts`.
 - **Page loading** shows a thin bar (`components/NavProgress.tsx`) and never covers the page.

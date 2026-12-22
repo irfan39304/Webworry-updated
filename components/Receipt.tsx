@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { costOver, runningCosts, yearly } from "@/lib/content";
+import { costOver, runningCosts, yearlyAfterFirst } from "@/lib/runningCosts";
 import { site } from "@/lib/site";
 
 const range = ([lo, hi]: readonly [number, number]) => `$${lo}–$${hi}`;
@@ -9,7 +9,7 @@ export default function Receipt() {
   const rows: [string, string, string][] = [
     ["Starter website", "Up to 3 pages, paid to WebWorry once", `from $${site.startingPrice}`],
     ["Domain name", "yourbusiness.com, paid to the registrar", `about ${range(runningCosts.domain)}`],
-    ["Hosting, 1 year", "Keeps the site online, paid to the host", `about ${range(runningCosts.hosting)}`],
+    ["Hosting, first year", "Keeps the site online, paid to the host", `about ${range(runningCosts.hostingFirstYear)}`],
     ["WebWorry monthly fee", "There isn't one", "$0"],
   ];
   return (
@@ -22,7 +22,7 @@ export default function Receipt() {
             pay those companies directly, so the accounts are in your name.
           </p>
           <p className="lead">
-            After the first year, that&apos;s about {range(yearly)} a year. Need writing, photography or more pages? We put
+            Hosts usually charge more after the first year, so plan on about {range(yearlyAfterFirst)} a year from then on. Need writing, photography or more pages? We put
             the price in your quote before you decide.
           </p>
           <div className="hero-cta">
@@ -44,7 +44,7 @@ export default function Receipt() {
               <dd>about {range(costOver(1))}</dd>
             </div>
           </dl>
-          <p className="rc-foot">Typical US prices for a domain and basic hosting. Yours are listed in your quote.</p>
+          <p className="rc-foot">Typical US prices for a .com domain and basic hosting, checked December 2026. Yours are listed in your quote.</p>
         </div>
       </div>
     </section>

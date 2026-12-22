@@ -205,7 +205,7 @@ export const competitors: Competitor[] = [
     faqs: [
       {
         q: "Is WordPress.com cheaper than WebWorry?",
-        a: "The monthly plans can be cheap, especially in the first year, but the real cost is the time to design and maintain the site, plus higher plans for plugins. WebWorry's Starter website is $100 one-time, built for you, with domain and hosting quoted upfront.",
+        a: "On price alone, it often is. The entry plans are cheap, especially in the first year, but you design and look after the site yourself, and plugins need a higher plan. WebWorry's Starter website is $100 one-time, built for you, with domain and hosting quoted upfront.",
       },
       {
         q: "Do you build on WordPress?",

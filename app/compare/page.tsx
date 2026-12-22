@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
-import { costOver } from "@/lib/content";
+import { costOver, runningCostsText } from "@/lib/runningCosts";
 import { Icon } from "@/components/Icon";
 import { competitors, pricesChecked } from "@/lib/compare";
 import { pageMeta } from "@/lib/seo";
@@ -43,8 +43,8 @@ export default function CompareHub() {
           </div>
           <p className="fine cmp-src">
             Builder figures use each platform&apos;s entry plan for a business with its own domain, billed yearly, for 36
-            months, before add-ons. WebWorry&apos;s figure is the $100 starting price plus three years
-            of domain and hosting at about $10 to $30 a year each.
+            months, before domain renewals and add-ons. WebWorry&apos;s figure is the $100 starting price plus three years
+            of domain and hosting: {runningCostsText}.
           </p>
         </div>
       </section>

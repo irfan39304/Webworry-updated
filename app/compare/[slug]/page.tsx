@@ -9,7 +9,7 @@ import CtaBand from "@/components/CtaBand";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { competitors, getCompetitor, pricesChecked } from "@/lib/compare";
-import { costOver } from "@/lib/content";
+import { costOver, runningCostsText } from "@/lib/runningCosts";
 import { faqSchema, pageMeta } from "@/lib/seo";
 import { d } from "@/lib/ui";
 
@@ -29,6 +29,8 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
   const c = getCompetitor(slug);
   if (!c) notFound();
   const threeYears = c.businessMonthly * 36;
+  const longest = Math.max(threeYears, costOver(3)[1]);
+  const bar = (cost: number) => `${Math.round((cost / longest) * 100)}%`;
   const others = competitors.filter((o) => o.slug !== c.slug);
 
   return (
@@ -88,19 +90,19 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
               What you pay <span className="grad">over three years.</span>
             </h2>
             <p className="lead">
-              Monthly plans look small, but they never stop. Here&apos;s a simple three-year view using {c.name}&apos;s entry
-              plan for a business with its own domain.
+              Small bills add up on both sides, so here are both: {c.name}&apos;s entry plan for a business with its own
+              domain, and our Starter site with the domain and hosting you&apos;d pay other companies for.
             </p>
           </div>
           <div data-reveal style={d(0.1)}>
             <div className="cost-bars">
               <div className="cb">
                 <span>{c.name} (${c.businessMonthly}/mo × 36)</span>
-                <i style={{ "--w": "100%" } as React.CSSProperties}><b>${threeYears.toLocaleString("en-US")}</b></i>
+                <i style={{ "--w": bar(threeYears) } as React.CSSProperties}><b>${threeYears.toLocaleString("en-US")}</b></i>
               </div>
               <div className="cb us">
                 <span>WebWorry Starter, plus 3 years of domain and hosting</span>
-                <i style={{ "--w": `${Math.max(8, Math.round((costOver(3)[1] / threeYears) * 100))}%` } as React.CSSProperties}><b>${costOver(3)[0]}–${costOver(3)[1]}</b></i>
+                <i style={{ "--w": bar(costOver(3)[1]) } as React.CSSProperties}><b>${costOver(3)[0]}–${costOver(3)[1]}</b></i>
               </div>
             </div>
             <ul className="plan-chips" aria-label={`${c.name} plans`}>
@@ -109,8 +111,8 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
               ))}
             </ul>
             <p className="fine">
-              {c.name}&apos;s figure is the plan only, before paid apps or add-ons. WebWorry&apos;s is the $100 starting
-              price, paid once, plus a domain and hosting at about $10 to $30 a year each.
+              {c.name}&apos;s figure is the plan only, before domain renewals, paid apps or add-ons. WebWorry&apos;s is the $100 starting
+              price, paid once, plus domain and hosting: {runningCostsText}. Our bar shows the high end.
             </p>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { runningCostsText } from "@/lib/runningCosts";
 import { site } from "./site";
 import type { IconName } from "@/components/Icon";
 
@@ -154,7 +155,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Are domain name and hosting included?",
-    a: "Domain registration and hosting are separate unless your written quote says otherwise, usually around $10 to $30 a year each. You can use your own hosting or ask us about options. We'll explain the costs clearly upfront.",
+    a: `Domain registration and hosting are separate unless your written quote says otherwise: ${runningCostsText}. You can use your own hosting or ask us about options. We'll explain the costs clearly upfront.`,
   },
   {
     q: "How long does it take to build my website?",
@@ -183,15 +184,6 @@ export const seals: { icon: IconName; v: string; t: string; d: string }[] = [
   { icon: "refresh", v: "0", t: "Subscriptions", d: "No WebWorry lock-in" },
   { icon: "shield", v: "SSL", t: "Secure by default", d: "HTTPS-ready on every site" },
 ];
-
-/**
- * What a customer pays other companies to keep the website online (home, /pricing, /100-dollar-website, /compare).
- * Yearly US dollars, low and high. Check these against real registrar and hosting prices once a year.
- */
-export const runningCosts = { domain: [10, 30], hosting: [10, 30] } as const;
-export const yearly = [runningCosts.domain[0] + runningCosts.hosting[0], runningCosts.domain[1] + runningCosts.hosting[1]] as const;
-export const costOver = (years: number, build: number = site.startingPrice) =>
-  [build + yearly[0] * years, build + yearly[1] * years] as const;
 
 /** "Check us yourself": verifiable proof instead of reviews we don't have yet. */
 export const proofChecks: { icon: IconName; t: string; d: string; cta: string; href: string; external?: boolean }[] = [

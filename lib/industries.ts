@@ -1,3 +1,4 @@
+import { runningCostsText } from "@/lib/runningCosts";
 import type { IconName } from "@/components/Icon";
 
 export type Industry = {
@@ -24,7 +25,7 @@ export type Industry = {
   keywords: string[];
 };
 
-const PRICE_LINE = "Our Starter site is $100 for up to 3 pages, Business is $199 for up to 8 and Growth is $349 for up to 12. Domain and hosting are separate, usually around $10 to $30 a year each.";
+const PRICE_LINE = `Our Starter site is $100 for up to 3 pages, Business is $199 for up to 8 and Growth is $349 for up to 12. Domain and hosting are separate: ${runningCostsText}.`;
 
 export const industries: Industry[] = [
   {

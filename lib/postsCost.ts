@@ -1,3 +1,4 @@
+import { runningCostsText } from "@/lib/runningCosts";
 import type { Post } from "./posts";
 
 /**
@@ -72,7 +73,7 @@ export const costPosts: Post[] = [
         h: "Option 4: A fixed-price package",
         p: [
           "This is where WebWorry sits. You choose a restaurant theme (or ask for a custom design), send us your menu, photos and logo, and we build it for a fixed price. Starter is $100 for up to three pages, which for most restaurants means home, menu and contact. Business is $199 for up to eight pages if you want separate pages for events, catering or private dining.",
-          "What's not in that price: your domain and hosting (usually around $10 to $30 a year each), and online ordering, which we quote separately if you need it. We'd rather tell you that now than surprise you later.",
+          `What's not in that price: your domain and hosting (${runningCostsText}), and online ordering, which we quote separately if you need it. We'd rather tell you that now than surprise you later.`,
         ],
       },
       {
@@ -155,7 +156,7 @@ export const costPosts: Post[] = [
         h: "Option 4: A fixed-price package",
         p: [
           "Our FixIt Pro and Greenleaf themes were designed specifically for trades: a sticky call button, trust badges, a services grid and a quote form. Starter is $100 for up to three pages (home, services, contact). Business is $199 for up to eight pages, which is usually what you want if you'd like separate pages for each service or for the main towns you cover.",
-          "Domain and hosting are separate, usually around $10 to $30 a year each. We don't charge a monthly fee for the website itself.",
+          `Domain and hosting are separate: ${runningCostsText}. We don't charge a monthly fee for the website itself.`,
         ],
       },
       {
@@ -217,7 +218,7 @@ export const costPosts: Post[] = [
         h: "Comparing your options",
         p: [
           "DIY builders are cheap upfront and flexible, but it takes time to make a salon site look as good as your work does. Freelancers vary hugely; look at their portfolio for other beauty businesses. Agencies are usually more than a small salon needs.",
-          "With us, Starter ($100) covers home, services and prices, and a book page. Business ($199) adds room for a full gallery, team profiles and separate pages for, say, bridal or men's grooming. Domain and hosting are separate, usually around $10 to $30 a year each.",
+          `With us, Starter ($100) covers home, services and prices, and a book page. Business ($199) adds room for a full gallery, team profiles and separate pages for, say, bridal or men's grooming. Domain and hosting are separate: ${runningCostsText}.`,
         ],
       },
       {
@@ -280,7 +281,7 @@ export const costPosts: Post[] = [
         h: "A fixed-price website",
         p: [
           "Our CareWell theme was designed for dental and health practices: calm colors, a big appointment button, insurance badges and doctor profiles. Starter is $100 for up to three pages. Most practices choose Business ($199, up to eight pages) or Growth ($349, up to twelve) so each main treatment gets its own page, which also helps you show up when people search for that treatment.",
-          "Domain and hosting are separate, usually around $10 to $30 a year each. Online booking integrations and patient portals are quoted separately.",
+          `Domain and hosting are separate: ${runningCostsText}. Online booking integrations and patient portals are quoted separately.`,
         ],
       },
       {
@@ -348,7 +349,7 @@ export const costPosts: Post[] = [
         h: "Pricing it out over three years",
         p: [
           "Monthly platforms are easy to start but add up. Before choosing, add up the three-year total of each option, including setup fees, IDX fees, domain and hosting.",
-          "With us: Starter is $100, Business is $199 and Growth is $349, with no monthly fee from us for the website. Domain and hosting are separate, usually around $10 to $30 a year each. IDX is quoted separately if you want it.",
+          `With us: Starter is $100, Business is $199 and Growth is $349, with no monthly fee from us for the website. Domain and hosting are separate: ${runningCostsText}. IDX is quoted separately if you want it.`,
         ],
       },
     ],
@@ -403,7 +404,7 @@ export const costPosts: Post[] = [
       {
         h: "Pricing with WebWorry",
         p: [
-          "Our Pulse theme was designed for gyms and studios: bold, energetic, with a free-trial form and class schedule built in. Starter is $100 for up to three pages. Business ($199) adds room for separate class, coach and membership pages. Domain and hosting are separate, usually around $10 to $30 a year each.",
+          `Our Pulse theme was designed for gyms and studios: bold, energetic, with a free-trial form and class schedule built in. Starter is $100 for up to three pages. Business ($199) adds room for separate class, coach and membership pages. Domain and hosting are separate: ${runningCostsText}.`,
         ],
       },
     ],
