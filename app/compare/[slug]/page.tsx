@@ -59,7 +59,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
           </div>
           <div className="cmp-table" role="table" aria-label={`${c.name} compared with WebWorry`} data-reveal>
             <div className="cmp-row cmp-head" role="row">
-              <span role="columnheader" />
+              <span role="columnheader"><span className="sr-only">Compare</span></span>
               <span role="columnheader">{c.name}</span>
               <span role="columnheader" className="cmp-us">WebWorry</span>
             </div>

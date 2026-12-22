@@ -26,7 +26,7 @@ export default function OpengraphImage() {
               width: 60,
               height: 60,
               borderRadius: 16,
-              background: "#c8ff3e",
+              background: "#5cc8ff",
               color: "#070710",
               alignItems: "center",
               justifyContent: "center",
@@ -44,7 +44,7 @@ export default function OpengraphImage() {
           </div>
           <div style={{ display: "flex", fontSize: 84, fontWeight: 800, lineHeight: 1.02, letterSpacing: -3 }}>
             <span style={{ display: "flex", marginRight: 22 }}>from just</span>
-            <span style={{ display: "flex", color: "#c8ff3e" }}>$100</span>
+            <span style={{ display: "flex", color: "#5cc8ff" }}>$100</span>
           </div>
         </div>
 

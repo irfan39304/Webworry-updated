@@ -10,9 +10,20 @@ export default function NotFound() {
         <p className="eyebrow">404</p>
         <h1>This page wandered off.</h1>
         <p className="lead">But your website doesn&apos;t have to. Let&apos;s get your business online.</p>
-        <Link className="btn btn-lime btn-lg" href="/">
-          Back to home
-        </Link>
+        <div className="hero-cta nf-cta">
+          <Link className="btn btn-lime btn-lg" href="/">
+            Back to home
+          </Link>
+          <Link className="btn btn-ghost btn-lg" href="/contact">
+            Contact us
+          </Link>
+        </div>
+        <nav className="nf-links" aria-label="Popular pages">
+          <Link href="/designs">Website themes</Link>
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/free-website-checker">Free website checker</Link>
+          <Link href="/blog">Guides</Link>
+        </nav>
       </div>
     </section>
   );

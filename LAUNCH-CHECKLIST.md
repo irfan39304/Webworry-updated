@@ -1,8 +1,8 @@
 # WebWorry — Go-live checklist
 
-Status on 21 Dec 2026: the site builds cleanly (97 static pages), 0 npm vulnerabilities, all 48 sitemap pages and
+Status on 22 Dec 2026: the site builds cleanly, 0 npm vulnerabilities, all 65 sitemap pages and
 internal links return 200, every page has one H1 + meta description, schema/robots/sitemap/llms.txt are in place,
-and the contact form falls back to WhatsApp until email is configured. What's left needs **your** accounts.
+and until email is configured the contact form hands visitors a ready-written WhatsApp or email message. What's left needs **your** accounts.
 
 ---
 
@@ -41,6 +41,7 @@ git commit -m "WebWorry v7 launch"
    | `CONTACT_FROM_EMAIL` | `WebWorry <noreply@webworry.com>` (after verifying the domain in Resend) |
    | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | token from step 6 (optional if you verify by DNS) |
    | `NEXT_PUBLIC_BING_SITE_VERIFICATION` | token from step 7 (optional) |
+   | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 ID, to count visits and quote requests (optional) |
 4. **Deploy**. You get a `*.vercel.app` preview URL — click through it once.
 
 *No GitHub?* `npx vercel` in this folder deploys straight from your computer (it asks you to log in).

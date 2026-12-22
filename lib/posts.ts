@@ -1,5 +1,6 @@
 import { withExtras } from "./postsMore";
 import { costPosts } from "./postsCost";
+import { guidePosts } from "./postsGuides";
 
 export type Post = {
   slug: string;
@@ -13,6 +14,8 @@ export type Post = {
   sections: { h: string; p: string[]; list?: string[] }[];
   relatedServices: string[];
   relatedPosts: string[];
+  /** Where the facts come from. Shown under the article. */
+  sources?: { name: string; url: string }[];
 };
 
 /**
@@ -719,7 +722,7 @@ const basePosts: Post[] = [
   },
 ];
 
-/** Posts with the in-depth sections from lib/postsMore.ts merged in. */
-export const posts: Post[] = [...basePosts, ...costPosts].map(withExtras);
+/** Every post, newest first, with the in-depth sections from lib/postsMore.ts merged in. */
+export const posts: Post[] = [...guidePosts, ...basePosts, ...costPosts].map(withExtras).sort((a, b) => b.date.localeCompare(a.date));
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

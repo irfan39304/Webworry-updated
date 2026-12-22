@@ -6,7 +6,7 @@ import { posts } from "@/lib/posts";
 import { caseStudies } from "@/lib/work";
 import { competitors } from "@/lib/compare";
 import { site } from "@/lib/site";
-import { heroPhoto, photo } from "@/lib/photos";
+import { heroPhoto, photo, postCoverKey } from "@/lib/photos";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date(site.lastUpdated);
@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industries.map((i) => ({ ...u(`/websites-for/${i.slug}`, 0.8), ...img(heroPhoto(i.slug)) })),
     ...designs.map((d) => u(`/designs/${d.slug}`, 0.7)),
     u("/blog", 0.7, "weekly"),
-    ...posts.map((p) => ({ ...u(`/blog/${p.slug}`, 0.65, "monthly", new Date(p.date)), ...img(photo(`blog/${p.slug}`)) })),
+    ...posts.map((p) => ({ ...u(`/blog/${p.slug}`, 0.65, "monthly", new Date(p.date)), ...img(photo(postCoverKey(p.slug))) })),
     ...(caseStudies.length ? [u("/work", 0.8), ...caseStudies.map((c) => ({ ...u(`/work/${c.slug}`, 0.75, "yearly", new Date(c.launched)), ...img(c.hero.src) }))] : []),
     u("/about", 0.6),
     u("/contact", 0.6),

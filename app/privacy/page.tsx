@@ -17,7 +17,8 @@ export default function Privacy() {
         <h2>Information we collect</h2>
         <p>
           When you contact us through the website form, email or WhatsApp, we collect the details you choose to
-          share, such as your name, email address, business name and project details.
+          share, such as your name, email address, phone number, business name and
+          project details.
         </p>
 
         <h2>How we use it</h2>
@@ -39,7 +40,8 @@ export default function Privacy() {
 
         <h2>Cookies &amp; analytics</h2>
         <p>
-          This website does not set advertising cookies. We may use Google Analytics 4 to count visits and see which
+          This website does not set advertising cookies. While you browse, your browser remembers which theme or package you
+          picked so the quote form can fill it in. That stays on your device and is cleared when you close the tab. We may use Google Analytics 4 to count visits and see which
           pages are useful. It collects anonymous usage data (such as pages viewed, device type and rough location) with IP
           anonymization, and we do not use it for advertising. You can opt out with your browser&apos;s privacy settings or
           Google&apos;s opt-out add-on.

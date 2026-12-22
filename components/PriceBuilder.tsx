@@ -58,6 +58,9 @@ export default function PriceBuilder() {
     features.filter((f) => picked.includes(f.id)).map((f) => f.label).join(", ") || "basics"
   }. Recommended: ${pkg ? `${pkg.name} ($${pkg.price})` : "custom quote"}. Can you confirm the quote?`;
 
+  const chosen = features.filter((f) => picked.includes(f.id)).map((f) => f.label);
+  const brief = `I'd like a website with ${pages}${pages > 12 ? "+" : ""} page${pages > 1 ? "s" : ""}${chosen.length ? `, including: ${chosen.join(", ")}` : ""}.\n\nAbout my business: `;
+
   return (
     <section className="sec pb-sec" id="builder" aria-labelledby="builder-title">
       <div className="wrap">
@@ -147,7 +150,7 @@ export default function PriceBuilder() {
               </ul>
             )}
             <div className="pb-cta">
-              <a className="btn btn-lime btn-block" href="#contact" data-plan={pkg?.id ?? "custom"}>
+              <a className="btn btn-lime btn-block" href="#contact" data-plan={pkg?.id ?? "custom"} data-brief={brief}>
                 Get a free quote <Icon name="arrow-up-right" size={17} />
               </a>
               <a className="btn btn-wa btn-block" href={whatsappLink(summary)} target="_blank" rel="noopener noreferrer">

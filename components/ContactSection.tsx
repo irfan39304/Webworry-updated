@@ -7,11 +7,12 @@ import { site, whatsappLink } from "@/lib/site";
 
 const options = designs.map(({ slug, name, category }) => ({ slug, name, category }));
 
-export default function ContactSection({ title }: { title?: ReactNode }) {
+/** `formFirst` puts the form above the text on phones (used on /contact, where the hero already says the rest). */
+export default function ContactSection({ title, formFirst = false }: { title?: ReactNode; formFirst?: boolean }) {
   return (
     <section className="sec contact" id="contact" aria-labelledby="contact-title">
       <div className="contact-glow" aria-hidden="true" />
-      <div className="wrap contact-grid">
+      <div className={`wrap contact-grid${formFirst ? " form-first" : ""}`}>
         <div className="contact-copy" data-reveal>
           <span className="eyebrow">Let&apos;s build it</span>
           <h2 id="contact-title">
@@ -42,7 +43,7 @@ export default function ContactSection({ title }: { title?: ReactNode }) {
           </ul>
 
           <a className="btn-wa-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            <Icon name="message" size={20} /> Chat on WhatsApp · {site.phone}
+            <Icon name="message" size={20} /> Chat on WhatsApp <span className="wa-num">{site.phone}</span>
           </a>
         </div>
 

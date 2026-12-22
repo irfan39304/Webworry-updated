@@ -68,4 +68,13 @@ Object.assign(photoAlts, {
   "blog/wix-vs-hiring-a-web-designer": photoAlts["site/story-sketch"],
 });
 
+/** Guides without a photo of their own borrow one from elsewhere on the site. */
+const postCovers: Record<string, string> = {
+  "get-your-business-on-google-maps": "services/seo-services",
+  "online-store-website-cost": "services/ecommerce-development",
+  "website-accessibility-ada-small-business": "site/story-phone",
+};
+/** Photo key for a blog post cover. */
+export const postCoverKey = (slug: string) => (photo(`blog/${slug}`) ? `blog/${slug}` : (postCovers[slug] ?? "site/story-design"));
+
 export const photoAlt = (key: string, fallback = "") => photoAlts[key] ?? fallback;

@@ -13,7 +13,7 @@ export const site = {
   startingPrice: 100,
   /** Promises shown on the site. Only keep the ones you can honour. */
   /** Bump when you make meaningful content changes. Used for sitemap lastmod + "Last updated" labels. */
-  lastUpdated: "2026-12-21",
+  lastUpdated: "2026-12-22",
   slogan: "Professional websites for startups and small businesses, from just $100",
   /** Add your real profile URLs (LinkedIn, Facebook, Instagram, X, GitHub, Clutch…). They feed Organization.sameAs schema. */
   socials: [

@@ -1,6 +1,8 @@
+import { lookup as lookupCb } from "node:dns";
 import { lookup } from "node:dns/promises";
-import { isIP } from "node:net";
+import { BlockList, isIP, type LookupFunction } from "node:net";
 import tls from "node:tls";
+import { Agent, fetch, type Response } from "undici";
 
 /** Network helpers for the website audit. Every request is checked so it can only reach the public internet. */
 
@@ -9,18 +11,44 @@ export class UserError extends Error {}
 export const UA =
   "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36 WebWorryChecker/2.0";
 
-function privateIp(ip: string): boolean {
-  if (isIP(ip) === 6) {
-    const v = ip.toLowerCase();
-    if (v.startsWith("::ffff:")) return privateIp(v.slice(7));
-    return v === "::1" || v === "::" || v.startsWith("fc") || v.startsWith("fd") || v.startsWith("fe80");
-  }
-  const [a, b] = ip.split(".").map(Number);
-  return (
-    a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224
-  );
+/** Every address range that isn't the public internet (IANA special-purpose registries). */
+const blocked = new BlockList();
+const v4: [string, number][] = [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16], ["172.16.0.0", 12],
+  ["192.0.0.0", 24], ["192.0.2.0", 24], ["192.88.99.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15],
+  ["198.51.100.0", 24], ["203.0.113.0", 24], ["224.0.0.0", 4], ["240.0.0.0", 4],
+];
+for (const [net, bits] of v4) blocked.addSubnet(net, bits, "ipv4");
+// Public IPv6 is 2000::/3. Inside it, these ranges can wrap or tunnel a private IPv4 address, or are reserved.
+const v6: [string, number][] = [["2001::", 23], ["2001:db8::", 32], ["2002::", 16], ["3fff::", 20]];
+for (const [net, bits] of v6) blocked.addSubnet(net, bits, "ipv6");
+const publicV6 = new BlockList();
+publicV6.addSubnet("2000::", 3, "ipv6");
+
+export function isPrivateIp(ip: string): boolean {
+  const kind = isIP(ip);
+  if (kind === 4) return blocked.check(ip, "ipv4");
+  // Anything outside 2000::/3 (loopback, link-local, unique-local, IPv4-mapped, NAT64…) is refused.
+  if (kind === 6) return !publicV6.check(ip, "ipv6") || blocked.check(ip, "ipv6");
+  return true;
 }
+
+const notPublic = () => new UserError("Please enter a public website address, like yourbusiness.com");
+
+/**
+ * DNS lookup used by the connection itself. Checking here, and not only before the request, means a hostname
+ * can't pass the check and then switch to an internal address when we connect (DNS rebinding).
+ */
+export const safeLookup: LookupFunction = (hostname, options, callback) => {
+  lookupCb(hostname, { ...options, all: true }, (err, addrs) => {
+    if (err) return callback(err, "", 0);
+    if (!addrs.length || addrs.some((a) => isPrivateIp(a.address))) return callback(notPublic(), "", 0);
+    if (options.all) return callback(null, addrs);
+    callback(null, addrs[0].address, addrs[0].family);
+  });
+};
+
+const agent = new Agent({ connect: { lookup: safeLookup } });
 
 const dnsCache = new Map<string, Promise<void>>();
 
@@ -29,12 +57,12 @@ export function assertPublic(u: URL): Promise<void> {
   if (u.port && !["80", "443"].includes(u.port)) return Promise.reject(new UserError("Please enter a normal website address without a port number."));
   const host = u.hostname.replace(/^\[|\]$/g, "");
   if (isIP(host) || !host.includes(".") || /\.(local|internal|localhost)$/i.test(host))
-    return Promise.reject(new UserError("Please enter a public website address, like yourbusiness.com"));
+    return Promise.reject(notPublic());
   let p = dnsCache.get(host);
   if (!p) {
     p = lookup(host, { all: true }).then(
       (addrs) => {
-        if (!addrs.length || addrs.some((a) => privateIp(a.address))) throw new UserError("Please enter a public website address, like yourbusiness.com");
+        if (!addrs.length || addrs.some((a) => isPrivateIp(a.address))) throw notPublic();
       },
       () => {
         throw new UserError("We couldn't find that website. Check the address is spelled right.");
@@ -64,6 +92,7 @@ export async function safeFetch(
     try {
       const res = await fetch(url, {
         method,
+        dispatcher: agent,
         redirect: "manual",
         signal: ctrl.signal,
         headers: {
@@ -155,7 +184,7 @@ export async function sslInfo(host: string): Promise<SslInfo | null> {
     return null;
   }
   return new Promise((resolve) => {
-    const sock = tls.connect({ host, port: 443, servername: host, timeout: 6000, rejectUnauthorized: false }, () => {
+    const sock = tls.connect({ host, port: 443, servername: host, lookup: safeLookup, timeout: 6000, rejectUnauthorized: false }, () => {
       const c = sock.getPeerCertificate();
       const to = c?.valid_to ? new Date(c.valid_to) : null;
       resolve({

@@ -12,7 +12,7 @@ import { getPost, posts } from "@/lib/posts";
 import { relatedForPost } from "@/lib/links";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
-import { photo } from "@/lib/photos";
+import { photo, postCoverKey } from "@/lib/photos";
 
 type Params = { slug: string };
 export const dynamicParams = false;
@@ -49,10 +49,11 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           dateModified: p.date,
           inLanguage: "en-US",
           mainEntityOfPage: `${site.url}/blog/${p.slug}`,
-          image: [`${site.url}/blog/${p.slug}/opengraph-image`, ...(photo(`blog/${p.slug}`) ? [`${site.url}${photo(`blog/${p.slug}`)}`] : [])],
+          image: [`${site.url}/blog/${p.slug}/opengraph-image`, `${site.url}${photo(postCoverKey(p.slug))}`],
           author: { "@type": "Organization", name: site.name, url: site.url },
           publisher: { "@id": `${site.url}/#organization` },
           keywords: p.keywords.join(", "),
+          ...(p.sources ? { citation: p.sources.map((s) => s.url) } : {}),
         }}
       />
       <PageHero
@@ -110,6 +111,18 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 )}
               </section>
             ))}
+            {p.sources && (
+              <div className="post-sources">
+                <h2>Sources</h2>
+                <ul>
+                  {p.sources.map((s) => (
+                    <li key={s.url}>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="byline">
               <span className="brand-mark">w.</span>
               <div>

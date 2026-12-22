@@ -5,6 +5,7 @@ import "./brand.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Animations from "@/components/Animations";
+import ClickSignals from "@/components/ClickSignals";
 import Analytics from "@/components/Analytics";
 import NavLoader from "@/components/NavLoader";
 import JsonLd from "@/components/JsonLd";
@@ -13,8 +14,9 @@ import { site, whatsappLink } from "@/lib/site";
 
 const display = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+// Used in small doses (theme previews, labels), so the browser fetches them only when a page needs them.
+const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", display: "swap", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
 
 const title = "Web Development & Website Design from $100 | WebWorry";
 const description =
@@ -142,6 +144,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <aside aria-label="Chat with us">
         <a
           className="wa-float"
           href={whatsappLink()}
@@ -152,7 +155,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Icon name="message" size={26} />
           <span>Chat with us</span>
         </a>
+        </aside>
         <Animations />
+        <ClickSignals />
         <Analytics />
         <NavLoader />
       </body>

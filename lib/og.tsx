@@ -17,7 +17,7 @@ function logoUri() {
 
 /** Branded 1200x630 share image. Used for every page type so links look great on WhatsApp, LinkedIn, X, Slack, iMessage. */
 export function ogImage(o: { eyebrow: string; title: string; sub?: string; c1?: string; c2?: string; bg?: string }) {
-  const { eyebrow, title, sub, c1 = "#c8ff3e", c2 = "#7c5cff", bg = "#070710" } = o;
+  const { eyebrow, title, sub, c1 = "#5cc8ff", c2 = "#5b4bff", bg = "#05060c" } = o;
   const big = title.length > 48 ? 62 : title.length > 30 ? 74 : 86;
   const mark = logoUri();
   return new ImageResponse(

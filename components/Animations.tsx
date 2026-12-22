@@ -56,7 +56,9 @@ export default function Animations() {
             io?.unobserve(el);
           }
         },
-        { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
+        // Start just before an element scrolls in, and treat everything above the screen as seen,
+        // so fast scrolling or jumping to a section never shows a blank block.
+        { threshold: 0, rootMargin: "10000px 0px 12% 0px" },
       );
       reveals.forEach((el) => io!.observe(el));
       counters.forEach((el) => {

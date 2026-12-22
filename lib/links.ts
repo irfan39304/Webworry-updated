@@ -57,12 +57,12 @@ const industryServices: Record<string, string[]> = {
 const industryPosts: Record<string, string[]> = {
   restaurants: ["restaurant-website-cost", "local-seo-checklist-small-business-website"],
   salons: ["salon-website-cost", "local-seo-checklist-small-business-website"],
-  "home-services": ["plumber-contractor-website-cost", "local-seo-checklist-small-business-website"],
+  "home-services": ["plumber-contractor-website-cost", "get-your-business-on-google-maps"],
   "real-estate": ["real-estate-agent-website-cost", "how-to-choose-a-web-developer"],
   "gyms-fitness": ["gym-website-cost", "do-small-businesses-need-a-website"],
-  clinics: ["dental-website-cost", "local-seo-checklist-small-business-website"],
-  photographers: ["cheap-website-design", "website-launch-checklist"],
-  "online-stores": ["how-much-does-a-website-cost", "website-launch-checklist"],
+  clinics: ["dental-website-cost", "website-accessibility-ada-small-business"],
+  photographers: ["cheap-website-design", "get-your-business-on-google-maps"],
+  "online-stores": ["online-store-website-cost", "website-launch-checklist"],
   startups: ["cheap-website-design", "web-development-vs-web-design"],
   "professional-services": ["wix-vs-hiring-a-web-designer", "how-to-choose-a-web-developer"],
 };
@@ -81,6 +81,9 @@ const serviceNext: Record<string, LinkItem[]> = {
 
 /** "Next steps" for each blog post. */
 const postNext: Record<string, (LinkItem | null)[]> = {
+  "get-your-business-on-google-maps": [page.checker, page.hundred],
+  "online-store-website-cost": [industryLink("online-stores"), page.pricing],
+  "website-accessibility-ada-small-business": [page.checker, page.pricing],
   "how-much-does-a-website-cost": [page.pricing, page.compare],
   "what-does-a-100-dollar-website-include": [page.hundred, page.pricing],
   "web-development-vs-web-design": [page.about, page.compare],

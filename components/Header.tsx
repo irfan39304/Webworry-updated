@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { whatsappLink } from "@/lib/site";
 import { services } from "@/lib/services";
@@ -22,6 +23,10 @@ export default function Header() {
   const [dd, setDd] = useState<Dd>(null);
   const [scrolled, setScrolled] = useState(false);
   const [showBar, setShowBar] = useState(false);
+  const [atForm, setAtForm] = useState(false);
+  const pathname = usePathname();
+  const navRef = useRef<HTMLElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -32,6 +37,36 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // The sticky phone bar would cover the quote form, so step aside while the form is on screen.
+  useEffect(() => {
+    setAtForm(false);
+    const form = document.querySelector("#contact .form-card");
+    if (!form?.parentElement) return;
+    const io = new IntersectionObserver(([e]) => setAtForm(e.isIntersecting));
+    io.observe(form.parentElement);
+    return () => io.disconnect();
+  }, [pathname]);
+
+  // Escape or a click elsewhere closes an open menu.
+  useEffect(() => {
+    if (!dd && !open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (open) burgerRef.current?.focus();
+      setDd(null);
+      setOpen(false);
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setDd(null);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [dd, open]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -53,13 +88,13 @@ export default function Header() {
         <div className="wrap hdr-in">
           <Link href="/" className="brand" aria-label="WebWorry home" onClick={close}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="brand-logo" src="/logo-mark.png" alt="" width={40} height={40} />
+            <img className="brand-logo" src="/logo-mark-80.webp" alt="" width={40} height={40} />
             <span className="brand-name">
               Web<i>Worry</i>
             </span>
           </Link>
 
-          <nav id="main-nav" className={`nav${open ? " open" : ""}`} aria-label="Main navigation">
+          <nav ref={navRef} id="main-nav" className={`nav${open ? " open" : ""}`} aria-label="Main navigation">
             <Link href="/designs" onClick={close}>
               Themes
             </Link>
@@ -133,20 +168,20 @@ export default function Header() {
             Get my $100 website <Icon name="arrow-up-right" size={16} />
           </Link>
 
-          <button className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen((v) => !v)}>
+          <button ref={burgerRef} className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen((v) => !v)}>
             <Icon name={open ? "close" : "menu"} size={24} />
           </button>
         </div>
       </header>
 
-      <div className={`mcta${showBar ? " show" : ""}`}>
+      <aside className={`mcta${showBar && !atForm ? " show" : ""}`} aria-label="Quick contact" inert={!showBar || atForm}>
         <Link className="btn btn-lime" href="/contact" data-plan="starter">
           Get my $100 website
         </Link>
         <a className="btn btn-wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
           <Icon name="message" size={20} />
         </a>
-      </div>
+      </aside>
     </>
   );
 }

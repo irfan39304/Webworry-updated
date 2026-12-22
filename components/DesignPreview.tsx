@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { Icon, type IconName } from "./Icon";
 import { avatars, themeExtras, themePhotos, type Design } from "@/lib/designs";
+import { readable } from "@/lib/color";
 import { themeFontVars } from "@/lib/themeFonts";
 import "./theme-preview.css";
 
@@ -22,7 +23,11 @@ export function BrowserFrame({ url = "yourbusiness.com", scroll, children }: { u
         </span>
         <em className="bsample" title="Sample brand, reviews and stock photos for illustration">Sample site</em>
       </div>
-      <div className={`bbody${scroll ? " scroll" : ""}`}>{children}</div>
+      {scroll ? (
+        <div className="bbody scroll" tabIndex={0} role="region" aria-label="Theme preview, scroll to see the full page">{children}</div>
+      ) : (
+        <div className="bbody">{children}</div>
+      )}
     </div>
   );
 }
@@ -65,6 +70,8 @@ export default function DesignPreview({ design: d, full = false, mobile = false,
     "--ac": p.ac,
     "--ac2": p.ac2,
     "--soft": p.soft,
+    "--ac2t": readable(p.ac2, p.bg),
+    "--act": readable(p.ac, p.bg),
     "--acx": textOn(p.ac),
     "--bgx": textOn(p.bg),
   } as CSSProperties;

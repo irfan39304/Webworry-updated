@@ -13,7 +13,7 @@ export default function AppleIcon() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#070710" }}>
-        {src ? <img src={src} width={130} height={128} alt="" /> : <div style={{ display: "flex", color: "#c8ff3e", fontSize: 100, fontWeight: 800 }}>w.</div>}
+        {src ? <img src={src} width={130} height={128} alt="" /> : <div style={{ display: "flex", color: "#5cc8ff", fontSize: 100, fontWeight: 800 }}>w.</div>}
       </div>
     ),
     { ...size },

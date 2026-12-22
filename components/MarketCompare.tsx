@@ -18,7 +18,7 @@ export default function MarketCompare({ id = "compare" }: { id?: string }) {
         </div>
 
         <p className="mc-swipe" aria-hidden="true">Swipe to compare →</p>
-        <div className="mc-wrap" data-reveal>
+        <div className="mc-wrap" data-reveal tabIndex={0} role="region" aria-label="Price comparison table">
           <table className="mc">
             <caption className="sr-only">
               Cost and features of a DIY website builder, a freelancer, a typical agency and WebWorry
@@ -31,7 +31,7 @@ export default function MarketCompare({ id = "compare" }: { id?: string }) {
                     {i === 3 ? (
                       <span className="mc-us-h">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/logo-mark.png" alt="" width={22} height={22} /> {c}
+                        <img src="/logo-mark-80.webp" alt="" width={22} height={22} /> {c}
                       </span>
                     ) : (
                       c

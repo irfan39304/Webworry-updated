@@ -36,6 +36,7 @@ export async function POST(req: Request) {
   const name = clean(body.name, 80);
   const email = clean(body.email, 120);
   const business = clean(body.business, 100);
+  const phone = oneLine(clean(body.phone, 40));
   const plan = planNames[clean(body.plan, 20)] ?? "Not specified";
   const message = clean(body.message, 2000);
   const designSlug = clean(body.design, 40);
@@ -82,7 +83,7 @@ export async function POST(req: Request) {
         to: [to],
         reply_to: email,
         subject: oneLine(`New website inquiry — ${business || name} (${plan})`),
-        text: `Name: ${name}\nEmail: ${email}\nBusiness: ${business || "-"}\nPackage: ${plan}\nDesign: ${designLabel}\n\nMessage:\n${message}`,
+        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "-"}\nBusiness: ${business || "-"}\nPackage: ${plan}\nDesign: ${designLabel}\n\nMessage:\n${message}`,
       }),
     });
     if (!res.ok) throw new Error(`Resend responded ${res.status}`);

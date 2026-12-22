@@ -225,7 +225,7 @@ export const services: Service[] = [
     keywords: ["ecommerce website development", "online store development", "small business ecommerce website", "ecommerce web design"],
     relatedServices: ["web-development", "website-design", "seo-services"],
     relatedIndustries: ["online-stores"],
-    relatedPosts: ["how-much-does-a-website-cost"],
+    relatedPosts: ["online-store-website-cost", "how-much-does-a-website-cost"],
   },
   {
     slug: "website-redesign",

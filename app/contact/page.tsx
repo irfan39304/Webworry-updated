@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import HeroDevices from "@/components/HeroDevices";
 import PageHero from "@/components/PageHero";
 import ContactSection from "@/components/ContactSection";
+import { Icon } from "@/components/Icon";
+import { whatsappLink } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -25,8 +27,15 @@ export default function ContactPage() {
         }
         sub="Tell us about your business and pick a theme if you like. We'll reply with a clear scope and price, with no obligation."
         visual={<HeroDevices design="carewell" phone="greenleaf" chips={[{ icon: "clock", text: "Reply in 24h" },{ icon: "mail", text: "No obligation" },{ icon: "shield", text: "Fixed price" }]} />}
-      />
-      <ContactSection title={<>Tell us about your <span className="grad">project.</span></>} />
+      >
+        <a className="btn btn-lime btn-lg" href="#contact">
+          Fill in the form <Icon name="chevron" size={18} />
+        </a>
+        <a className="btn btn-ghost btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          <Icon name="message" size={18} /> WhatsApp us
+        </a>
+      </PageHero>
+      <ContactSection formFirst title={<>Tell us about your <span className="grad">project.</span></>} />
     </>
   );
 }
