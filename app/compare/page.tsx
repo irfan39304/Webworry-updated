@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
+import { costOver } from "@/lib/content";
 import { Icon } from "@/components/Icon";
 import { competitors, pricesChecked } from "@/lib/compare";
 import { pageMeta } from "@/lib/seo";
@@ -34,7 +35,7 @@ export default function CompareHub() {
                 <p>{c.intro}</p>
                 <dl>
                   <div><dt>{c.name}, 3 years</dt><dd>${(c.businessMonthly * 36).toLocaleString("en-US")}+</dd></div>
-                  <div className="us"><dt>WebWorry build</dt><dd>$100</dd></div>
+                  <div className="us"><dt>WebWorry, 3 years</dt><dd>${costOver(3)[0]}–${costOver(3)[1]}</dd></div>
                 </dl>
                 <span className="more">Read the comparison <Icon name="arrow-up-right" size={15} /></span>
               </Link>
@@ -42,7 +43,8 @@ export default function CompareHub() {
           </div>
           <p className="fine cmp-src">
             Builder figures use each platform&apos;s entry plan for a business with its own domain, billed yearly, for 36
-            months, before add-ons. WebWorry&apos;s figure is the one-time Starter build; domain and hosting are quoted upfront.
+            months, before add-ons. WebWorry&apos;s figure is the $100 starting price plus three years
+            of domain and hosting at about $10 to $30 a year each.
           </p>
         </div>
       </section>

@@ -7,8 +7,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Animations from "@/components/Animations";
 import ClickSignals from "@/components/ClickSignals";
+import PreviewSync from "@/components/PreviewSync";
 import Analytics from "@/components/Analytics";
-import NavLoader from "@/components/NavLoader";
+import NavProgress from "@/components/NavProgress";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { site, whatsappLink } from "@/lib/site";
@@ -23,7 +24,7 @@ const serif = localFont({ src: "../lib/fonts/playfair-display.woff2", weight: "4
 
 const title = "Web Development & Website Design from $100 | WebWorry";
 const description =
-  "Fast, mobile-friendly, SEO-ready websites for small businesses and startups. Professional packages from just $100: fixed price, no hidden fees, and you own it.";
+  "Fast, mobile-friendly, SEO-ready websites for small businesses and startups. Professional packages from just $100: your price fixed in writing, and you own it.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -156,13 +157,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           aria-label="Chat with WebWorry on WhatsApp"
         >
           <Icon name="message" size={26} />
-          <span>Chat with us</span>
         </a>
         </aside>
         <Animations />
         <ClickSignals />
+        <PreviewSync />
         <Analytics />
-        <NavLoader />
+        <NavProgress />
       </body>
     </html>
   );

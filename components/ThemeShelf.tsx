@@ -4,7 +4,7 @@ import { designs, getDesign } from "@/lib/designs";
 
 /**
  * Hero picture: a slow-moving shelf of real WebWorry themes. Each one opens its live preview.
- * The pictures are screenshots of /designs/<slug>. Retake public/images/shelf/<slug>.webp if a theme's look changes.
+ * The pictures are screenshots of /designs/<slug>. Retake public/images/theme-shelf/<slug>.webp if a theme's look changes.
  */
 const order = ["shoply", "pulse-fitness", "carewell", "savor", "studio-nine", "haven-realty", "greenleaf", "luxe-cuts", "launchpad", "fixit-pro", "lens-and-light", "brightside"];
 const shelf = order.map((slug) => getDesign(slug)).filter((d): d is (typeof designs)[number] => !!d);
@@ -22,7 +22,7 @@ export default function ThemeShelf() {
               <li key={ds.slug}>
                 <Link href={`/designs/${ds.slug}`} tabIndex={copy ? -1 : undefined}>
                   <Image
-                    src={`/images/shelf/${ds.slug}.webp`}
+                    src={`/images/theme-shelf/${ds.slug}.webp`}
                     alt={copy ? "" : `${ds.name}, a ${ds.category.toLowerCase()} website theme`}
                     width={720}
                     height={1080}

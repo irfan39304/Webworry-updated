@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { ProofCheck } from "@/components/TrustProof";
 import Link from "next/link";
 import HeroDevices from "@/components/HeroDevices";
-import SplitSection from "@/components/SplitSection";
+import Team from "@/components/Team";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import RelatedLinks from "@/components/RelatedLinks";
 import { Trust } from "@/components/Sections";
-import { Icon, type IconName } from "@/components/Icon";
+import { Icon } from "@/components/Icon";
 import { pageMeta } from "@/lib/seo";
 import { serviceLink, keyPages } from "@/lib/links";
 import { d } from "@/lib/ui";
@@ -19,13 +19,6 @@ export const metadata: Metadata = pageMeta({
   path: "/about",
   keywords: ["web development studio", "about webworry", "web design company pakistan usa clients"],
 });
-
-const values: { icon: IconName; t: string; d: string }[] = [
-  { icon: "target", t: "Clear scope", d: "We tell you what's included and what isn't before you pay, then deliver exactly that." },
-  { icon: "zap", t: "Quality at a fair price", d: "Efficient process and focused packages let us price for small businesses without cutting corners." },
-  { icon: "handshake", t: "Direct communication", d: "You talk to the people building your site, quickly, on the channel you prefer." },
-  { icon: "trending", t: "Built to grow", d: "We start small and build on solid foundations, so you can scale when you're ready." },
-];
 
 export default function AboutPage() {
   return (
@@ -49,8 +42,7 @@ export default function AboutPage() {
       <section className="sec sec-light" aria-labelledby="story-title">
         <div className="wrap split-text">
           <div data-reveal>
-            <span className="eyebrow">Our story</span>
-            <h2 id="story-title">Small studio. <span className="grad">Serious craft.</span></h2>
+                        <h2 id="story-title">Small studio. <span className="grad">Serious craft.</span></h2>
           </div>
           <div className="prose" data-reveal style={d(0.1)}>
             <p>
@@ -67,37 +59,16 @@ export default function AboutPage() {
               clearly and quote it fairly. You can start small and grow with us.
             </p>
             <ul className="fact-row">
-              <li><b>$100</b><span>Starter website</span></li>
+              <li><b>$100</b><span>where prices start</span></li>
               <li><b>5–7</b><span>days, typical build</span></li>
-              <li><b>24h</b><span>reply on weekdays</span></li>
+              <li><b>24h</b><span>to hear back from us</span></li>
               <li><b>100%</b><span>yours to keep</span></li>
             </ul>
           </div>
         </div>
       </section>
 
-      <SplitSection kind="professional-services" photo="site/story-design" tone="color" flip eyebrow="How we work" title={<>Clear scope. <span className="grad">Fixed prices.</span></>} badge="A studio built around clarity" points={["Written scope and fixed price before you pay", "Modern, fast, search-friendly builds", "Real people replying within 24 hours"]}>
-        <p>We keep the process simple so a small business never feels lost: choose a design, agree the scope, review the work, launch.</p>
-      </SplitSection>
-
-      <section className="sec sec-alt" aria-labelledby="values-title">
-        <div className="wrap">
-          <div className="head" data-reveal>
-            <span className="eyebrow">What we stand for</span>
-            <h2 id="values-title">Principles we <span className="grad">build by.</span></h2>
-          </div>
-          <div className="why-grid four">
-            {values.map((v, i) => (
-              <article className="card" key={v.t} data-reveal data-spot style={d(i * 0.08)}>
-                <span className="icon-box"><Icon name={v.icon} size={22} /></span>
-                <h3>{v.t}</h3>
-                <p>{v.d}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <Team />
       <Trust />
       <ProofCheck />
       <RelatedLinks

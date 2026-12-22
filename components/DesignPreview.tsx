@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { Icon, type IconName } from "./Icon";
-import { avatars, themeExtras, themePhotos, type Design } from "@/lib/designs";
+import { themeExtras, themePhotos, type Design } from "@/lib/designs";
 import { readable } from "@/lib/color";
 import { themeFontVars } from "@/lib/themeFonts";
+import { MyBrand, MyLine } from "./MyBrand";
 import "./theme-preview.css";
 
 function textOn(hex: string) {
@@ -21,7 +22,7 @@ export function BrowserFrame({ url = "yourbusiness.com", scroll, children }: { u
         <span>
           <Icon name="lock" size={11} /> {url}
         </span>
-        <em className="bsample" title="Sample brand, reviews and stock photos for illustration">Sample site</em>
+        <em className="bsample" title="Sample brand and stock photos for illustration">Sample site</em>
       </div>
       {scroll ? (
         <div className="bbody scroll" tabIndex={0} role="region" aria-label="Theme preview, scroll to see the full page">{children}</div>
@@ -52,27 +53,32 @@ function Headline({ text }: { text: string }) {
   );
 }
 
-const Stars = () => <span className="tp-stars" aria-hidden="true">★★★★★</span>;
+/** Where a real site would show reviews. We leave the space open instead of inventing praise. */
+const reviewSlots = ["A review from your Google profile", "A customer quote, used with permission", "A photo of a finished job"];
 const topIcons: IconName[] = ["phone", "mail", "clock"];
 
 /**
  * A live, photo-led mini website rendered from a theme config, with real-world trust sections
- * (top bar, review pill, badges, booking/search bars, stats, reviews, info bar).
+ * (top bar, badges, booking/search bars, stats, space for real reviews, info bar).
  * Sized with container-query units (cqw) so the same markup scales from a thumbnail to a full-page demo.
  */
 export default function DesignPreview({ design: d, full = false, mobile = false, eager = false }: { design: Design; full?: boolean; mobile?: boolean; eager?: boolean }) {
   const p = d.palette;
   const x = themeExtras[d.slug];
+  // Colours the visitor picks (see PreviewSync) win over the theme's own. -l is readable on dark, -d on light.
+  const dark = textOn(p.bg) === "#ffffff";
+  const onPhoto = d.layout === "overlay" || d.layout === "center";
+  const mine = (light: boolean, own: string) => `var(--my-ac-${light ? "l" : "d"}, ${own})`;
   const ph = themePhotos(d.slug);
   const style = {
     "--bg": p.bg,
     "--ink": p.ink,
-    "--ac": p.ac,
-    "--ac2": p.ac2,
+    "--ac": `var(--my-ac, ${p.ac})`,
+    "--ac2": mine(dark || onPhoto, p.ac2),
     "--soft": p.soft,
-    "--ac2t": readable(p.ac2, p.bg),
-    "--act": readable(p.ac, p.bg),
-    "--acx": textOn(p.ac),
+    "--ac2t": mine(dark, readable(p.ac2, p.bg)),
+    "--act": mine(dark, readable(p.ac, p.bg)),
+    "--acx": `var(--my-acx, ${textOn(p.ac)})`,
     "--bgx": textOn(p.bg),
   } as CSSProperties;
   const big = full ? "(max-width: 900px) 100vw, 860px" : mobile ? "260px" : "(max-width: 700px) 92vw, 440px";
@@ -80,7 +86,6 @@ export default function DesignPreview({ design: d, full = false, mobile = false,
   const img = (i: number, sizes: string, prio = false) => (
     <Image src={ph[i]} alt={d.photos[i]} fill sizes={sizes} priority={prio} loading={prio ? undefined : "lazy"} />
   );
-  const avatar = (i: number) => <Image src={avatars[i % avatars.length]} alt="" width={40} height={40} />;
 
   return (
     <div className={`tp tp-${d.layout} tp-f-${d.font}${mobile ? " tp-m" : ""}${full ? " tp-full" : ""} ${themeFontVars}`} style={style}>
@@ -94,7 +99,7 @@ export default function DesignPreview({ design: d, full = false, mobile = false,
         )}
         <header className="tp-nav">
           <span className="tp-logo">
-            <Icon name={d.icon} size={14} /> {d.brand}
+            <Icon name={d.icon} size={14} /> <MyBrand fallback={d.brand} />
           </span>
           <span className="tp-links">
             {d.nav.map((n) => (
@@ -109,24 +114,19 @@ export default function DesignPreview({ design: d, full = false, mobile = false,
       <section className="tp-hero">
         <div className="tp-media">{img(0, big, eager)}</div>
         <div className="tp-copy">
-          <small className="tp-kick">{d.kicker}</small>
+          <small className="tp-kick"><MyLine fallback={d.kicker} /></small>
           <Headline text={d.headline} />
           <span className="tp-p">{d.sub}</span>
           <span className="tp-ctas">
             <i className="tp-b1">{d.cta}</i>
             <i className="tp-b2">{d.cta2}</i>
           </span>
-          {x?.proof && (
-            <span className="tp-proof">
-              <span className="tp-av">{[0, 1, 2].map((i) => <span key={i}>{avatar(i)}</span>)}</span>
-              <b>{x.proof}<Stars /></b>
-            </span>
-          )}
+          {x?.note && <span className="tp-proof">{x.note}</span>}
         </div>
         {(d.layout === "split" || d.layout === "editorial") && <div className="tp-float">{img(1, small)}</div>}
         {x?.badges && (
           <div className="tp-badges">
-            <small>Trusted for quality</small>
+            <small>Good to know</small>
             <span>
               {x.badges.map((b) => (
                 <i key={b.t}><Icon name={b.icon} size={14} />{b.t}</i>
@@ -219,26 +219,17 @@ export default function DesignPreview({ design: d, full = false, mobile = false,
             </div>
           </section>
 
-          {x && (
-            <section className="tp-rev">
-              <div>
-                <small className="tp-kick">Reviews</small>
-                <span className="tp-t">What our clients say</span>
-              </div>
-              <div className="tp-rgrid">
-                {x.reviews.map((r, i) => (
-                  <figure key={r.n}>
-                    <Stars />
-                    <blockquote>“{r.q}”</blockquote>
-                    <figcaption>
-                      <span className="tp-ava">{avatar(i + 1)}</span>
-                      <b>{r.n}<small>{r.r}</small></b>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          )}
+          <section className="tp-rev">
+            <div>
+              <small className="tp-kick">Reviews</small>
+              <span className="tp-t">Your customers&apos; words go here</span>
+            </div>
+            <div className="tp-rgrid">
+              {reviewSlots.map((t) => (
+                <span className="tp-slot" key={t}>{t}</span>
+              ))}
+            </div>
+          </section>
 
           <section className="tp-band">
             {img(0, "(max-width: 900px) 100vw, 860px")}
@@ -258,9 +249,9 @@ export default function DesignPreview({ design: d, full = false, mobile = false,
           )}
 
           <footer className="tp-foot">
-            <span className="tp-logo"><Icon name={d.icon} size={14} /> {d.brand}</span>
+            <span className="tp-logo"><Icon name={d.icon} size={14} /> <MyBrand fallback={d.brand} /></span>
             <span className="tp-links">{d.nav.map((n) => <i key={n}>{n}</i>)}</span>
-            <small>© {d.brand} · Privacy · Terms</small>
+            <small>© <MyBrand fallback={d.brand} /> · Privacy · Terms</small>
           </footer>
         </>
       )}

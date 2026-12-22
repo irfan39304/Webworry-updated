@@ -1,91 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./Icon";
-import { heroPhoto, photo, photoAlt } from "@/lib/photos";
-import DesignCard from "./DesignCard";
+import { heroPhoto, photoAlt } from "@/lib/photos";
 import { d } from "@/lib/ui";
 import { industries } from "@/lib/industries";
 import PostCover from "./PostCover";
 import { services } from "@/lib/services";
-import { designs } from "@/lib/designs";
 import { posts } from "@/lib/posts";
 import {
   promise,
   steps,
   techStack,
-  trustItems,
   visibleTestimonials,
 } from "@/lib/content";
-
-export function DesignsShowcase({ limit = 6, offset = 0 }: { limit?: number; offset?: number }) {
-  return (
-    <section className="sec" id="designs" aria-labelledby="designs-title">
-      <div className="wrap">
-        <div className="head" data-reveal>
-          <span className="eyebrow">Themes or fully custom</span>
-          <h2 id="designs-title">
-            Pick a theme you love, <span className="grad">or dream up your own.</span>
-          </h2>
-          <p className="lead">
-            Start from a premium theme and we tailor it with your logo, colors, words and photos. Have your own idea?
-            We&apos;ll design it from scratch. Both start at $100.
-          </p>
-        </div>
-        <div className="dgrid">
-          {designs.slice(offset, offset + limit).map((ds, i) => (
-            <DesignCard key={ds.slug} design={ds} index={i} />
-          ))}
-        </div>
-        <div className="center-cta" data-reveal>
-          <Link className="btn btn-ghost btn-lg" href="/designs">
-            See all {designs.length} themes <Icon name="arrow-up-right" size={18} />
-          </Link>
-          <a className="btn btn-lime btn-lg" href="#contact" data-design="custom" data-plan="starter">
-            Start a custom design
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Services({ heading = true }: { heading?: boolean }) {
-  return (
-    <section className="sec" id="services" aria-labelledby="services-title">
-      <div className="wrap">
-        {heading && (
-          <div className="head" data-reveal>
-            <h2 id="services-title">
-              Web development &amp; design services to <span className="grad">get you found.</span>
-            </h2>
-            <p className="lead">
-              From a $100 starter website to custom software, we build fast, secure, search-friendly digital products
-              for businesses in the USA and worldwide.
-            </p>
-          </div>
-        )}
-        <ul className="svcs">
-          {services.map((s) => {
-            const src = photo(`services/${s.slug}`);
-            return (
-              <li key={s.slug} data-reveal>
-                <Link href={`/services/${s.slug}`}>
-                  <span className="svcs-pic">
-                    {src && <Image src={src} alt={photoAlt(`services/${s.slug}`, s.name)} fill sizes="(max-width: 640px) 90px, 200px" />}
-                  </span>
-                  <h3>{s.name}</h3>
-                  <p>{s.short}</p>
-                  <span className="svcs-price">{s.priceNote}</span>
-                  <Icon name="arrow-up-right" size={26} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 export function Process() {
   return (
@@ -121,7 +48,7 @@ export function Industries() {
             Websites made for <span className="grad">your kind of business.</span>
           </h2>
           <p className="lead">
-            From restaurants to contractors, every business has different customers. Explore how we build for yours.
+            What your customers look for first, what your site needs, and what it costs.
           </p>
         </div>
 
@@ -140,6 +67,12 @@ export function Industries() {
             );
           })}
         </ul>
+        <p className="svc-line">
+          <b>Need something else?</b>
+          {services.map((s) => (
+            <Link key={s.slug} href={`/services/${s.slug}`}>{s.name}</Link>
+          ))}
+        </p>
       </div>
     </section>
   );
@@ -178,20 +111,6 @@ export function Trust() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="trust-grid">
-          {trustItems.map((t, i) => (
-            <article className="trust-item" key={t.title} data-reveal style={d((i % 3) * 0.08)}>
-              <span className="icon-box lime">
-                <Icon name={t.icon} size={22} />
-              </span>
-              <div>
-                <h3>{t.title}</h3>
-                <p>{t.text}</p>
-              </div>
-            </article>
-          ))}
         </div>
 
         <div className="tech" data-reveal>

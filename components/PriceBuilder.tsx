@@ -124,13 +124,13 @@ export default function PriceBuilder() {
 
           <aside className="pb-result" aria-live="polite">
             <span className="pb-tag">Recommended for you</span>
-            <h3>{pkg ? `${pkg.name} website` : "Custom project"}</h3>
+            <h3>{pkg ? `${pkg.name} website, from` : "Custom project"}</h3>
             <p className="pb-price">
               {pkg ? (
                 <>
                   <span className="pb-cur">$</span>
                   {price}
-                  <span className="pb-once">one-time</span>
+                  <span className="pb-once">paid once</span>
                 </>
               ) : (
                 <span className="pb-custom">Fixed quote within {site.replyTime}</span>
@@ -156,7 +156,7 @@ export default function PriceBuilder() {
                 <Icon name="message" size={18} /> Send on WhatsApp
               </a>
             </div>
-            <small className="pb-fine">Final scope and price confirmed in your written quote. Domain &amp; hosting are separate unless quoted.</small>
+            <small className="pb-fine">Final scope and price confirmed in your written quote. Domain &amp; hosting are separate: see the full cost below.</small>
           </aside>
         </div>
       </div>

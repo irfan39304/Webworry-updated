@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { ProofCheck } from "@/components/TrustProof";
 import HeroDevices from "@/components/HeroDevices";
-import SplitSection from "@/components/SplitSection";
+import Receipt from "@/components/Receipt";
 import PageHero from "@/components/PageHero";
 import Pricing from "@/components/Pricing";
 import PriceBuilder from "@/components/PriceBuilder";
@@ -57,8 +56,8 @@ export default function PricingPage() {
       />
       <Pricing id="pricing" />
       <PriceBuilder />
+      <Receipt />
       <MarketCompare id="compare-pricing" />
-      <ProofCheck />
       <Faq items={faqs.slice(0, 7)} title="Pricing questions" />
       <RelatedLinks
         groups={[
@@ -67,9 +66,6 @@ export default function PricingPage() {
           { heading: "Before you decide", items: [keyPages.hundred, keyPages.compare, keyPages.checker, keyPages.about] },
         ]}
       />
-      <SplitSection kind="online-stores" tone="sun" eyebrow="Start small" title={<>Grow when you&apos;re <span className="grad">ready.</span></>} badge="From $100, upgrade any time" points={["Start with the $100 Starter site", "Add pages, a shop or booking later", "No contracts, you own your website"]}>
-        <p>Most customers begin with the Starter package and upgrade as the business grows. You never pay for something you do not need yet.</p>
-      </SplitSection>
       <ContactSection />
     </>
   );

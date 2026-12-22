@@ -419,8 +419,8 @@ export const themePhotos = (slug: string) => ["hero", "1", "2", "3"].map((n) => 
 export type ThemeExtras = {
   /** utility bar above the nav */
   topbar?: string[];
-  /** avatar pill in the hero, e.g. "2,400+ happy customers" */
-  proof?: string;
+  /** short, useful line in the hero. Never a rating or a customer count: these are sample businesses. */
+  note?: string;
   /** glass badge strip in the hero */
   badges?: { icon: IconName; t: string }[];
   /** property-search bar under the hero */
@@ -429,7 +429,6 @@ export type ThemeExtras = {
   booking?: string;
   features: { icon: IconName; t: string; d: string }[];
   stats: [string, string][];
-  reviews: { q: string; n: string; r: string }[];
   info: [IconName, string, string][];
 };
 
@@ -437,43 +436,33 @@ const hrs = (h: string): [IconName, string, string] => ["clock", "Opening hours"
 
 export const themeExtras: Record<string, ThemeExtras> = {
   savor: {
-    proof: "Loved by 3,000+ guests",
+    note: "Tables open tonight",
     features: [
       { icon: "utensils", t: "Seasonal menu", d: "Changes with the market" },
       { icon: "leaf", t: "Local farms", d: "Sourced within 50 miles" },
-      { icon: "award", t: "Award-winning", d: "Chef-led kitchen" },
+      { icon: "badge", t: "Open flame", d: "Chef-led kitchen" },
       { icon: "calendar", t: "Easy booking", d: "Reserve in seconds" },
     ],
     stats: [["10+", "Years cooking"], ["120", "Seats"], ["40", "Natural wines"], ["7", "Nights a week"]],
-    reviews: [
-      { q: "The best dinner we've had all year. That wood-fired lamb!", n: "Sarah M.", r: "Local guide" },
-      { q: "Warm service, beautiful room and the cocktails are perfect.", n: "James R.", r: "Regular" },
-      { q: "We booked online in seconds and the chef's table was magic.", n: "Priya K.", r: "Anniversary dinner" },
-    ],
     info: [["pin", "Find us", "214 Ember Lane, Austin"], ["phone", "Reservations", "(555) 014-2201"], ["mail", "Email", "hello@oliveember.co"], hrs("Tue–Sun · 5pm–11pm")],
   },
   "luxe-cuts": {
-    proof: "1,800+ five-star visits",
+    note: "Book online in a minute",
     features: [
       { icon: "sparkles", t: "Luxury products", d: "Salon-grade care" },
       { icon: "award", t: "Expert stylists", d: "Trained in color" },
       { icon: "leaf", t: "Natural ingredients", d: "Gentle on hair" },
       { icon: "clock", t: "On-time service", d: "Your time matters" },
     ],
-    stats: [["12+", "Years styling"], ["8", "Expert stylists"], ["4.9", "Average rating"], ["15k", "Happy clients"]],
-    reviews: [
-      { q: "My color has never looked this good. Booking took a minute.", n: "Olivia P.", r: "Balayage" },
-      { q: "Calm studio, real experts and they actually listen.", n: "Daniel W.", r: "Cut & style" },
-      { q: "Worth every penny. I leave feeling like a new person.", n: "Mia L.", r: "Blowout" },
-    ],
+    stats: [["12+", "Years styling"], ["8", "Expert stylists"], ["6", "Days a week"], ["1 min", "To book online"]],
     info: [["pin", "Studio", "88 Gilded Row, Miami"], ["phone", "Bookings", "(555) 014-2244"], ["mail", "Email", "hello@gilded.co"], hrs("Mon–Sat · 9am–8pm")],
   },
   "fixit-pro": {
     topbar: ["(555) 014-2290", "help@northsidepros.co", "24/7 emergency service"],
-    proof: "2,400+ jobs completed",
+    note: "Emergency? We answer day and night",
     badges: [
       { icon: "shield", t: "Licensed & insured" },
-      { icon: "star", t: "5-star rated" },
+      { icon: "wallet", t: "Upfront prices" },
       { icon: "clock", t: "Same-day visits" },
       { icon: "badge", t: "Work guaranteed" },
     ],
@@ -484,53 +473,38 @@ export const themeExtras: Record<string, ThemeExtras> = {
       { icon: "users", t: "Skilled plumbers", d: "Licensed & vetted" },
       { icon: "shield", t: "Guaranteed work", d: "12-month warranty" },
     ],
-    stats: [["25+", "Years of experience"], ["98%", "Customer satisfaction"], ["2.4k", "Jobs completed"], ["24/7", "Emergency service"]],
-    reviews: [
-      { q: "Burst pipe at midnight and they were here in 40 minutes.", n: "Mark T.", r: "Homeowner" },
-      { q: "Clear quote, tidy work, and the price was exactly as promised.", n: "Linda G.", r: "Bathroom refit" },
-      { q: "Friendly, fast and honest. Our go-to team now.", n: "Chris B.", r: "Landlord" },
-    ],
+    stats: [["25+", "Years of experience"], ["12 mo", "Work guarantee"], ["$0", "Call-out fee"], ["24/7", "Emergency service"]],
     info: [["pin", "Service area", "Greater Denver & suburbs"], ["phone", "24/7 line", "(555) 014-2290"], ["mail", "Email", "help@northsidepros.co"], hrs("Open 24 hours")],
   },
   "haven-realty": {
     search: [["Location", "Any location"], ["Property type", "Any type"], ["Price range", "Any price"]],
-    proof: "500+ families moved home",
+    note: "New homes listed every week",
     features: [
       { icon: "home", t: "Trusted agency", d: "Local experts" },
       { icon: "shield", t: "Secure transactions", d: "Buy and sell safely" },
       { icon: "headphones", t: "Dedicated support", d: "Here for you, always" },
       { icon: "trending", t: "Market insight", d: "Price it right" },
     ],
-    stats: [["15+", "Years in the market"], ["$480M", "Homes sold"], ["500+", "Happy families"], ["21", "Days avg. to sell"]],
-    reviews: [
-      { q: "They made buying our first home simple and stress-free.", n: "Emma & Leo", r: "First-time buyers" },
-      { q: "Professional, responsive and truly dedicated to us.", n: "Karim B.", r: "Seller" },
-      { q: "An exceptional experience from viewing to keys.", n: "Fatima Z.", r: "Buyer" },
-    ],
+    stats: [["15+", "Years in the market"], ["6", "Neighborhoods"], ["12", "Local agents"], ["7", "Days a week"]],
     info: [["pin", "Office", "12 Harbor View, San Diego"], ["phone", "Call", "(555) 014-2312"], ["mail", "Email", "hello@havenrealty.co"], hrs("Mon–Sat · 9am–6pm")],
   },
   "pulse-fitness": {
-    proof: "1,200+ members strong",
+    note: "Your first week is free",
     features: [
       { icon: "dumbbell", t: "Modern equipment", d: "Top-quality machines" },
       { icon: "users", t: "Expert trainers", d: "Certified coaches" },
       { icon: "file", t: "Personal plans", d: "Workout + nutrition" },
       { icon: "handshake", t: "Real community", d: "Keeps you consistent" },
     ],
-    stats: [["30+", "Classes a week"], ["12", "Certified coaches"], ["1.2k", "Members"], ["5am", "Doors open"]],
-    reviews: [
-      { q: "Down 12kg and stronger than ever. The coaches are elite.", n: "Ryan S.", r: "Member, 1 yr" },
-      { q: "Best boxing classes in the city, hands down.", n: "Ana C.", r: "Boxing" },
-      { q: "Signed up online in a minute. First week free sold me.", n: "Tom H.", r: "New member" },
-    ],
+    stats: [["30+", "Classes a week"], ["12", "Certified coaches"], ["1st", "Week free"], ["5am", "Doors open"]],
     info: [["pin", "Gym", "500 Forge St, Chicago"], ["phone", "Call", "(555) 014-2388"], ["mail", "Email", "team@pulse.fit"], hrs("Mon–Sun · 5am–10pm")],
   },
   carewell: {
     topbar: ["(555) 014-2350", "care@carewell.co", "Same-day emergency care"],
-    proof: "4,000+ patients smiling",
+    note: "Evening appointments available",
     badges: [
       { icon: "shield", t: "Insurance accepted" },
-      { icon: "star", t: "5-star care" },
+      { icon: "stethoscope", t: "Gentle care" },
       { icon: "calendar", t: "Online booking" },
     ],
     booking: "Request an appointment in 60 seconds.",
@@ -540,68 +514,48 @@ export const themeExtras: Record<string, ThemeExtras> = {
       { icon: "wallet", t: "Clear pricing", d: "Plans for families" },
       { icon: "clock", t: "Evening hours", d: "Fits your schedule" },
     ],
-    stats: [["18+", "Years of care"], ["4k", "Patients"], ["98%", "Would recommend"], ["Same-day", "Emergencies"]],
-    reviews: [
-      { q: "I used to dread the dentist. Not anymore, they're so gentle.", n: "Hannah R.", r: "Patient" },
-      { q: "Booked online, seen the same week, and the price was clear.", n: "Victor N.", r: "Check-up" },
-      { q: "The kids actually look forward to visits now.", n: "Grace O.", r: "Family plan" },
-    ],
+    stats: [["18+", "Years of care"], ["6", "Treatment rooms"], ["7pm", "Open until"], ["Same-day", "Emergencies"]],
     info: [["pin", "Clinic", "301 Willow Ave, Seattle"], ["phone", "Call", "(555) 014-2350"], ["mail", "Email", "care@carewell.co"], hrs("Mon–Fri · 8am–7pm")],
   },
   "lens-and-light": {
-    proof: "200+ couples photographed",
+    note: "Now booking spring weddings",
     features: [
       { icon: "camera", t: "Natural style", d: "Unposed, real moments" },
       { icon: "clock", t: "Fast delivery", d: "Gallery in 3 weeks" },
-      { icon: "award", t: "Published work", d: "Editorial features" },
+      { icon: "book", t: "Albums & prints", d: "Made to last" },
       { icon: "globe", t: "Travel ready", d: "Anywhere in the US" },
     ],
-    stats: [["9", "Years shooting"], ["200+", "Weddings"], ["50k", "Photos delivered"], ["3 wks", "Gallery delivery"]],
-    reviews: [
-      { q: "She captured moments we didn't even know happened.", n: "Claire & Ben", r: "Wedding" },
-      { q: "Relaxed, kind and the photos are pure art.", n: "Nora J.", r: "Portraits" },
-      { q: "Our brand shoot lifted our whole website.", n: "Ivy Studio", r: "Brand shoot" },
-    ],
+    stats: [["9", "Years shooting"], ["2", "Photographers"], ["500+", "Photos per wedding"], ["3 wks", "Gallery delivery"]],
     info: [["pin", "Based in", "Portland, Oregon"], ["phone", "Call", "(555) 014-2477"], ["mail", "Email", "hello@maraellis.com"], hrs("Replies within 24h")],
   },
   shoply: {
     topbar: ["Free shipping over $50", "30-day easy returns", "Secure checkout"],
-    proof: "12,000+ happy customers",
+    note: "30 days to change your mind",
     features: [
       { icon: "leaf", t: "Clean formulas", d: "No nasties, ever" },
       { icon: "send", t: "Free shipping", d: "On orders over $50" },
       { icon: "refresh", t: "Easy returns", d: "30 days, no fuss" },
       { icon: "lock", t: "Secure checkout", d: "Cards & wallets" },
     ],
-    stats: [["12k", "Customers"], ["4.8", "Average rating"], ["48h", "Dispatch"], ["100%", "Recyclable packs"]],
-    reviews: [
-      { q: "My skin has never felt this soft. The glow set is magic.", n: "Sofia A.", r: "Verified buyer" },
-      { q: "Beautiful packaging and it arrived in two days.", n: "Leah M.", r: "Verified buyer" },
-      { q: "Checkout was so easy. Already ordered again!", n: "Zara Q.", r: "Verified buyer" },
-    ],
+    stats: [["$50", "Free shipping over"], ["30", "Days to return"], ["48h", "Dispatch"], ["100%", "Recyclable packs"]],
     info: [["send", "Shipping", "US-wide, 2–4 days"], ["refresh", "Returns", "30 days, free"], ["mail", "Email", "hello@bloombeauty.co"], hrs("Support · Mon–Fri")],
   },
   launchpad: {
-    proof: "Join 8,000+ early users",
+    note: "Free while in early access",
     features: [
       { icon: "zap", t: "Live in minutes", d: "No setup headaches" },
       { icon: "chart", t: "Real-time insights", d: "Know what works" },
       { icon: "lock", t: "Secure by default", d: "SOC-ready" },
       { icon: "layers", t: "Integrations", d: "Works with your stack" },
     ],
-    stats: [["8k+", "Early users"], ["99.9%", "Uptime"], ["4 min", "Average setup"], ["24/7", "Support"]],
-    reviews: [
-      { q: "We launched our beta in a weekend. Unreal.", n: "Alex F.", r: "Founder" },
-      { q: "The insights paid for themselves in a week.", n: "Mina S.", r: "Product lead" },
-      { q: "Finally a tool our whole team actually uses.", n: "Jon D.", r: "CTO" },
-    ],
+    stats: [["14", "Day free trial"], ["40+", "Integrations"], ["4 min", "Average setup"], ["24/7", "Support"]],
     info: [["globe", "Remote", "Built for teams everywhere"], ["message", "Chat", "In-app, 24/7"], ["mail", "Email", "hi@orbit.app"], ["book", "Docs", "docs.orbit.app"]],
   },
   brightside: {
     topbar: ["(555) 014-2520", "office@haleandpartners.com", "Free 20-minute consultation"],
-    proof: "1,000+ clients advised",
+    note: "Your first 20 minutes are free",
     badges: [
-      { icon: "award", t: "Top-rated firm" },
+      { icon: "message", t: "Plain-English advice" },
       { icon: "shield", t: "Fully insured" },
       { icon: "handshake", t: "Fixed-fee options" },
     ],
@@ -611,21 +565,16 @@ export const themeExtras: Record<string, ThemeExtras> = {
       { icon: "users", t: "Personal service", d: "One point of contact" },
       { icon: "clock", t: "Fast replies", d: "Within one business day" },
     ],
-    stats: [["25+", "Years in practice"], ["1k+", "Clients advised"], ["14", "Attorneys & advisers"], ["96%", "Client retention"]],
-    reviews: [
-      { q: "Clear advice in plain English. We felt in safe hands.", n: "Robert K.", r: "Business owner" },
-      { q: "They handled our estate plan with real care.", n: "Helen S.", r: "Estate planning" },
-      { q: "Responsive, sharp and fair on fees.", n: "Omar V.", r: "Startup founder" },
-    ],
+    stats: [["25+", "Years in practice"], ["20 min", "Free first call"], ["14", "Attorneys & advisers"], ["1 day", "To hear back"]],
     info: [["pin", "Office", "1 Liberty Plaza, New York"], ["phone", "Call", "(555) 014-2520"], ["mail", "Email", "office@haleandpartners.com"], hrs("Mon–Fri · 8:30am–6pm")],
   },
   greenleaf: {
     topbar: ["(555) 014-2610", "hello@greenleaf.co", "Free on-site quotes"],
-    proof: "900+ gardens transformed",
+    note: "Free on-site quotes this month",
     badges: [
       { icon: "leaf", t: "Eco-friendly" },
       { icon: "shield", t: "Licensed & insured" },
-      { icon: "star", t: "5-star rated" },
+      { icon: "users", t: "Local crews" },
     ],
     features: [
       { icon: "leaf", t: "Garden design", d: "Planting plans" },
@@ -633,30 +582,18 @@ export const themeExtras: Record<string, ThemeExtras> = {
       { icon: "calendar", t: "Lawn care plans", d: "Weekly & seasonal" },
       { icon: "badge", t: "Tidy crews", d: "We leave it spotless" },
     ],
-    stats: [["14+", "Years outdoors"], ["900+", "Gardens"], ["4.9", "Average rating"], ["Free", "On-site quotes"]],
-    reviews: [
-      { q: "Our backyard went from bare to beautiful in two weeks.", n: "Jenna P.", r: "Homeowner" },
-      { q: "Honest quote and the crew was incredibly tidy.", n: "Dave L.", r: "Patio build" },
-      { q: "Our lawn has never looked better.", n: "Rosa M.", r: "Lawn plan" },
-    ],
+    stats: [["14+", "Years outdoors"], ["4", "Seasons of care"], ["48h", "Quote turnaround"], ["Free", "On-site quotes"]],
     info: [["pin", "Serving", "Raleigh & the Triangle"], ["phone", "Call", "(555) 014-2610"], ["mail", "Email", "hello@greenleaf.co"], hrs("Mon–Sat · 7am–6pm")],
   },
   "studio-nine": {
-    proof: "60+ brands launched",
+    note: "Now booking spring projects",
     features: [
       { icon: "palette", t: "Brand identity", d: "Logos to systems" },
       { icon: "layout", t: "Websites", d: "Built to convert" },
       { icon: "sparkles", t: "3D & motion", d: "Scroll-stopping" },
       { icon: "trending", t: "Growth", d: "Social & campaigns" },
     ],
-    stats: [["60+", "Brands launched"], ["11", "Design awards"], ["4", "Weeks avg. sprint"], ["100%", "Bold ideas"]],
-    reviews: [
-      { q: "They made our brand impossible to ignore.", n: "Kai R.", r: "Founder, Fizz" },
-      { q: "Fast, fun and the work speaks for itself.", n: "Lena O.", r: "Marketing lead" },
-      { q: "Our new site doubled inquiries in a month.", n: "Sam Y.", r: "CEO" },
-    ],
+    stats: [["3", "Ways to work with us"], ["2", "Rounds per stage"], ["4", "Weeks avg. sprint"], ["100%", "Bold ideas"]],
     info: [["pin", "Studio", "Brooklyn, New York"], ["phone", "Call", "(555) 014-2699"], ["mail", "Email", "hello@studio9.co"], ["message", "Instagram", "@studio.nine"]],
   },
 };
-
-export const avatars = ["/images/people/a1.webp", "/images/people/a2.webp", "/images/people/a3.webp", "/images/people/a4.webp"];

@@ -3,9 +3,10 @@ import { ProofCheck } from "@/components/TrustProof";
 import Link from "next/link";
 import HeroDevices from "@/components/HeroDevices";
 import AnswerBox from "@/components/AnswerBox";
-import SplitSection from "@/components/SplitSection";
+import Receipt from "@/components/Receipt";
+import ThemePreview from "@/components/ThemePreview";
 import PageHero from "@/components/PageHero";
-import { DesignsShowcase, Process } from "@/components/Sections";
+import { Process } from "@/components/Sections";
 import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
 import RelatedLinks from "@/components/RelatedLinks";
@@ -77,11 +78,11 @@ export default function HundredDollarPage() {
         eyebrow="Starter package"
         title={
           <>
-            A professional website for <span className="hl">$100.</span>
+            A professional website from <span className="hl">$100.</span>
           </>
         }
-        sub="Choose a ready-made design, tell us about your business and get a fast, mobile-friendly, SEO-ready website at a fixed price, built by a real web development team."
-        visual={<HeroDevices design="savor" phone="luxe-cuts" url="your-business.com" sticker={{ small: "all in", big: "$100" }} chips={[{ icon: "smartphone", text: "Mobile-friendly" },{ icon: "search", text: "SEO-ready" },{ icon: "zap", text: "Fast-loading" }]} />}
+        sub="Choose a ready-made design, tell us about your business and get a fast, mobile-friendly, SEO-ready website. You see the exact price in writing before you pay."
+        visual={<HeroDevices design="savor" phone="luxe-cuts" url="your-business.com" sticker={{ small: "from", big: "$100" }} chips={[{ icon: "smartphone", text: "Mobile-friendly" },{ icon: "search", text: "SEO-ready" },{ icon: "zap", text: "Fast-loading" }]} />}
       >
         <a className="btn btn-lime btn-lg shine" href="#contact" data-plan="starter">
           Get my $100 website <Icon name="arrow-up-right" size={18} />
@@ -92,21 +93,9 @@ export default function HundredDollarPage() {
       </PageHero>
       <AnswerBox
         q="Is a $100 website real, and what do you get?"
-        a="Yes. WebWorry's Starter package is a complete, live website of up to three pages for $100: a professional ready-made design customized with your branding, mobile-friendly, with basic on-page SEO, a contact form and a WhatsApp button. Domain, hosting and optional extras are separate and explained before you pay."
+        a="Yes. WebWorry's Starter package is a complete, live website of up to three pages, from $100: a professional ready-made design customized with your branding, mobile-friendly, with basic on-page SEO, a contact form and a WhatsApp button. Domain, hosting and optional extras are separate and explained before you pay."
         points={["Fixed price, written scope before payment", "Typical build time 5–7 days", "You own your website and content"]}
       />
-
-      <SplitSection
-        kind="restaurants"
-        photo="site/story-phone"
-        tone="color"
-        eyebrow="See it first"
-        title={<>Your business, <span className="grad">online in a week.</span></>}
-        badge="Your $100 website, your colors"
-        points={["Pick a ready-made design for your industry", "We add your logo, colors, text and photos", "Mobile-friendly and fast from day one"]}
-      >
-        <p>Pick a design and we swap in your logo, colors, words and photos. The $100 Starter package gives you a finished, professional website built from one of these designs.</p>
-      </SplitSection>
 
       <section className="sec" aria-labelledby="inc-title">
         <div className="wrap detail-grid">
@@ -130,6 +119,8 @@ export default function HundredDollarPage() {
           </aside>
         </div>
       </section>
+
+      <ThemePreview />
 
       <section className="sec sec-alt" aria-labelledby="fit-title">
         <div className="wrap">
@@ -155,7 +146,7 @@ export default function HundredDollarPage() {
         </div>
       </section>
 
-      <DesignsShowcase limit={3} />
+      <Receipt />
       <Process />
       <ProofCheck here="/100-dollar-website" />
       <Faq items={faqs} title="$100 website FAQs" />

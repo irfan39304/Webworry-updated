@@ -17,8 +17,7 @@ export default function Pricing({ id = "pricing", heading = true }: { id?: strin
             )}
           </h2>
           <p className="lead">
-            Start with a $100 website today and upgrade when your business is ready. Every price is a starting price
-            with the scope confirmed in writing first.
+            These are starting prices. You get one exact price in writing before you pay, and the final invoice matches it.
           </p>
         </div>
 

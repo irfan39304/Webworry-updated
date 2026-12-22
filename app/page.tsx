@@ -1,8 +1,8 @@
 import Hero from "@/components/Hero";
-import { Services, Process, Industries } from "@/components/Sections";
-import DesignRing from "@/components/DesignRing";
+import { Process, Industries } from "@/components/Sections";
+import ThemePreview from "@/components/ThemePreview";
 import PriceBuilder from "@/components/PriceBuilder";
-import PhotoStory from "@/components/PhotoStory";
+import Receipt from "@/components/Receipt";
 import { ProofCheck, TrustSeals } from "@/components/TrustProof";
 import WorkTeaser from "@/components/WorkTeaser";
 import Faq from "@/components/Faq";
@@ -50,12 +50,11 @@ export default function Home() {
     <>
       <JsonLd data={homeSchema} />
       <Hero />
+      <ThemePreview />
       <TrustSeals />
-      <DesignRing />
-      <Industries />
       <PriceBuilder />
-      <PhotoStory />
-      <Services />
+      <Receipt />
+      <Industries />
       <Process />
       <WorkTeaser />
       <ProofCheck />

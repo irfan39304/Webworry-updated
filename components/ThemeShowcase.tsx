@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useQuote } from "@/lib/quote";
 
 export type ShowcaseItem = {
   slug: string;
   name: string;
   category: string;
-  tagline: string;
   desktop: ReactNode;
   phone: ReactNode;
 };
@@ -15,23 +15,26 @@ export type ShowcaseItem = {
 /**
  * Live theme showcase: pick an industry on the left and the website (desktop + phone) swaps in on the right.
  * It auto-plays through every theme (the progress bar IS the timer), but only while it's on screen. It pauses on
- * hover/focus and stops for good once the visitor picks a theme. Previews are built the first time they're shown.
+ * hover/focus and stops for good once the visitor picks a theme, types their name or picks a colour. Previews are built the first time they're shown.
  */
-export default function ThemeShowcase({ items }: { items: ShowcaseItem[] }) {
+export default function ThemeShowcase({ items, total }: { items: ShowcaseItem[]; total: number }) {
+  const { business, color } = useQuote();
   const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState<number[]>([0]);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [auto, setAuto] = useState(true);
+  const [touched, setTouched] = useState(false);
+  // Once they make it their own, the theme they are looking at must not change by itself.
+  const auto = !touched && !business?.trim() && !color;
 
   const show = (i: number) => {
     setSeen((s) => (s.includes(i) ? s : [...s, i]));
     setActive(i);
   };
   const pick = (i: number) => {
-    setAuto(false);
+    setTouched(true);
     show(i);
   };
 
@@ -78,7 +81,6 @@ export default function ThemeShowcase({ items }: { items: ShowcaseItem[] }) {
           >
             <span className="ts-meta">
               <b>{it.category}</b>
-              <small>{it.tagline}</small>
             </span>
             {i === active && <i className={`ts-bar${auto ? "" : " is-still"}`} onAnimationEnd={() => auto && show((active + 1) % items.length)} aria-hidden="true" />}
           </button>
@@ -101,9 +103,17 @@ export default function ThemeShowcase({ items }: { items: ShowcaseItem[] }) {
                 <div className="ts-phone">{it.phone}</div>
               </>
             )}
-            <Link className="ts-open" href={`/designs/${it.slug}`} tabIndex={i === active ? 0 : -1}>
-              Open {it.name} full preview &rarr;
-            </Link>
+            <div className="ts-actions">
+              <a className="btn btn-lime btn-lg" href="#contact" data-design={it.slug} data-plan="starter" tabIndex={i === active ? 0 : -1}>
+                I want this one
+              </a>
+              <Link className="btn btn-ghost btn-lg" href={`/designs/${it.slug}`} tabIndex={i === active ? 0 : -1}>
+                Open the full page
+              </Link>
+              <Link className="ts-open" href="/designs" tabIndex={i === active ? 0 : -1}>
+                See all {total} themes
+              </Link>
+            </div>
           </div>
         ))}
       </div>

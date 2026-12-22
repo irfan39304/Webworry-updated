@@ -74,7 +74,7 @@ export const packages: Pkg[] = [
 export const marketCheckedOn = "December 2026";
 export const marketCols = ["DIY website builder", "Freelancer", "Typical agency", "WebWorry"] as const;
 export const marketRows: { label: string; v: [string, string, string, string] }[] = [
-  { label: "Upfront cost", v: ["$0 + about $4–$40/month plan", "About $300–$3,000", "About $2,500–$10,000+", "$100 fixed (Starter)"] },
+  { label: "Upfront cost", v: ["$0 + about $4–$40/month plan", "About $300–$3,000", "About $2,500–$10,000+", "From $100 (Starter), fixed in writing"] },
   { label: "Who does the work", v: ["You do", "One person; quality varies", "Team + account managers", "Our designers & developers, direct contact"] },
   { label: "Time to launch", v: ["Your evenings and weekends", "Varies by availability", "Weeks to months", `Typically ${site.turnaround}`] },
   { label: "Professional design", v: ["A template you adapt yourself", "Depends on the person", "Yes", "Yes: 12 designs, tailored to your brand"] },
@@ -94,15 +94,6 @@ export const steps:{ n: string; title: string; text: string; icon: IconName }[] 
   { n: "02", title: "Get a clear quote", text: "Message us on WhatsApp or the form. You receive a written scope and fixed price that spells out what's included.", icon: "file" },
   { n: "03", title: "We build it", text: "We adapt the design with your brand, content and photos, then test it across phones, tablets and desktops.", icon: "code" },
   { n: "04", title: "Review & launch", text: "You review, request changes (revisions included), then we launch and hand over everything as agreed.", icon: "rocket" },
-];
-
-export const trustItems: { icon: IconName; title: string; text: string }[] = [
-  { icon: "wallet", title: "Fixed price, in writing", text: "Your quote lists what's included and what it costs. The final invoice matches it." },
-  { icon: "handshake", title: "Clear ownership & handover", text: "Access and deliverables are agreed in writing before launch, so you're never left guessing." },
-  { icon: "headphones", title: "Real people, fast replies", text: `Message us on WhatsApp or email and talk directly to the team. Target reply: within ${site.replyTime}.` },
-  { icon: "smartphone", title: "Mobile-first & fast", text: "Responsive on every screen and built to load quickly, the way customers and Google expect." },
-  { icon: "search", title: "SEO-ready from day one", text: "Semantic structure, metadata and crawlable pages are part of the build, not an expensive add-on." },
-  { icon: "refresh", title: "Revisions included", text: "Every package includes defined revision rounds so the finished site feels right." },
 ];
 
 /** "The WebWorry Promise": edit these so they match what you really commit to. */
@@ -147,7 +138,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How does WebWorry compare with Wix, a freelancer or an agency?",
-    a: "DIY builders like Wix or Squarespace cost roughly $4–$40 a month, but you design and maintain the site yourself and it stays tied to their platform. Freelancers typically charge about $300–$3,000 and quality varies by person, while agencies usually start around $2,500–$10,000+. WebWorry builds a professionally designed, SEO-ready site for a fixed $100 (Starter), typically live in 5–7 days, and you own it.",
+    a: "DIY builders like Wix or Squarespace cost roughly $4–$40 a month, but you design and maintain the site yourself and it stays tied to their platform. Freelancers typically charge about $300–$3,000 and quality varies by person, while agencies usually start around $2,500–$10,000+. WebWorry builds a professionally designed, SEO-ready site from $100 (Starter), with the exact price fixed in writing, typically live in 5–7 days, and you own it.",
   },
   {
     q: "Can I choose my website design?",
@@ -163,7 +154,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Are domain name and hosting included?",
-    a: "Domain registration and hosting are separate unless your written quote says otherwise. You can use your own hosting or ask us about options. We'll explain the costs clearly upfront.",
+    a: "Domain registration and hosting are separate unless your written quote says otherwise, usually around $10 to $30 a year each. You can use your own hosting or ask us about options. We'll explain the costs clearly upfront.",
   },
   {
     q: "How long does it take to build my website?",
@@ -185,7 +176,7 @@ export const faqs: { q: string; a: string }[] = [
 
 /** Seal badges under the home hero. Each one is a promise the site already makes elsewhere: keep them true. */
 export const seals: { icon: IconName; v: string; t: string; d: string }[] = [
-  { icon: "wallet", v: "$100", t: "Fixed price", d: "Written quote before you pay" },
+  { icon: "wallet", v: "$100", t: "Starting price", d: "Yours is fixed in writing first" },
   { icon: "lock", v: "100%", t: "Yours to keep", d: "You own the site & content" },
   { icon: "headphones", v: "24h", t: "Real replies", d: "From the people building it" },
   { icon: "rocket", v: "5–7", t: "Days to launch", d: "Typical Starter build" },
@@ -193,10 +184,19 @@ export const seals: { icon: IconName; v: string; t: string; d: string }[] = [
   { icon: "shield", v: "SSL", t: "Secure by default", d: "HTTPS-ready on every site" },
 ];
 
+/**
+ * What a customer pays other companies to keep the website online (home, /pricing, /100-dollar-website, /compare).
+ * Yearly US dollars, low and high. Check these against real registrar and hosting prices once a year.
+ */
+export const runningCosts = { domain: [10, 30], hosting: [10, 30] } as const;
+export const yearly = [runningCosts.domain[0] + runningCosts.hosting[0], runningCosts.domain[1] + runningCosts.hosting[1]] as const;
+export const costOver = (years: number, build: number = site.startingPrice) =>
+  [build + yearly[0] * years, build + yearly[1] * years] as const;
+
 /** "Check us yourself": verifiable proof instead of reviews we don't have yet. */
 export const proofChecks: { icon: IconName; t: string; d: string; cta: string; href: string; external?: boolean }[] = [
-  { icon: "gauge", t: "Test our speed", d: "Run this website through Google's own PageSpeed test. A fast site is what we build for you.", cta: "Run Google PageSpeed", href: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(site.url)}`, external: true },
-  { icon: "smartphone", t: "Try every theme live", d: "All 12 themes are working demos. Open them on your phone and click around before you decide.", cta: "Open the themes", href: "/designs" },
+  { icon: "gauge", t: "Test our speed", d: "Run this website through Google's own PageSpeed test and see what it scores.", cta: "Run Google PageSpeed", href: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(site.url)}`, external: true },
+  { icon: "smartphone", t: "Try every theme live", d: "Open any of the 12 themes on your phone, with your own business name and color in it.", cta: "Open the themes", href: "/designs" },
   { icon: "file", t: "Read the fine print", d: "What's included in $100, what isn't, and who owns what. All of it on one page.", cta: "See what $100 includes", href: "/100-dollar-website" },
   { icon: "message", t: "Talk to us first", d: "Ask anything on WhatsApp. Getting a quote is free and you don't pay until you agree to it in writing.", cta: "Chat on WhatsApp", href: "whatsapp" },
 ];

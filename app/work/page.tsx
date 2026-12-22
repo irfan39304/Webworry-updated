@@ -23,8 +23,8 @@ export default function WorkPage() {
       <PageHero
         crumbs={[{ name: "Our work", href: "/work" }]}
         eyebrow="Case studies"
-        title={<>Websites that <span className="grad">work for real businesses.</span></>}
-        sub="The challenge each client faced, what we built and what changed."
+        title={caseStudies.length ? <>Websites that <span className="grad">work for real businesses.</span></> : "No client stories yet."}
+        sub={caseStudies.length ? "The challenge each client faced, what we built and what changed." : "We only publish real projects, with the client's permission. The first ones will appear here."}
       />
       <section className="sec sec-light" aria-label="Case studies">
         <div className="wrap">
@@ -32,10 +32,9 @@ export default function WorkPage() {
             <WorkGrid items={caseStudies} />
           ) : (
             <div className="work-empty" data-reveal>
-              <h2>Our first client stories are on the way.</h2>
+              <h2>Judge us on the themes instead.</h2>
               <p className="lead">
-                We only publish real projects with the client&apos;s permission. Meanwhile, you can explore our themes,
-                every one a full working homepage.
+                Type your business name into any of them and see how your website could look.
               </p>
               <div className="hero-cta">
                 <Link className="btn btn-lime btn-lg" href="/designs">

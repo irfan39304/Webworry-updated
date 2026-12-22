@@ -21,6 +21,12 @@ export const site = {
     "https://www.facebook.com/profile.php?id=61597768506061",
     "https://www.instagram.com/webw.orry/",
   ] as string[],
+  /**
+   * The people behind WebWorry, shown on /about. Real names and photos are the strongest trust signal the site can have.
+   * Empty = the section stays hidden. Example:
+   * { name: "Your name", role: "Founder and developer", photo: "/images/team/you.webp", bio: "One or two sentences.", link: "https://www.linkedin.com/in/…" }
+   */
+  team: [] as { name: string; role: string; photo?: string; bio: string; link?: string }[],
   replyTime: "24 hours",
   turnaround: "5–7 days",
   description:

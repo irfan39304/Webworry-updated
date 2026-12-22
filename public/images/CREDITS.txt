@@ -87,8 +87,5 @@ themes/luxe-cuts/hero.webp  <-  photo-1564141696939-9eb6e957ccfc
 themes/luxe-cuts/1.webp  <-  photo-1675034743339-0b0747047727
 themes/luxe-cuts/2.webp  <-  photo-1712213396688-c6f2d536671f
 themes/luxe-cuts/3.webp  <-  photo-1634449571010-02389ed0f9b0
-people/a1.webp  <-  photo-1580489944761-15a19d654956
 people/a2.webp  <-  photo-1705645930353-0e335311ef20
-people/a3.webp  <-  photo-1662850886700-4ec19bd30d11
-people/a4.webp  <-  photo-1651684215020-f7a5b6610f23
 site/proof.webp - Unsplash photo-1773146916231-e6aeae932080 (maker at her workshop desk)

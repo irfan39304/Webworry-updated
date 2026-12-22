@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
-import { clearQuote, QUOTE_EVENT, readQuote, type QuoteHint } from "@/lib/quote";
+import { getBrandColor } from "@/lib/brandColors";
+import { clearQuote, QUOTE_EVENT, readQuote, useQuote, type QuoteHint } from "@/lib/quote";
 import { site, whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
 
@@ -13,8 +14,8 @@ const handoffText = (f: Record<string, string>) =>
     `Hi WebWorry! I'm ${f.name}${f.business ? ` from ${f.business}` : ""}.`,
     `Package: ${f.planLabel}`,
     `Theme: ${f.designLabel}`,
-    "",
-    f.message,
+    ...(f.colorLabel ? [`Color: ${f.colorLabel}`] : []),
+    ...(f.message.trim() ? ["", f.message.trim()] : []),
     "",
     `Email: ${f.email}`,
     ...(f.phone ? [`Phone: ${f.phone}`] : []),
@@ -24,10 +25,21 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
   const formRef = useRef<HTMLFormElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const lastBrief = useRef("");
+  const lastBusiness = useRef("");
+  const color = getBrandColor(useQuote().color);
   const openedAt = useRef(0); // spam check: real people take more than a few seconds
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [handoff, setHandoff] = useState("");
+  const [picks, setPicks] = useState({ plan: "Starter, from $100", design: "" });
+
+  // The package and theme sit in a closed "change" panel, so say in words what is chosen.
+  const syncPicks = () => {
+    const form = formRef.current;
+    if (!form) return;
+    const text = (name: string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0];
+    setPicks({ plan: text("plan")?.text ?? "", design: text("design")?.value ? text("design").text : "" });
+  };
 
   // Fill in what the visitor already picked: from this page, an earlier page, or a link like /contact?plan=business&design=savor
   useEffect(() => {
@@ -41,6 +53,12 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
       };
       setSelect("plan", hint.plan);
       setSelect("design", hint.design);
+      syncPicks();
+      const biz = form.elements.namedItem("business") as HTMLInputElement | null;
+      if (biz && hint.business !== undefined && (!biz.value.trim() || biz.value === lastBusiness.current)) {
+        biz.value = hint.business;
+        lastBusiness.current = hint.business;
+      }
       const box = form.elements.namedItem("message") as HTMLTextAreaElement | null;
       // Never overwrite something the visitor typed.
       if (box && hint.brief && (!box.value.trim() || box.value === lastBrief.current)) {
@@ -70,21 +88,23 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     const labelOf = (name: string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0]?.text ?? "";
-    setHandoff(handoffText({ ...data, planLabel: labelOf("plan"), designLabel: labelOf("design") }));
+    setHandoff(handoffText({ ...data, planLabel: labelOf("plan"), designLabel: labelOf("design"), colorLabel: color?.name ?? "" }));
     setStatus("sending");
     setMessage("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, elapsed: String(Date.now() - openedAt.current) }),
+        body: JSON.stringify({ ...data, color: color?.id ?? "", elapsed: String(Date.now() - openedAt.current) }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; fallback?: boolean; error?: string };
       if (res.ok && json.ok) {
         track("generate_lead", { method: "form", plan: data.plan });
         clearQuote();
         lastBrief.current = "";
+        lastBusiness.current = "";
         form.reset();
+        syncPicks();
         setStatus("success");
         return;
       }
@@ -110,7 +130,7 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
           <span className="done-ring">
             <Icon name="check" size={30} />
           </span>
-          <h3>Thanks, we&apos;ve got it!</h3>
+          <strong>Thanks, we&apos;ve got it!</strong>
           <p>We&apos;ll read it and reply by email within {site.replyTime} with a clear next step and a fixed price.</p>
           <button type="button" className="btn btn-ghost" onClick={() => setStatus("idle")}>
             Send another inquiry
@@ -123,7 +143,7 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
           <span className="done-ring wa">
             <Icon name="message" size={28} />
           </span>
-          <h3>One last step: press send</h3>
+          <strong>One last step: press send</strong>
           <p>Your message is written and ready. Open it in WhatsApp or your email app, then send it.</p>
           <div className="done-actions">
             <a className="btn btn-wa btn-block" href={whatsappLink(handoff)} target="_blank" rel="noopener noreferrer">
@@ -143,60 +163,66 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
       <form ref={formRef} className="form-card" onSubmit={onSubmit} hidden={done}>
         <div className="form-head">
           <strong>Get your free quote</strong>
-          <span>Fixed price. No obligation. Reply within {site.replyTime}.</span>
-        </div>
-
-        <div className="row2">
-          <label>
-            Your name
-            <input name="name" required maxLength={80} autoComplete="name" placeholder="Alex Morgan" />
-          </label>
-          <label>
-            Email
-            <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@business.com" />
-          </label>
-        </div>
-
-        <div className="row2">
-          <label>
-            <span>Business name <i className="opt">optional</i></span>
-            <input name="business" maxLength={100} autoComplete="organization" placeholder="Your business" />
-          </label>
-          <label>
-            <span>Phone or WhatsApp <i className="opt">optional</i></span>
-            <input name="phone" type="tel" maxLength={40} autoComplete="tel" placeholder="(555) 010-1234" />
-          </label>
-        </div>
-
-        <div className="row2">
-          <label>
-            Package
-            <select name="plan" defaultValue="starter">
-              <option value="starter">Starter, from $100</option>
-              <option value="business">Business, from $199</option>
-              <option value="growth">Growth, from $349</option>
-              <option value="custom">Custom project, fixed quote</option>
-              <option value="not-sure">Not sure yet</option>
-            </select>
-          </label>
-          <label>
-            Theme you like
-            <select name="design" defaultValue="">
-              <option value="">Help me choose</option>
-              <option value="custom">Custom design from scratch</option>
-              {designOptions.map((o) => (
-                <option key={o.slug} value={o.slug}>
-                  {o.name} ({o.category})
-                </option>
-              ))}
-            </select>
-          </label>
+          <span>One exact price in writing, within {site.replyTime}. Nothing to pay now.</span>
         </div>
 
         <label>
-          What do you need?
-          <textarea name="message" required rows={4} maxLength={2000} placeholder="Tell us about your business and what you'd like your website to do." />
+          Your name
+          <input name="name" required maxLength={80} autoComplete="name" />
         </label>
+        <label>
+          Email
+          <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Business name <i className="opt">optional</i></span>
+          <input name="business" maxLength={100} autoComplete="organization" />
+        </label>
+        <label>
+          <span>Anything we should know? <i className="opt">optional</i></span>
+          <textarea name="message" rows={3} maxLength={2000} placeholder="What you do, where you are, what the website should do for you" />
+        </label>
+
+        <details className="form-more">
+          <summary>
+            <span>
+              <b>{picks.plan}</b>
+              <small>
+                {picks.design ? `Theme: ${picks.design}` : "We'll help you choose a theme"}
+                {color ? `, in ${color.name.toLowerCase()}` : ""}
+              </small>
+            </span>
+            <em>Change</em>
+          </summary>
+          <div className="form-more-in">
+            <label>
+              Package
+              <select name="plan" defaultValue="starter" onChange={syncPicks}>
+                <option value="starter">Starter, from $100</option>
+                <option value="business">Business, from $199</option>
+                <option value="growth">Growth, from $349</option>
+                <option value="custom">Custom project, fixed quote</option>
+                <option value="not-sure">Not sure yet</option>
+              </select>
+            </label>
+            <label>
+              Theme you like
+              <select name="design" defaultValue="" onChange={syncPicks}>
+                <option value="">Help me choose</option>
+                <option value="custom">Custom design from scratch</option>
+                {designOptions.map((o) => (
+                  <option key={o.slug} value={o.slug}>
+                    {o.name} ({o.category})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <span>Phone or WhatsApp <i className="opt">optional</i></span>
+              <input name="phone" type="tel" maxLength={40} autoComplete="tel" />
+            </label>
+          </div>
+        </details>
 
         <div className="hp" aria-hidden="true">
           <label>

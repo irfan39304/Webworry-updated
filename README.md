@@ -1,4 +1,4 @@
-# WebWorry — Next.js website (v9)
+# WebWorry — Next.js website (v10)
 
 Animated, SEO-focused marketing site for WebWorry's $100 starter websites, aimed at US small businesses.
 
@@ -84,11 +84,19 @@ Any link or button can pre-fill the form, even from another page:
 - Hero and page headers use CSS entrance animations (no JS wait) for better LCP.
 - Preview the production build: `npm run build; npm start`.
 
+## v10 — make it theirs, and tell the whole price
+- **Try it with your business**: the name and color a visitor types (`components/HeroName.tsx`, `components/PreviewForm.tsx`) appear in every theme preview and in the quote form. Kept in the browser (`lib/quote.ts`). Colors are in `lib/brandColors.ts`.
+- **Sample themes make no claims**: no ratings, customer counts or invented reviews. Keep it that way when you edit `lib/designs.ts`.
+- **Cost receipt** (`components/Receipt.tsx`): domain and hosting figures come from `runningCosts` in `lib/content.ts`. Check them against the providers you use.
+- **Quote form**: only name and email are required. The chosen package and theme sit under "Change".
+- **Team section on /about**: hidden until you add real names and photos to `team` in `lib/site.ts`.
+- **Page loading** shows a thin bar (`components/NavProgress.tsx`) and never covers the page.
+
 ## v9 — new look
 - **Idea**: the price is on the tag. White pages, cobalt blue, marigold yellow and a swinging price tag (`components/PriceTag.tsx`).
 - **Styles**: `app/globals.css` holds the colors and type, `app/brand.css` the content components and checker report, `app/shop.css` (loaded last) the page layouts.
 - **Color blocks**: add `on-blue` or `on-sun` to a section and its text, lines and buttons adjust.
-- **Theme shelf** (`components/ThemeShelf.tsx`): screenshots of the 12 themes in `public/images/shelf/`. Retake one if you change that theme.
+- **Theme shelf** (`components/ThemeShelf.tsx`): screenshots of the 12 themes in `public/images/theme-shelf/`. Retake one if you change that theme.
 - **Fonts**: Sofia Sans Condensed for headings, Instrument Sans for text. All fonts are bundled in `lib/fonts/`, so starting or building the site needs no download from Google.
 
 ## v8 — enquiries, speed, accessibility

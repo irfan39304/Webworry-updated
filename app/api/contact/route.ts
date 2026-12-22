@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site";
 import { designs } from "@/lib/designs";
+import { getBrandColor } from "@/lib/brandColors";
 
 export const runtime = "nodejs";
 
@@ -43,8 +44,10 @@ export async function POST(req: Request) {
   const design = designs.find((d) => d.slug === designSlug);
   const designLabel = design ? `${design.name} (${design.category})` : designSlug === "custom" ? "Custom design (from scratch)" : "Not chosen yet";
 
-  if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ ok: false, error: "Please add your name, a valid email and a short message." }, { status: 400 });
+  const color = getBrandColor(clean(body.color, 20))?.name ?? "Not chosen";
+
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return NextResponse.json({ ok: false, error: "Please add your name and a valid email." }, { status: 400 });
   }
 
   // Link-stuffed messages are almost always spam.
@@ -83,7 +86,7 @@ export async function POST(req: Request) {
         to: [to],
         reply_to: email,
         subject: oneLine(`New website inquiry — ${business || name} (${plan})`),
-        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "-"}\nBusiness: ${business || "-"}\nPackage: ${plan}\nDesign: ${designLabel}\n\nMessage:\n${message}`,
+        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "-"}\nBusiness: ${business || "-"}\nPackage: ${plan}\nDesign: ${designLabel}\nColor: ${color}\n\nMessage:\n${message || "-"}`,
       }),
     });
     if (!res.ok) throw new Error(`Resend responded ${res.status}`);

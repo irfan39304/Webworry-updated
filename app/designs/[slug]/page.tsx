@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import DesignPreview, { BrowserFrame, PhoneFrame } from "@/components/DesignPreview";
 import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
+import PreviewForm from "@/components/PreviewForm";
 import RelatedLinks from "@/components/RelatedLinks";
 import JsonLd from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
@@ -68,7 +69,7 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
   const walk: [string, string][] = [
     ...(x?.topbar ? [["Top bar", x.topbar.join(" · ")] as [string, string]] : []),
     ["Hero", `"${ds.headline}" with "${ds.cta}" and "${ds.cta2}" buttons`],
-    ...(x?.proof ? [["Review pill", `"${x.proof}" with customer photos and star rating`] as [string, string]] : []),
+    ...(x?.note ? [["Quick note", `"${x.note}"`] as [string, string]] : []),
     ...(x?.badges ? [["Trust badges", x.badges.map((b) => b.t).join(" · ")] as [string, string]] : []),
     ...(x?.search ? [["Search bar", x.search.map(([l]) => l).join(" · ")] as [string, string]] : []),
     ...(x?.booking ? [["Quick booking bar", `"${x.booking}"`] as [string, string]] : []),
@@ -77,7 +78,7 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
     ["About", `"${ds.about.t}" with mission, expertise and values tabs`],
     ...(x ? [["Stats row", x.stats.map(([v, l]) => `${v} ${l.toLowerCase()}`).join(" · ")] as [string, string]] : []),
     ["Gallery", ds.gallery.join(" · ")],
-    ...(x ? [["Reviews", "Three reviews with star ratings and customer photos"] as [string, string]] : []),
+    ...(x ? [["Reviews", "Space for your real reviews, quotes and job photos"] as [string, string]] : []),
     ["Call-to-action band", `"${ds.band}"`],
     ...(x ? [["Contact bar", x.info.map(([, l]) => l).join(" · ")] as [string, string]] : []),
   ];
@@ -117,12 +118,15 @@ export default async function DesignPage({ params }: { params: Promise<Params> }
       </PageHero>
 
       <section className="sec demo" aria-label={`${ds.name} design preview`}>
+        <div className="wrap">
+          <PreviewForm />
+        </div>
         <div className="wrap demo-grid">
           <div className="demo-desktop" data-reveal>
             <BrowserFrame url="yourbusiness.com" scroll>
               <DesignPreview design={ds} full eager />
             </BrowserFrame>
-            <p className="fine">Scroll inside the preview. Sample brand and licensed stock photos shown; your site uses your own.</p>
+            <p className="fine">Scroll inside the preview. The business details and photos are samples; your site uses your own.</p>
           </div>
           <div className="demo-phone" data-reveal style={delay(0.12)}>
             <PhoneFrame>

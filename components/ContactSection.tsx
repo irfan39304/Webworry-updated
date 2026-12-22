@@ -1,42 +1,45 @@
 import type { ReactNode } from "react";
 import ContactForm from "./ContactForm";
 import { Icon } from "./Icon";
+import { Breadcrumbs } from "./PageHero";
 import { designs } from "@/lib/designs";
 import { d } from "@/lib/ui";
 import { site, whatsappLink } from "@/lib/site";
 
 const options = designs.map(({ slug, name, category }) => ({ slug, name, category }));
 
-/** `formFirst` puts the form above the text on phones (used on /contact, where the hero already says the rest). */
-export default function ContactSection({ title, formFirst = false }: { title?: ReactNode; formFirst?: boolean }) {
+/** `page` makes this the top of /contact: breadcrumb and h1, with the form on the first screen. */
+export default function ContactSection({ title, page = false }: { title?: ReactNode; page?: boolean }) {
+  const Title = page ? "h1" : "h2";
   return (
-    <section className={`sec contact ${formFirst ? "on-sun" : "on-blue"}`} id="contact" aria-labelledby="contact-title">
-      <div className={`wrap contact-grid${formFirst ? " form-first" : ""}`}>
+    <section className={`sec contact on-blue${page ? " contact-page" : ""}`} id="contact" aria-labelledby="contact-title">
+      <div className={"wrap contact-grid"}>
         <div className="contact-copy" data-reveal>
-          <h2 id="contact-title">
+          {page && <Breadcrumbs crumbs={[{ name: "Contact", href: "/contact" }]} />}
+          <Title id="contact-title">
             {title ?? (
               <>
                 Ready for a website that <span className="grad">brings in customers?</span>
               </>
             )}
-          </h2>
+          </Title>
           <p className="lead">
-            Tell us about your business and get a clear, fixed-price quote. Prefer to chat? Message us on WhatsApp
-            and talk to the team directly.
+            Your name and email are enough to start. We reply with what we&apos;d build, how long it takes and one exact
+            price.
           </p>
 
           <ul className="contact-list">
             <li>
               <Icon name="clock" size={26} />
-              <div><b>Reply within {site.replyTime}</b><small>We aim to respond to every inquiry quickly.</small></div>
+              <div><b>A person replies within {site.replyTime}</b><small>From the team that builds your website.</small></div>
             </li>
             <li>
               <Icon name="wallet" size={26} />
-              <div><b>Free, fixed-price quote</b><small>No obligation. You see the full price first.</small></div>
+              <div><b>The quote is free</b><small>You only pay once you agree to it in writing.</small></div>
             </li>
             <li>
               <Icon name="mail" size={26} />
-              <div><b><a href={`mailto:${site.email}`}>{site.email}</a></b><small>Email us anytime.</small></div>
+              <div><b><a href={`mailto:${site.email}`}>{site.email}</a></b><small>If you prefer your own email app.</small></div>
             </li>
           </ul>
 

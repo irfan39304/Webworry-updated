@@ -14,7 +14,7 @@ export function GET() {
   L.push(`# ${site.name}`, "");
   L.push(`> ${site.description} Based in Pakistan, serving clients worldwide with a primary focus on small businesses and startups in the United States. Prices are in USD.`, "");
   L.push("## Key facts");
-  L.push(`- Starter website from $${site.startingPrice} (fixed price, scope written before payment).`);
+  L.push(`- Starter website from $${site.startingPrice} (exact price and scope fixed in writing before payment; domain and hosting are separate, usually about $10 to $30 a year each).`);
   for (const p of packages) L.push(`- ${p.name}: $${p.price} — ${p.blurb}`);
   L.push(`- Typical turnaround: ${site.turnaround}. Reply time: ${site.replyTime}.`);
   L.push(`- Contact: ${site.email} · WhatsApp ${site.phone} · ${site.url}/contact`, "");

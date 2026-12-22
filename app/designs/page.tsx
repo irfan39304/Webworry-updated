@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import DesignCard from "@/components/DesignCard";
-import { CustomDesignCard, DesignPaths } from "@/components/DesignChoice";
+import { CustomDesignCard } from "@/components/DesignChoice";
+import PreviewForm from "@/components/PreviewForm";
 import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
@@ -49,27 +50,20 @@ export default function DesignsPage() {
             Pick a theme you love, or <span className="hl">go fully custom.</span>
           </>
         }
-        sub="Premium website themes made for real businesses, tailored completely to your brand. Prefer something original? We'll design it from scratch. Both start from $100."
+        sub="Type your business name and pick your color to try all of them on. Prefer something original? We'll design it from scratch. Both start from $100."
       >
         <a className="btn btn-lime btn-lg shine" href="#themes">
-          Browse themes <Icon name="chevron" size={18} />
+          Try them on <Icon name="chevron" size={18} />
         </a>
         <a className="btn btn-ghost btn-lg" href="#contact" data-design="custom" data-plan="starter">
           Start a custom design
         </a>
       </PageHero>
 
-      <DesignPaths />
-
-      <section className="sec" id="themes" aria-labelledby="themes-title">
+      <section className="sec themes-sec" id="themes" aria-labelledby="themes-title">
         <div className="wrap">
-          <div className="head" data-reveal>
-            <span className="eyebrow">Premium themes</span>
-            <h2 id="themes-title">
-              {designs.length} themes, <span className="grad">endless ways to make them yours.</span>
-            </h2>
-            <p className="lead">Open any theme to scroll the full page and see it on a phone.</p>
-          </div>
+          <h2 id="themes-title" className="sr-only">All {designs.length} themes</h2>
+          <PreviewForm />
           <div className="dgrid">
             {designs.map((d, i) => (
               <DesignCard key={d.slug} design={d} index={i} />
@@ -77,7 +71,7 @@ export default function DesignsPage() {
             <CustomDesignCard />
           </div>
           <p className="fine" data-reveal>
-            Previews use sample brands and licensed stock photos. Your website uses your own brand, words and photos.
+            The business details and photos in the previews are samples. Your website uses your own brand, words and photos.
           </p>
         </div>
       </section>
