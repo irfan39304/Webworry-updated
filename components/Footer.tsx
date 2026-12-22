@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { caseStudies } from "@/lib/work";
-import { Icon } from "./Icon";
+import { Icon, WhatsAppIcon } from "./Icon";
 import SocialIcon, { socialName } from "./SocialIcon";
 import { services } from "@/lib/services";
 import { posts } from "@/lib/posts";
@@ -8,16 +8,16 @@ import { site, whatsappLink } from "@/lib/site";
 
 /** Short footer labels, so nothing wraps or gets cut off. */
 const industryLabels: [string, string][] = [
-  ["restaurants", "Restaurants & cafés"],
+  ["restaurants", "Restaurants & fast food"],
+  ["startups", "Startups"],
+  ["clinics", "Clinics & hospitals"],
+  ["professional-services", "Lawyers & accountants"],
+  ["online-stores", "Online stores"],
   ["salons", "Salons & barbers"],
   ["home-services", "Plumbers & contractors"],
   ["real-estate", "Real estate agents"],
   ["gyms-fitness", "Gyms & trainers"],
-  ["clinics", "Dentists & clinics"],
   ["photographers", "Photographers"],
-  ["online-stores", "Online stores"],
-  ["startups", "Startups"],
-  ["professional-services", "Lawyers & accountants"],
 ];
 
 const guideLabels: [string, string][] = [
@@ -48,7 +48,7 @@ export default function Footer() {
           <p>Websites for small businesses and startups, from ${site.startingPrice}. Designed, built and launched for you.</p>
           <ul className="f2-contact">
             <li><Icon name="mail" size={16} /> <a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><Icon name="message" size={16} /> <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a></li>
+            <li><WhatsAppIcon size={16} /> <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp {site.phone}</a></li>
             <li><Icon name="clock" size={16} /> Replies within {site.replyTime}</li>
           </ul>
           {site.socials.length > 0 && (

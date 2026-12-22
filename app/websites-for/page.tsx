@@ -13,7 +13,7 @@ import { d } from "@/lib/ui";
 export const metadata: Metadata = pageMeta({
   title: "Websites for Every Kind of Small Business",
   description:
-    "Website design for restaurants, salons, contractors, real estate, gyms, clinics, photographers, online stores, startups and professional firms. From $100.",
+    "Website design for restaurants, clinics, hospitals, lawyers, accountants, online stores, startups, salons, local shops and more. From $100.",
   path: "/websites-for",
   keywords: ["small business website by industry", "website for my business", "industry website design"],
 });
@@ -51,7 +51,7 @@ export default function IndustriesHub() {
           <div className="ind-missing" data-reveal>
             <div>
               <b>Don&apos;t see your business?</b>
-              <span>We build for every kind of small business. Tell us what you do and we&apos;ll suggest the best fit.</span>
+              <span>We also build for flower shops, bakeries, food sellers and every other kind of business. Tell us what you do and we&apos;ll suggest the best fit.</span>
             </div>
             <Link className="btn btn-lime" href="/contact">
               Get a free quote <Icon name="arrow-up-right" size={16} />

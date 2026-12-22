@@ -1,25 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "./Icon";
+import { Icon, WhatsAppIcon } from "./Icon";
 import { getBrandColor } from "@/lib/brandColors";
+import { enquiryText, parseContact } from "@/lib/enquiry";
+import { planLabels } from "@/lib/packages";
 import { clearQuote, QUOTE_EVENT, readQuote, useQuote, type QuoteHint } from "@/lib/quote";
 import { site, whatsappLink } from "@/lib/site";
 import { track } from "@/lib/track";
 
 type Status = "idle" | "sending" | "success" | "handoff" | "error";
-
-const handoffText = (f: Record<string, string>) =>
-  [
-    `Hi WebWorry! I'm ${f.name}${f.business ? ` from ${f.business}` : ""}.`,
-    `Package: ${f.planLabel}`,
-    `Theme: ${f.designLabel}`,
-    ...(f.colorLabel ? [`Color: ${f.colorLabel}`] : []),
-    ...(f.message.trim() ? ["", f.message.trim()] : []),
-    "",
-    `Email: ${f.email}`,
-    ...(f.phone ? [`Phone: ${f.phone}`] : []),
-  ].join("\n");
 
 export default function ContactForm({ designOptions }: { designOptions: { slug: string; name: string; category: string }[] }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -31,7 +21,7 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [handoff, setHandoff] = useState("");
-  const [picks, setPicks] = useState({ plan: "Starter, from $100", design: "" });
+  const [picks, setPicks] = useState({ plan: planLabels.starter, design: "" });
 
   // The package and theme sit in a closed "change" panel, so say in words what is chosen.
   const syncPicks = () => {
@@ -83,12 +73,32 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
     panelRef.current?.scrollIntoView({ block: "center" });
   }, [status]);
 
+  /** Whatever is typed or picked so far, as a ready-written message. */
+  const textFrom = (form: HTMLFormElement) => {
+    const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    const design = (form.elements.namedItem("design") as HTMLSelectElement).selectedOptions[0];
+    return enquiryText({
+      name: data.name.trim(),
+      business: data.business.trim(),
+      plan: planLabels[data.plan],
+      design: design?.value ? design.text : "",
+      color: color?.name,
+      message: data.message.trim(),
+      contact: data.contact.trim(),
+    });
+  };
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    const labelOf = (name: string) => (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0]?.text ?? "";
-    setHandoff(handoffText({ ...data, planLabel: labelOf("plan"), designLabel: labelOf("design"), colorLabel: color?.name ?? "" }));
+    setHandoff(textFrom(form));
+    if (!parseContact(data.contact)) {
+      setMessage("Please check your email address or phone number, so we can reply.");
+      setStatus("error");
+      (form.elements.namedItem("contact") as HTMLInputElement).focus();
+      return;
+    }
     setStatus("sending");
     setMessage("");
     try {
@@ -131,7 +141,7 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
             <Icon name="check" size={30} />
           </span>
           <strong>Thanks, we&apos;ve got it!</strong>
-          <p>We&apos;ll read it and reply by email within {site.replyTime} with a clear next step and a fixed price.</p>
+          <p>We&apos;ll read it and reply within {site.replyTime} with a clear next step and a fixed price.</p>
           <button type="button" className="btn btn-ghost" onClick={() => setStatus("idle")}>
             Send another inquiry
           </button>
@@ -141,13 +151,13 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
       {status === "handoff" && (
         <div className="form-card form-done" role="status" tabIndex={-1} ref={panelRef}>
           <span className="done-ring wa">
-            <Icon name="message" size={28} />
+            <WhatsAppIcon size={28} />
           </span>
           <strong>One last step: press send</strong>
           <p>Your message is written and ready. Open it in WhatsApp or your email app, then send it.</p>
           <div className="done-actions">
             <a className="btn btn-wa btn-block" href={whatsappLink(handoff)} target="_blank" rel="noopener noreferrer">
-              <Icon name="message" size={18} /> Send on WhatsApp
+              <WhatsAppIcon size={18} /> Send on WhatsApp
             </a>
             <a className="btn btn-ghost btn-block" href={`mailto:${site.email}?subject=${encodeURIComponent("Website inquiry")}&body=${encodeURIComponent(handoff)}`}>
               <Icon name="mail" size={18} /> Send by email
@@ -171,8 +181,8 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
           <input name="name" required maxLength={80} autoComplete="name" />
         </label>
         <label>
-          Email
-          <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@example.com" />
+          Email or WhatsApp number
+          <input name="contact" required maxLength={120} autoComplete="email" autoCapitalize="none" spellCheck={false} placeholder="Whichever you check most" />
         </label>
         <label>
           <span>Business name <i className="opt">optional</i></span>
@@ -198,11 +208,9 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
             <label>
               Package
               <select name="plan" defaultValue="starter" onChange={syncPicks}>
-                <option value="starter">Starter, from $100</option>
-                <option value="business">Business, from $249</option>
-                <option value="growth">Growth, from $499</option>
-                <option value="custom">Custom project, fixed quote</option>
-                <option value="not-sure">Not sure yet</option>
+                {Object.entries(planLabels).map(([id, label]) => (
+                  <option key={id} value={id}>{label}</option>
+                ))}
               </select>
             </label>
             <label>
@@ -217,10 +225,6 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
                 ))}
               </select>
             </label>
-            <label>
-              <span>Phone or WhatsApp <i className="opt">optional</i></span>
-              <input name="phone" type="tel" maxLength={40} autoComplete="tel" />
-            </label>
           </div>
         </details>
 
@@ -234,6 +238,17 @@ export default function ContactForm({ designOptions }: { designOptions: { slug: 
         <button className="btn btn-lime shine form-submit" type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Get my free quote"} <Icon name="send" size={16} />
         </button>
+        <a
+          className="btn btn-wa btn-block form-wa"
+          href={whatsappLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => {
+            if (formRef.current) e.currentTarget.href = whatsappLink(textFrom(formRef.current));
+          }}
+        >
+          <WhatsAppIcon size={18} /> Or send it on WhatsApp
+        </a>
 
         {status === "error" && (
           <p className="form-error" role="alert">

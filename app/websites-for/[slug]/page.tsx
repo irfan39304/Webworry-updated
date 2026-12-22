@@ -176,7 +176,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
           <div className="head" data-reveal>
             <span className="eyebrow">Design options</span>
             <h2 id="ind-designs">
-              Choose a design for your <span className="grad">{ind.name.toLowerCase()}.</span>
+              Choose a design <span className="grad">and make it yours.</span>
             </h2>
           </div>
           <div className="dgrid two">
@@ -198,7 +198,7 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
       <ContactSection
         title={
           <>
-            Let&apos;s build your <span className="grad">{ind.name.toLowerCase()}</span> website.
+            Let&apos;s get your business <span className="grad">online.</span>
           </>
         }
       />

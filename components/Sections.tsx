@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "./Icon";
@@ -39,6 +40,23 @@ export function Process() {
   );
 }
 
+/** Businesses without a page of their own, linked to the page or theme that suits them best. */
+const alsoFor: [name: string, href: string][] = [
+  ["florists", "/designs/shoply"],
+  ["bakeries", "/websites-for/restaurants"],
+  ["food trucks and stalls", "/websites-for/restaurants"],
+  ["grocery stores", "/designs/shoply"],
+  ["clothing stores", "/websites-for/online-stores"],
+  ["jewelry stores", "/websites-for/online-stores"],
+  ["furniture stores", "/websites-for/online-stores"],
+  ["cosmetics and perfume stores", "/designs/shoply"],
+  ["pharmacies", "/websites-for/clinics"],
+  ["pet clinics", "/websites-for/clinics"],
+  ["barbers", "/websites-for/salons"],
+  ["tradespeople", "/websites-for/home-services"],
+  ["freelancers", "/designs/studio-nine"],
+];
+
 export function Industries() {
   return (
     <section className="sec" id="industries" aria-labelledby="ind-title">
@@ -48,7 +66,7 @@ export function Industries() {
             Websites made for <span className="grad">your kind of business.</span>
           </h2>
           <p className="lead">
-            What your customers look for first, what your site needs, and what it costs.
+            Pick yours to see what your customers look for and what your site needs.
           </p>
         </div>
 
@@ -67,6 +85,13 @@ export function Industries() {
             );
           })}
         </ul>
+        <p className="biz-line" data-reveal>
+          <b>We also build for</b>{" "}
+          {alsoFor.map(([name, href]) => (
+            <Fragment key={name}><Link href={href} prefetch={false}>{name}</Link>, </Fragment>
+          ))}
+          and any other business that needs a website.
+        </p>
         <p className="svc-line">
           <b>Need something else?</b>
           {services.map((s) => (

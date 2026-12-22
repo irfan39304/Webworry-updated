@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Icon } from "./Icon";
+import { Icon, WhatsAppIcon } from "./Icon";
 import { whatsappLink } from "@/lib/site";
 
 export default function CtaBand({
@@ -22,8 +22,8 @@ export default function CtaBand({
           <Link className="btn btn-lime btn-lg shine" href={href} data-plan="starter">
             Get my $100 website <Icon name="arrow-up-right" size={18} />
           </Link>
-          <a className="btn btn-ghost btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            <Icon name="message" size={18} /> WhatsApp
+          <a className="btn btn-wa btn-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={18} /> WhatsApp
           </a>
         </div>
       </div>

@@ -2,76 +2,7 @@ import { runningCostsText } from "@/lib/runningCosts";
 import { site } from "./site";
 import type { IconName } from "@/components/Icon";
 
-export type Pkg = {
-  id: "starter" | "business" | "growth";
-  name: string;
-  price: number;
-  /** most pages this package covers; the price calculator and page text read it from here */
-  maxPages: number;
-  label: string;
-  blurb: string;
-  features: string[];
-  cta: string;
-  featured?: boolean;
-  badge?: string;
-};
-
-export const packages: Pkg[] = [
-  {
-    id: "starter",
-    name: "Starter",
-    price: 100,
-    maxPages: 5,
-    label: "Start here",
-    blurb: "A clean, credible website that gets your business online and easy to find.",
-    features: [
-      "Up to 5 pages (for example Home, About, Services, Gallery, Contact)",
-      "Pick any of our ready-made themes",
-      "Mobile-friendly responsive design",
-      "Contact form + WhatsApp button",
-      "Basic on-page SEO (titles, meta, headings)",
-      "Fast-loading, SSL-ready build",
-      "1 revision round",
-    ],
-    cta: "Choose Starter",
-  },
-  {
-    id: "business",
-    name: "Business",
-    price: 249,
-    maxPages: 12,
-    label: "More room to grow",
-    blurb: "A fuller online presence for businesses that want to look established and rank.",
-    features: [
-      "Up to 12 pages",
-      "Tailored page layouts & animations",
-      "Maps, gallery & social integrations",
-      "SEO foundations (sitemap, metadata, schema)",
-      "Speed optimization",
-      "2 revision rounds",
-    ],
-    cta: "Choose Business",
-    featured: true,
-    badge: "Best value",
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    price: 499,
-    maxPages: 30,
-    label: "Go bigger",
-    blurb: "For brands that need more pages, more features and a performance-focused build.",
-    features: [
-      "Up to 30 pages",
-      "Advanced sections & custom features",
-      "Expanded functionality & integrations",
-      "Performance-focused build",
-      "Priority support during the project",
-      "3 revision rounds",
-    ],
-    cta: "Choose Growth",
-  },
-];
+export { packages, type Pkg } from "./packages";
 
 /**
  * Market comparison (home page + /pricing). Ranges are typical 2026 published figures and vary by provider.
@@ -108,6 +39,14 @@ export const promise: { icon: IconName; t: string; d: string }[] = [
   { icon: "thumbs", t: "Review before launch", d: "You approve the finished site, with revision rounds included in your package." },
   { icon: "lock", t: "You own your website", d: "Design, content and handover are agreed in writing. No lock-in." },
   { icon: "globe", t: "Upfront about who we are", d: "An independent studio based in Pakistan, serving US and worldwide clients remotely, pricing in USD." },
+];
+
+/** Home page "Why choose WebWorry?". The same rule applies: keep only what you really do. */
+export const reasons: { icon: IconName; t: string; d: string }[] = [
+  { icon: "wallet", t: "One price, no surprises", d: "You see one fixed price before you pay. The final invoice matches it." },
+  { icon: "thumbs", t: "You approve it first", d: "Nothing goes live until you've seen the finished site and asked for changes." },
+  { icon: "lock", t: "It's yours to keep", d: "You own the design and the content. We charge no monthly fee." },
+  { icon: "headphones", t: "Talk to the builders", d: `You deal with the people making your site, and they reply within ${site.replyTime}.` },
 ];
 
 export const techStack = ["Next.js", "React", "TypeScript", "Node.js", "Vercel", "Stripe", "PayPal", "Google Search Console", "Schema.org"];
@@ -153,6 +92,10 @@ export const faqs: { q: string; a: string }[] = [
   {
     q: "Are you a US company? Where are you based?",
     a: "We're an independent web development studio based in Pakistan, serving businesses across the USA and worldwide. We work remotely, price in US dollars and schedule calls around US business hours.",
+  },
+  {
+    q: "I already have a website. Can you change it?",
+    a: "Yes. We make small fixes, add pages, speed sites up and do full redesigns. Send us the link and tell us what you'd like to change. You get a fixed price before we start.",
   },
   {
     q: "What is included in the $100 Starter website?",

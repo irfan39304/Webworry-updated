@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { WhatsAppIcon } from "./Icon";
 import { useQuote } from "@/lib/quote";
+import { whatsappLink } from "@/lib/site";
 
 export type ShowcaseItem = {
   slug: string;
@@ -107,7 +109,10 @@ export default function ThemeShowcase({ items, total }: { items: ShowcaseItem[];
               <a className="btn btn-lime btn-lg" href="#contact" data-design={it.slug} data-plan="starter" tabIndex={i === active ? 0 : -1}>
                 I want this one
               </a>
-              <Link className="btn btn-ghost btn-lg" href={`/designs/${it.slug}`} tabIndex={i === active ? 0 : -1}>
+              <a className="btn btn-wa btn-lg" href={whatsappLink()} data-design={it.slug} target="_blank" rel="noopener noreferrer" tabIndex={i === active ? 0 : -1}>
+                <WhatsAppIcon size={18} /> Ask on WhatsApp
+              </a>
+              <Link className="ts-open" href={`/designs/${it.slug}`} tabIndex={i === active ? 0 : -1}>
                 Open the full page
               </Link>
               <Link className="ts-open" href="/designs" tabIndex={i === active ? 0 : -1}>

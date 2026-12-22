@@ -1,7 +1,7 @@
 /* WebWorry base: colors, type and shared building blocks. The look of each section lives in shop.css. */
 :root {
-  --blue: #1a3dff; --blue-dark: #0f2bd0; --on-blue: #ffffff;
-  --sun: #ffc81f; --sun-soft: #fff3cc; --night: #0c1230;
+  --blue: #2549c9; --blue-dark: #1b389f; --field: #1d3588; --on-blue: #ffffff;
+  --sun: #ffd05a; --sun-soft: #fdf2d3; --night: #0c1230;
   --bg: #ffffff; --bg-2: #ffffff; --card: #ffffff; --card-2: #ffffff; --tint: #f4f4f1;
   --line: rgba(12, 18, 48, 0.14); --line-2: rgba(12, 18, 48, 0.26);
   --text: #0c1230; --muted: #4a5069;

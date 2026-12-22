@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Icon, type IconName } from "./Icon";
-import { packages, type Pkg } from "@/lib/content";
+import { Icon, WhatsAppIcon, type IconName } from "./Icon";
+import { packages, type Pkg } from "@/lib/packages";
 import { site, whatsappLink } from "@/lib/site";
 
 type Tier = 0 | 1 | 2 | 3; // starter, business, growth, custom quote
@@ -159,7 +159,7 @@ export default function PriceBuilder() {
                 Get a free quote <Icon name="arrow-up-right" size={17} />
               </a>
               <a className="btn btn-wa btn-block" href={whatsappLink(summary)} target="_blank" rel="noopener noreferrer">
-                <Icon name="message" size={18} /> Send on WhatsApp
+                <WhatsAppIcon size={18} /> Send on WhatsApp
               </a>
             </div>
             <small className="pb-fine">Final scope and price confirmed in your written quote. Domain &amp; hosting are separate: see the full cost below.</small>

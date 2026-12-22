@@ -1,12 +1,12 @@
 {
   "name": "webworry",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "private": true,
   "engines": {
     "node": ">=20.9"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -11,7 +11,9 @@ import PreviewSync from "@/components/PreviewSync";
 import Analytics from "@/components/Analytics";
 import NavProgress from "@/components/NavProgress";
 import JsonLd from "@/components/JsonLd";
-import { Icon } from "@/components/Icon";
+import { WhatsAppIcon, type IconName } from "@/components/Icon";
+import { industries } from "@/lib/industries";
+import { services } from "@/lib/services";
 import { site, whatsappLink } from "@/lib/site";
 
 // The fonts are bundled with the site, so nothing is downloaded from Google when it starts or builds.
@@ -135,6 +137,8 @@ const globalSchema = [
   },
 ];
 
+const navItems = (list: { slug: string; name: string; icon: IconName }[]) => list.map(({ slug, name, icon }) => ({ slug, name, icon }));
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${themeDisplay.variable} ${themeBody.variable} ${serif.variable}`} suppressHydrationWarning>
@@ -145,7 +149,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <Header />
+        <Header services={navItems(services)} industries={navItems(industries)} />
         <main id="main">{children}</main>
         <Footer />
         <aside aria-label="Chat with us">
@@ -156,7 +160,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="noopener noreferrer"
           aria-label="Chat with WebWorry on WhatsApp"
         >
-          <Icon name="message" size={26} />
+          <WhatsAppIcon size={26} />
         </a>
         </aside>
         <Animations />

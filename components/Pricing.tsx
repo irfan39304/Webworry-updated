@@ -1,4 +1,5 @@
-import { Icon } from "./Icon";
+import { Icon, WhatsAppIcon } from "./Icon";
+import { whatsappLink } from "@/lib/site";
 import { d } from "@/lib/ui";
 import { packages } from "@/lib/content";
 
@@ -58,6 +59,9 @@ export default function Pricing({ id = "pricing", heading = true }: { id?: strin
           </div>
           <a className="btn btn-ghost btn-lg" href="#contact" data-plan="custom">
             Get a custom quote <Icon name="arrow-up-right" size={16} />
+          </a>
+          <a className="btn btn-wa btn-lg" href={whatsappLink()} data-plan="custom" target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon size={18} /> WhatsApp
           </a>
         </div>
 

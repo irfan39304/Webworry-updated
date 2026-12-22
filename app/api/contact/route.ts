@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { site } from "@/lib/site";
 import { designs } from "@/lib/designs";
+import { parseContact } from "@/lib/enquiry";
+import { planLabels } from "@/lib/packages";
 import { getBrandColor } from "@/lib/brandColors";
 
 export const runtime = "nodejs";
@@ -12,14 +14,6 @@ const MAX_PER_WINDOW = 5;
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
-
-const planNames: Record<string, string> = {
-  starter: "Starter ($100)",
-  business: "Business ($249)",
-  growth: "Growth ($499)",
-  custom: "Custom project (quote)",
-  "not-sure": "Not sure yet",
-};
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -35,10 +29,9 @@ export async function POST(req: Request) {
   if (Number.isFinite(elapsed) && elapsed > 0 && elapsed < 3000) return NextResponse.json({ ok: true });
 
   const name = clean(body.name, 80);
-  const email = clean(body.email, 120);
+  const contact = parseContact(oneLine(clean(body.contact, 120)));
   const business = clean(body.business, 100);
-  const phone = oneLine(clean(body.phone, 40));
-  const plan = planNames[clean(body.plan, 20)] ?? "Not specified";
+  const plan = planLabels[clean(body.plan, 20)] ?? "Not specified";
   const message = clean(body.message, 2000);
   const designSlug = clean(body.design, 40);
   const design = designs.find((d) => d.slug === designSlug);
@@ -46,8 +39,8 @@ export async function POST(req: Request) {
 
   const color = getBrandColor(clean(body.color, 20))?.name ?? "Not chosen";
 
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ ok: false, error: "Please add your name and a valid email." }, { status: 400 });
+  if (!name || !contact) {
+    return NextResponse.json({ ok: false, error: "Please add your name and an email address or phone number." }, { status: 400 });
   }
 
   // Link-stuffed messages are almost always spam.
@@ -84,9 +77,9 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: email,
+        ...(contact.email ? { reply_to: contact.email } : {}),
         subject: oneLine(`New website inquiry — ${business || name} (${plan})`),
-        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "-"}\nBusiness: ${business || "-"}\nPackage: ${plan}\nDesign: ${designLabel}\nColor: ${color}\n\nMessage:\n${message || "-"}`,
+        text: `Name: ${name}\n${contact.email ? "Email" : "Phone / WhatsApp"}: ${contact.email ?? contact.phone}\nBusiness: ${business || "-"}\nPackage: ${plan}\nDesign: ${designLabel}\nColor: ${color}\n\nMessage:\n${message || "-"}`,
       }),
     });
     if (!res.ok) throw new Error(`Resend responded ${res.status}`);

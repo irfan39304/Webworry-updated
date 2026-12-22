@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "./Icon";
+import { Icon, WhatsAppIcon, type IconName } from "./Icon";
 import { whatsappLink } from "@/lib/site";
-import { services } from "@/lib/services";
-import { industries } from "@/lib/industries";
 
 type Dd = "services" | "industries" | null;
 
@@ -16,9 +14,11 @@ const serviceGroups: { title: string; items: [slug: string, label: string][] }[]
   { title: "Sell & get found", items: [["ecommerce-development", "Online store"], ["seo-services", "Get found on Google (SEO)"]] },
   { title: "Custom software", items: [["web-app-development", "Web apps"], ["software-development", "Custom software"]] },
 ];
-const iconFor = (slug: string) => services.find((s) => s.slug === slug)?.icon ?? "globe";
+type NavItem = { slug: string; name: string; icon: IconName };
 
-export default function Header() {
+/** `services` and `industries` are passed in by the layout, so their full page text never reaches the browser. */
+export default function Header({ services, industries }: { services: NavItem[]; industries: NavItem[] }) {
+  const iconFor = (slug: string) => services.find((s) => s.slug === slug)?.icon ?? "globe";
   const [open, setOpen] = useState(false);
   const [dd, setDd] = useState<Dd>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +31,7 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
-      setShowBar(window.scrollY > 700);
+      setShowBar(window.scrollY > 500);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -111,7 +111,7 @@ export default function Header() {
                   <div className="dd-group" key={g.title}>
                     <span className="dd-h">{g.title}</span>
                     {g.items.map(([slug, label]) => (
-                      <Link key={slug} href={`/services/${slug}`} onClick={close}>
+                      <Link key={slug} prefetch={false} href={`/services/${slug}`} onClick={close}>
                         <Icon name={iconFor(slug)} size={16} /> {label}
                       </Link>
                     ))}
@@ -136,7 +136,7 @@ export default function Header() {
               </button>
               <div className="dd-panel dd-wide">
                 {industries.map((i) => (
-                  <Link key={i.slug} href={`/websites-for/${i.slug}`} onClick={close}>
+                  <Link key={i.slug} prefetch={false} href={`/websites-for/${i.slug}`} onClick={close}>
                     <Icon name={i.icon} size={16} /> {i.name}
                   </Link>
                 ))}
@@ -179,7 +179,7 @@ export default function Header() {
           Get my $100 website
         </Link>
         <a className="btn btn-wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-          <Icon name="message" size={20} />
+          <WhatsAppIcon size={20} /> <span>WhatsApp</span>
         </a>
       </aside>
     </>

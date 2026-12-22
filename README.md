@@ -1,4 +1,4 @@
-# WebWorry — Next.js website (v10)
+# WebWorry — Next.js website (v11)
 
 Animated, SEO-focused marketing site for WebWorry's $100 starter websites, aimed at US small businesses.
 
@@ -38,7 +38,8 @@ GitHub runs the same checks on every pull request (`.github/workflows/ci.yml`).
 
 ## Edit content (no component changes needed)
 - `lib/site.ts` — email, WhatsApp, reply time, turnaround
-- `lib/content.ts` — packages, prices and page limits (`packages`), FAQs, trust points, promise, **testimonials**
+- `lib/packages.ts` — packages, prices and page limits
+- `lib/content.ts` — market comparison, FAQs, trust points, promise, **testimonials**
 - `lib/designs.ts` — add or edit selectable designs (colours, copy, layout, artwork style)
 - `lib/services.ts`, `lib/industries.ts`, `lib/posts*.ts` — page content; adding an entry creates the page, sitemap entry and links
 - `lib/links.ts` — internal-linking rules
@@ -84,11 +85,19 @@ Any link or button can pre-fill the form, even from another page:
 - Hero and page headers use CSS entrance animations (no JS wait) for better LCP.
 - Preview the production build: `npm run build; npm start`.
 
+## v11 — faster, shorter, easier to contact
+- **To see the real speed** run `npm run build` once, then `npm start`. `npm run dev` is for editing: it prepares each page the first time you open it, so it always feels slower. It now uses Turbopack.
+- **Packages** live in `lib/packages.ts`: Starter $100 (up to 5 pages), Business $249 (up to 12), Growth $499 (up to 30), then a custom quote. A few guides and page descriptions repeat the prices in their text, so search for the old price when you change one.
+- **WhatsApp links** open with the visitor's business name, theme, color and package already written (`lib/enquiry.ts`, `components/ClickSignals.tsx`).
+- **Phones**: the last block of `app/shop.css` keeps pages short.
+- **Colors**: calmer blue, honey yellow and cream, set at the top of `app/globals.css`.
+- **Home page**: `WhyUs` (reasons in `lib/content.ts`) and `OtherProjects` (existing websites and big projects).
+
 ## v10 — make it theirs, and tell the whole price
 - **Try it with your business**: the name and color a visitor types (`components/HeroName.tsx`, `components/PreviewForm.tsx`) appear in every theme preview and in the quote form. Kept in the browser (`lib/quote.ts`). Colors are in `lib/brandColors.ts`.
 - **Sample themes make no claims**: no ratings, customer counts or invented reviews. Keep it that way when you edit `lib/designs.ts`.
 - **Cost receipt** (`components/Receipt.tsx`): domain and hosting figures come from `runningCosts` in `lib/runningCosts.ts`, which also feeds the compare pages, guides and FAQ. Checked December 2026; check them again once a year.
-- **Quote form**: only name and email are required. The chosen package and theme sit under "Change".
+- **Quote form**: only a name and one way to reply (email or WhatsApp number) are required. "Send it on WhatsApp" opens a message with everything typed so far. The chosen package and theme sit under "Change".
 - **Team section on /about**: hidden until you add real names and photos to `team` in `lib/site.ts`.
 - **Page loading** shows a thin bar (`components/NavProgress.tsx`) and never covers the page.
 

@@ -13,7 +13,7 @@ export default function Icon() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#ffffff" }}>
-        {src ? <img src={src} width={40} height={39} alt="" /> : <div style={{ display: "flex", color: "#1a3dff", fontSize: 30, fontWeight: 800 }}>w.</div>}
+        {src ? <img src={src} width={40} height={39} alt="" /> : <div style={{ display: "flex", color: "#2549c9", fontSize: 30, fontWeight: 800 }}>w.</div>}
       </div>
     ),
     { ...size },

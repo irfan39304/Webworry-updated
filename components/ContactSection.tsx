@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import ContactForm from "./ContactForm";
-import { Icon } from "./Icon";
+import { Icon, WhatsAppIcon } from "./Icon";
 import { Breadcrumbs } from "./PageHero";
 import { designs } from "@/lib/designs";
 import { d } from "@/lib/ui";
@@ -24,7 +24,7 @@ export default function ContactSection({ title, page = false }: { title?: ReactN
             )}
           </Title>
           <p className="lead">
-            Your name and email are enough to start. We reply with what we&apos;d build, how long it takes and one exact
+            Your name and an email or WhatsApp number are enough to start. We reply with what we&apos;d build, how long it takes and one exact
             price.
           </p>
 
@@ -44,7 +44,7 @@ export default function ContactSection({ title, page = false }: { title?: ReactN
           </ul>
 
           <a className="btn-wa-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            <Icon name="message" size={20} /> Chat on WhatsApp <span className="wa-num">{site.phone}</span>
+            <WhatsAppIcon size={20} /> Chat on WhatsApp <span className="wa-num">{site.phone}</span>
           </a>
         </div>
 

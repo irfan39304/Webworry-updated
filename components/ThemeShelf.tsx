@@ -20,7 +20,7 @@ export default function ThemeShelf() {
           <ul className="shelf-set" key={copy} aria-hidden={copy === 1 || undefined} aria-label={copy ? undefined : "Sample website themes"}>
             {shelf.map((ds, i) => (
               <li key={ds.slug}>
-                <Link href={`/designs/${ds.slug}`} tabIndex={copy ? -1 : undefined}>
+                <Link href={`/designs/${ds.slug}`} prefetch={false} tabIndex={copy ? -1 : undefined}>
                   <Image
                     src={`/images/theme-shelf/${ds.slug}.webp`}
                     alt={copy ? "" : `${ds.name}, a ${ds.category.toLowerCase()} website theme`}

@@ -1,9 +1,9 @@
 import Hero from "@/components/Hero";
 import { Process, Industries } from "@/components/Sections";
 import ThemePreview from "@/components/ThemePreview";
-import PriceBuilder from "@/components/PriceBuilder";
-import Receipt from "@/components/Receipt";
-import { ProofCheck, TrustSeals } from "@/components/TrustProof";
+import OtherProjects from "@/components/OtherProjects";
+import PriceStrip from "@/components/PriceStrip";
+import { WhyUs, TrustSeals } from "@/components/TrustProof";
 import WorkTeaser from "@/components/WorkTeaser";
 import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
@@ -52,12 +52,12 @@ export default function Home() {
       <Hero />
       <ThemePreview />
       <TrustSeals />
-      <PriceBuilder />
-      <Receipt />
-      <Industries />
+      <PriceStrip />
+      <WhyUs />
       <Process />
       <WorkTeaser />
-      <ProofCheck />
+      <Industries />
+      <OtherProjects />
       <Faq items={faqs} title="Website design questions, answered." />
       <ContactSection />
     </>
