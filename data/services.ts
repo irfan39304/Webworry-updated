@@ -1,18 +1,5 @@
-import {
-  AppWindow,
-  CalendarCheck,
-  PencilRuler,
-  Rocket,
-  SearchCheck,
-  ShoppingBag,
-  Utensils,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
-
 export type Service = {
   slug: string;
-  icon: LucideIcon;
   title: string;
   summary: string;
   detail: string;
@@ -23,7 +10,6 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "business-websites",
-    icon: AppWindow,
     title: "Business websites",
     summary:
       "Everything customers check before they call: what you do, where you are, how to reach you.",
@@ -38,7 +24,6 @@ export const services: Service[] = [
   },
   {
     slug: "online-stores",
-    icon: ShoppingBag,
     title: "Online stores",
     summary: "Products, categories and a clear path from browsing to checkout.",
     detail:
@@ -52,7 +37,6 @@ export const services: Service[] = [
   },
   {
     slug: "bookings",
-    icon: CalendarCheck,
     title: "Bookings and requests",
     summary: "Tables, appointments and quote requests sent straight to you.",
     detail:
@@ -66,7 +50,6 @@ export const services: Service[] = [
   },
   {
     slug: "menus-and-catalogs",
-    icon: Utensils,
     title: "Menus and catalogs",
     summary: "Dishes, products or price lists that read well on a phone.",
     detail:
@@ -80,7 +63,6 @@ export const services: Service[] = [
   },
   {
     slug: "startup-launches",
-    icon: Rocket,
     title: "Startup launches",
     summary: "A sharp first site that explains the idea and collects sign-ups.",
     detail:
@@ -94,7 +76,6 @@ export const services: Service[] = [
   },
   {
     slug: "redesigns",
-    icon: PencilRuler,
     title: "Website redesigns",
     summary: "A new look and clearer structure for a site that has aged.",
     detail:
@@ -108,7 +89,6 @@ export const services: Service[] = [
   },
   {
     slug: "changes-and-repairs",
-    icon: Wrench,
     title: "Changes and repairs",
     summary: "New pages, fixes and updates to the website you already have.",
     detail:
@@ -122,7 +102,6 @@ export const services: Service[] = [
   },
   {
     slug: "google-ready",
-    icon: SearchCheck,
     title: "Google-ready setup",
     summary:
       "Page titles, descriptions and structure that search engines can read.",

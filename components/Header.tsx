@@ -3,11 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { services } from "@/data/services";
 import { mainNav, site } from "@/data/site";
 import { concepts } from "@/data/work";
-import { Icon } from "./Icon";
 import { QuoteLink, WhatsAppLink } from "./links";
 import { Picture } from "./Picture";
 
@@ -69,7 +67,7 @@ export function Header() {
       aria-current={current(`/${panel}`)}
       onClick={() => toggle(panel)}
     >
-      {label} <Icon as={ChevronDown} />
+      {label}
     </button>
   );
 
@@ -85,7 +83,7 @@ export function Header() {
           aria-label={`${site.name} home`}
           onClick={close}
         >
-          {site.name}
+          <Picture name="logo" alt="" priority />
         </Link>
         <nav aria-label="Main">
           <ul className="nav">
@@ -111,16 +109,15 @@ export function Header() {
             </li>
           </ul>
         </nav>
-        <QuoteLink arrow={false}>Get a quote</QuoteLink>
+        <QuoteLink>Get a quote</QuoteLink>
         <button
           type="button"
           className="burg"
-          aria-label={open === "phone" ? "Close menu" : "Open menu"}
           aria-expanded={open === "phone"}
           aria-controls="menu-phone"
           onClick={() => toggle("phone")}
         >
-          <Icon as={open === "phone" ? X : Menu} />
+          {open === "phone" ? "Close" : "Menu"}
         </button>
       </div>
 
@@ -135,12 +132,11 @@ export function Header() {
               href={`/services#${service.slug}`}
               onClick={close}
             >
-              <Icon as={service.icon} />
-              <span>{service.title}</span>
+              {service.title}
             </Link>
           ))}
           <Link className="all" href="/services" onClick={close}>
-            All services <Icon as={ArrowRight} />
+            All services
           </Link>
         </div>
       </div>
@@ -157,7 +153,7 @@ export function Header() {
             </Link>
           ))}
           <Link className="all" href="/work" onClick={close}>
-            See all concepts <Icon as={ArrowRight} />
+            See all concepts
           </Link>
         </div>
       </div>
@@ -170,7 +166,7 @@ export function Header() {
             aria-current={current(item.href)}
             onClick={close}
           >
-            {item.label} <Icon as={ArrowRight} />
+            {item.label}
           </Link>
         ))}
         <p>

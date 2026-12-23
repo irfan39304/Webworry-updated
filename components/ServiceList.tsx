@@ -1,31 +1,27 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/services";
-import { Icon } from "./Icon";
 import { QuoteLink } from "./links";
+import { Picture } from "./Picture";
 
-export function ServiceCards() {
+export function ServiceList() {
   return (
     <section className="svc" id="services">
       <div className="w">
-        <div className="hd">
-          <div>
-            <h2>What we can build for you</h2>
-          </div>
+        <div className="side">
+          <h2>What we can build for you</h2>
+          <Picture
+            name="maker"
+            alt="A furniture maker using a laptop at her workbench"
+            sizes="(max-width: 940px) 100vw, 480px"
+          />
           <QuoteLink className="btn line">Not sure? Ask us</QuoteLink>
         </div>
         <ul>
           {services.map((service) => (
             <li key={service.slug}>
               <Link href={`/services#${service.slug}`}>
-                <span className="ic">
-                  <Icon as={service.icon} />
-                </span>
                 <h3>{service.title}</h3>
                 <p>{service.summary}</p>
-                <span className="ask">
-                  See details <Icon as={ArrowUpRight} />
-                </span>
               </Link>
             </li>
           ))}

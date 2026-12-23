@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = { title: "Page not found" };
@@ -15,7 +13,7 @@ export default function NotFound() {
       actions={
         <>
           <Link className="btn" href="/">
-            Go to the home page <Icon as={ArrowRight} className="go" />
+            Go to the home page
           </Link>
           <Link className="btn ghost" href="/services">
             See our services

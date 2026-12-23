@@ -1,6 +1,4 @@
-import { Mail } from "lucide-react";
 import { site } from "@/data/site";
-import { Icon } from "./Icon";
 import { WhatsAppLink } from "./links";
 import { Picture } from "./Picture";
 import { QuoteForm } from "./QuoteForm";
@@ -31,7 +29,6 @@ export function Contact({
                 </span>
               </WhatsAppLink>
               <a href={`mailto:${site.email}`}>
-                <Icon as={Mail} />
                 <span>
                   {site.email}
                   <small>Email</small>

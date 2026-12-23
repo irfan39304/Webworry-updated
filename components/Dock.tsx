@@ -5,7 +5,7 @@ export function Dock() {
   return (
     <div className="dock">
       <WhatsAppLink className="btn line">WhatsApp</WhatsAppLink>
-      <QuoteLink arrow={false}>Get a quote</QuoteLink>
+      <QuoteLink>Get a quote</QuoteLink>
     </div>
   );
 }

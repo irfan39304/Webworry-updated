@@ -1,6 +1,4 @@
-import { Minus } from "lucide-react";
-import { CheckList } from "./CheckList";
-import { Icon } from "./Icon";
+import { Points } from "./Points";
 import { QuoteLink } from "./links";
 
 const usual = [
@@ -35,25 +33,18 @@ export function Why() {
             <p className="lead">
               Most small businesses are offered two choices: an agency they
               can’t afford, or a template they have to finish themselves. We set
-              Webworry up as the third.
+              WebWorry up as the third.
             </p>
             <QuoteLink>Get a quote</QuoteLink>
           </div>
           <div className="cmp">
             <div className="a">
               <h3>The usual choice</h3>
-              <ul>
-                {usual.map((item) => (
-                  <li key={item}>
-                    <Icon as={Minus} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <Points items={usual} />
             </div>
             <div className="b">
-              <h3>With Webworry</h3>
-              <CheckList items={withUs} />
+              <h3>With WebWorry</h3>
+              <Points items={withUs} />
             </div>
           </div>
         </div>

@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { services } from "@/data/services";
 import { site, whatsappUrl } from "@/data/site";
-import { Icon } from "./Icon";
+import { Picture } from "./Picture";
 
 const social = [
-  { name: "LinkedIn", href: site.social.linkedin, icon: Linkedin },
-  { name: "Facebook", href: site.social.facebook, icon: Facebook },
-  { name: "Instagram", href: site.social.instagram, icon: Instagram },
+  { name: "LinkedIn", href: site.social.linkedin },
+  { name: "Facebook", href: site.social.facebook },
+  { name: "Instagram", href: site.social.instagram },
 ];
 
 const company = [
@@ -32,8 +31,8 @@ export function Footer() {
       <div className="w">
         <div className="g">
           <div>
-            <Link className="logo" href="/">
-              {site.name}
+            <Link className="logo" href="/" aria-label={`${site.name} home`}>
+              <Picture name="logo-full" alt="" />
             </Link>
             <p>
               Websites for small businesses, startups and the people running
@@ -44,11 +43,10 @@ export function Footer() {
                 <a
                   key={item.name}
                   href={item.href}
-                  aria-label={item.name}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Icon as={item.icon} />
+                  {item.name}
                 </a>
               ))}
             </div>

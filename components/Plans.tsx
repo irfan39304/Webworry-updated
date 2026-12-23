@@ -1,5 +1,5 @@
 import { packages } from "@/data/packages";
-import { CheckList } from "./CheckList";
+import { Points } from "./Points";
 import { QuoteLink } from "./links";
 
 /** Package cards and the custom quote bar. `heading` is left out on the Pricing page. */
@@ -27,10 +27,9 @@ export function Plans({ heading = true }: { heading?: boolean }) {
                 <p>{plan.summary}</p>
                 <div className="amt">{plan.price}</div>
                 <div className="pg">{plan.pages}</div>
-                <CheckList items={plan.includes} />
+                <Points items={plan.includes} />
                 <QuoteLink
                   className={middle ? "btn" : "btn line"}
-                  arrow={false}
                   package={plan.name}
                 >
                   Choose {plan.name}

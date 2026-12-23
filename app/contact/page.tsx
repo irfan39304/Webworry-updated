@@ -5,7 +5,7 @@ import { pageMetadata } from "@/data/metadata";
 export const metadata: Metadata = pageMetadata(
   "/contact",
   "Contact and quotes",
-  "Get a quote for your website. Fill in a short form or message Webworry on WhatsApp.",
+  "Get a quote for your website. Fill in a short form or message WebWorry on WhatsApp.",
 );
 
 /** The quote form itself sits at the foot of every page, in app/layout.tsx. */

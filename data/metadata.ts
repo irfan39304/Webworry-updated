@@ -23,7 +23,7 @@ export function pageMetadata(
           url: "/og.jpg",
           width: 1200,
           height: 630,
-          alt: "Webworry, websites from $100",
+          alt: "WebWorry, websites from $100",
         },
       ],
     },

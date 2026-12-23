@@ -1,6 +1,6 @@
-# Webworry website
+# WebWorry website
 
-The website for Webworry, a web design business for small businesses and startups.
+The website for WebWorry, a web design business for small businesses and startups.
 Built with Next.js, React and TypeScript. Every page is static, so it can be hosted anywhere.
 
 ## Run it
@@ -31,8 +31,6 @@ Section layouts are in `components/`, pages in `app/`, and styles in `app/global
 
 - Set `NEXT_PUBLIC_SITE_URL` when building if the domain isn't `https://webworry.com`. It is used for
   search and sharing addresses.
-- Replace the plain-text name in `components/Header.tsx` and `components/Footer.tsx`, and
-  `app/icon.svg`, when the final logo is ready.
 
 ## How the quote form works
 
@@ -40,6 +38,9 @@ The form writes a message from the visitor's answers and opens it in WhatsApp, o
 Nothing is stored by the website, so there is no server or database to look after.
 
 ## Images
+
+The logo is `public/images/logo.webp` (header, without the tagline) and `logo-full.webp` (footer). Both
+have white lettering and need a dark background.
 
 The businesses shown in the concept designs are fictional and are labelled as concepts on the site.
 Photographs are from Adobe Stock's free collection.

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/data/metadata";
 export const metadata: Metadata = pageMetadata(
   "/about",
   "About us",
-  "Webworry makes websites for small businesses and startups that need a proper website without an agency-sized bill.",
+  "WebWorry makes websites for small businesses and startups that need a proper website without an agency-sized bill.",
 );
 
 const principles = [
@@ -36,7 +36,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="We make websites for people busy running a business"
-        intro="Webworry designs and builds websites for small businesses and startups across the US."
+        intro="WebWorry designs and builds websites for small businesses and startups across the US."
         actions={
           <>
             <QuoteLink>Get a quote</QuoteLink>
@@ -92,7 +92,6 @@ export default function AboutPage() {
           </ul>
         </div>
       </section>
-      <div className="gap" />
       <Why />
       <Trades />
     </>

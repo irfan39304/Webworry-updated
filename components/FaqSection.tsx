@@ -1,7 +1,5 @@
-import { Plus } from "lucide-react";
 import type { Faq } from "@/data/faqs";
-import { Icon } from "./Icon";
-import { Picture } from "./Picture";
+import { WhatsAppLink } from "./links";
 
 export function FaqSection({ title, items }: { title: string; items: Faq[] }) {
   return (
@@ -9,19 +7,15 @@ export function FaqSection({ title, items }: { title: string; items: Faq[] }) {
       <div className="w">
         <div>
           <h2>{title}</h2>
-          <Picture
-            name="faq"
-            alt="A florist typing on a laptop at her workbench"
-            sizes="500px"
-          />
+          <p className="lead">
+            Anything else? Ask us directly and we’ll answer in plain words.
+          </p>
+          <WhatsAppLink className="btn line">Ask on WhatsApp</WhatsAppLink>
         </div>
         <div>
           {items.map((item, index) => (
             <details key={item.question} open={index === 0}>
-              <summary>
-                {item.question}
-                <Icon as={Plus} />
-              </summary>
+              <summary>{item.question}</summary>
               <p>{item.answer}</p>
             </details>
           ))}

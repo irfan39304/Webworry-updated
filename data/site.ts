@@ -1,9 +1,9 @@
 /** Contact details and links. Change them here and every page updates. */
 export const site = {
-  name: "Webworry",
+  name: "WebWorry",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://webworry.com",
   description:
-    "Webworry designs and builds websites for small businesses and startups across the US. Packages from $100 for 3 to 5 pages.",
+    "WebWorry designs and builds websites for small businesses and startups across the US. Packages from $100 for 3 to 5 pages.",
   email: "hello@webworry.com",
   whatsapp: { display: "+1 225 483 5392", number: "12254835392" },
   social: {

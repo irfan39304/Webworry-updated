@@ -7,13 +7,11 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import { ArrowRight } from "lucide-react";
 import type { ImageName } from "@/data/images";
 import { priceOf } from "@/data/packages";
 import { concepts } from "@/data/work";
-import { CheckList } from "./CheckList";
+import { Points } from "./Points";
 import { Devices, LAPTOP_SIZES } from "./Devices";
-import { Icon } from "./Icon";
 import { imageSources } from "./Picture";
 
 const preload = (name: ImageName) => {
@@ -72,7 +70,7 @@ export function WorkTabs() {
             </p>
           </div>
           <Link className="btn line" href="/work">
-            See all concepts <Icon as={ArrowRight} className="go" />
+            See all concepts
           </Link>
         </div>
         <div
@@ -107,7 +105,7 @@ export function WorkTabs() {
           <div className="tx">
             <h3>{concept.title}</h3>
             <p>{concept.summary}</p>
-            <CheckList className="ck" items={concept.points} />
+            <Points items={concept.points} />
             <p className="fit">
               A site like this fits our{" "}
               <Link href="/pricing">
@@ -126,7 +124,7 @@ export function WorkTabs() {
 export function ConceptNote() {
   return (
     <p className="note">
-      These are concept designs made by Webworry to show our approach. The
+      These are concept designs made by WebWorry to show our approach. The
       businesses are fictional.
     </p>
   );

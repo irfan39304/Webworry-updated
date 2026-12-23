@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
-import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { Plans } from "@/components/Plans";
 import { pricingFaqs } from "@/data/faqs";
@@ -50,10 +48,7 @@ export default function PricingPage() {
                       {typeof value === "string" ? (
                         value
                       ) : value ? (
-                        <>
-                          <Icon as={Check} />
-                          <span className="sr">Included</span>
-                        </>
+                        "Yes"
                       ) : (
                         <span className="no">
                           <span aria-hidden="true">–</span>

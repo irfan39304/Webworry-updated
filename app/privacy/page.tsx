@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = pageMetadata(
   "/privacy",
   "Privacy",
-  "What happens to the details you share with Webworry through this website.",
+  "What happens to the details you share with WebWorry through this website.",
 );
 
 export default function PrivacyPage() {

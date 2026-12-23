@@ -12,11 +12,11 @@ export function Process() {
         <ol className="steps">
           <li>
             <figure>
-              <div className="chat">
-                <span>Hi! I run a flower shop and need a website.</span>
-                <span>People should be able to order bouquets.</span>
-                <span>Great, how many pages do you have in mind?</span>
-              </div>
+              <Picture
+                name="faq"
+                alt="A florist typing on a laptop at her workbench"
+                sizes="320px"
+              />
             </figure>
             <h3>Tell us about it</h3>
             <p>
@@ -25,17 +25,11 @@ export function Process() {
           </li>
           <li>
             <figure>
-              <div className="wire" aria-hidden="true">
-                <i />
-                <div className="p">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <i />
-                <i />
-                <i />
-              </div>
+              <Picture
+                name="planning"
+                alt="Hands on a laptop beside printed plans"
+                sizes="320px"
+              />
             </figure>
             <h3>Agree the plan</h3>
             <p>

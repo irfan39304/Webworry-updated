@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, MessageCircle } from "lucide-react";
 import { packages } from "@/data/packages";
 import { site, whatsappUrl } from "@/data/site";
-import { Icon } from "./Icon";
 import { QUOTE_EVENT, type QuoteRequest } from "./links";
 
 const businessTypes = [
@@ -85,7 +83,7 @@ export function QuoteForm() {
       return;
     }
     const lines = [
-      "Hi Webworry, I'd like a quote.",
+      "Hi WebWorry, I'd like a quote.",
       `Name: ${values.name.trim()}`,
       `Reach me at: ${values.reach.trim()}`,
       `Business: ${values.type}`,
@@ -179,7 +177,7 @@ export function QuoteForm() {
         </p>
       )}
       <button className="btn f" type="submit">
-        Continue <Icon as={ArrowRight} className="go" />
+        Continue
       </button>
       {message && (
         <div className="done" role="status">
@@ -194,7 +192,8 @@ export function QuoteForm() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Icon as={MessageCircle} /> Open in WhatsApp
+            {" "}
+            Open in WhatsApp
           </a>
           <a
             className="alt"

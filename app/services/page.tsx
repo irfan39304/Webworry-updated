@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { CheckList } from "@/components/CheckList";
-import { Icon } from "@/components/Icon";
+import { Points } from "@/components/Points";
 import { QuoteLink, WhatsAppLink } from "@/components/links";
 import { PageHero } from "@/components/PageHero";
 import { Picture } from "@/components/Picture";
@@ -53,15 +52,10 @@ export default function ServicesPage() {
             {group.slugs.map(serviceBySlug).map((service) => (
               <article className="srv" id={service.slug} key={service.slug}>
                 <div>
-                  <h3>
-                    <span className="ic">
-                      <Icon as={service.icon} />
-                    </span>
-                    {service.title}
-                  </h3>
+                  <h3>{service.title}</h3>
                   <p>{service.detail}</p>
                 </div>
-                <CheckList className="ck" items={service.points} />
+                <Points items={service.points} />
                 <aside>
                   <b>Good for</b>
                   {service.goodFor}

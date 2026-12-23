@@ -11,7 +11,7 @@ import { site } from "@/data/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Webworry", template: "%s | Webworry" },
+  title: { default: "WebWorry", template: "%s | WebWorry" },
   description: site.description,
 };
 
