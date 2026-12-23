@@ -9,7 +9,7 @@ Built with Next.js, React and TypeScript. Every page is static, so it can be hos
 npm install
 npm run dev        # work on it at http://localhost:3000
 npm run build      # creates the finished website in out/
-npm run preview    # serves out/ locally
+npm run preview    # serves out/ at http://localhost:3100
 npm run typecheck
 npm run format
 ```
