@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { PageHero } from "@/components/PageHero";
+import { JsonLd } from "@/components/JsonLd";
 import { Plans } from "@/components/Plans";
 import { pricingFaqs } from "@/data/faqs";
 import { pageMetadata } from "@/data/metadata";
+import { packagesData } from "@/data/structured";
 import { comparison, packages } from "@/data/packages";
 
 export const metadata: Metadata = pageMetadata(
   "/pricing",
-  "Website packages and prices",
-  "Website packages at $100, $249 and $499, chosen by the number of pages you need. Domain and hosting are paid separately.",
+  "Website Design Packages and Prices",
+  "Website design packages at $100, $249 and $499, priced by the number of pages. See what each includes and what you pay for separately.",
 );
 
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={packagesData} />
       <PageHero
+        crumbs={[{ href: "/pricing", label: "Pricing" }]}
         className="tall"
-        title="Pick by pages. Know the price."
+        title="Website design packages, priced by pages"
         intro="Three fixed packages for most small businesses, and a custom quote for anything bigger."
       />
       <Plans heading={false} />
@@ -85,6 +90,14 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+
+      <p className="w readmore">
+        Comparing options? Read our guide to{" "}
+        <Link href="/guides/small-business-website-cost">
+          what a small business website costs
+        </Link>
+        .
+      </p>
 
       <FaqSection title="Questions about price" items={pricingFaqs} />
     </>

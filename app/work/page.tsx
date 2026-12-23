@@ -11,16 +11,17 @@ import { concepts } from "@/data/work";
 
 export const metadata: Metadata = pageMetadata(
   "/work",
-  "Concept website designs",
-  "Eight concept website designs for a restaurant, florist, clinic, law firm, barber, online store, startup and furniture workshop.",
+  "Small Business Website Examples",
+  "Eight small business website examples we designed: a restaurant, florist, clinic, law firm, barber, online store, startup and furniture workshop.",
 );
 
 export default function WorkPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ href: "/work", label: "Work" }]}
         title="Eight businesses, eight different websites"
-        intro="These are concept designs we made to show how we think. The businesses are fictional. The approach is what you’d get."
+        intro="Small business website examples, as concept designs we made to show how we think. The businesses are fictional. The approach is what you’d get."
         actions={<QuoteLink>Ask about yours</QuoteLink>}
         visual={
           <div className="stack">

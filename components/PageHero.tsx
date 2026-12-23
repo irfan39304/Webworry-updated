@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 
 type Props = {
   title: string;
@@ -9,6 +10,8 @@ type Props = {
   visual?: ReactNode;
   /** Shown behind the text, bleeding off the right-hand side. */
   photo?: ReactNode;
+  /** Pages between Home and this one, ending with this page. */
+  crumbs?: Crumb[];
   className?: string;
 };
 
@@ -18,6 +21,7 @@ export function PageHero({
   actions,
   visual,
   photo,
+  crumbs,
   className = "",
 }: Props) {
   const plain = !visual && !photo;
@@ -26,6 +30,7 @@ export function PageHero({
       {photo && <div className="photo">{photo}</div>}
       <div className="w">
         <div>
+          {crumbs && <Breadcrumbs items={crumbs} />}
           <h1>{title}</h1>
           <p className="in">{intro}</p>
           {actions && <div className="acts">{actions}</div>}

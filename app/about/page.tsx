@@ -8,8 +8,8 @@ import { pageMetadata } from "@/data/metadata";
 
 export const metadata: Metadata = pageMetadata(
   "/about",
-  "About us",
-  "WebWorry makes websites for small businesses and startups that need a proper website without an agency-sized bill.",
+  "About WebWorry, Small Business Web Designers",
+  "WebWorry makes websites for small businesses and startups across the US that need a proper website without an agency-sized bill.",
 );
 
 const principles = [
@@ -35,8 +35,9 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ href: "/about", label: "About" }]}
         title="We make websites for people busy running a business"
-        intro="WebWorry designs and builds websites for small businesses and startups across the US."
+        intro="WebWorry designs and builds websites for small businesses and startups across the US, and for clients anywhere else who like how we work."
         actions={
           <>
             <QuoteLink>Get a quote</QuoteLink>

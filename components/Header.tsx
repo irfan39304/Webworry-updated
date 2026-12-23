@@ -83,7 +83,7 @@ export function Header() {
           aria-label={`${site.name} home`}
           onClick={close}
         >
-          <Picture name="logo" alt="" priority />
+          <Picture name="logo" alt="" sizes="206px" priority />
         </Link>
         <nav aria-label="Main">
           <ul className="nav">
@@ -129,7 +129,7 @@ export function Header() {
           {services.map((service) => (
             <Link
               key={service.slug}
-              href={`/services#${service.slug}`}
+              href={`/services/${service.slug}`}
               onClick={close}
             >
               {service.title}

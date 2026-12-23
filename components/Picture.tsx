@@ -28,7 +28,7 @@ export function Picture({
   name,
   alt,
   priority,
-  sizes = "100vw",
+  sizes = name.endsWith("-phone") ? "200px" : "100vw",
   ...rest
 }: Props) {
   const { width, height } = images[name];

@@ -26,7 +26,7 @@ body {
   background: #fff;
   color: var(--ink);
   font:
-    17px/1.55 "Red Hat Text Variable",
+    17px/1.55 var(--font-text),
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -55,7 +55,7 @@ h1,
 h2,
 h3,
 .disp {
-  font-family: "Red Hat Display Variable", system-ui, sans-serif;
+  font-family: var(--font-display), system-ui, sans-serif;
   font-weight: 600;
   letter-spacing: -0.022em;
   line-height: 1.08;
@@ -147,7 +147,7 @@ button {
 }
 .logo {
   font:
-    700 27px/1 "Red Hat Display Variable",
+    700 27px/1 var(--font-display),
     sans-serif;
   letter-spacing: -0.04em;
 }
@@ -409,7 +409,7 @@ h1,
 .who b {
   display: block;
   font:
-    600 20px/1.25 "Red Hat Display Variable",
+    600 20px/1.25 var(--font-display),
     sans-serif;
   color: #fff;
   margin-bottom: 3px;
@@ -470,7 +470,7 @@ h1,
   gap: 11px;
   padding-right: 46px;
   font:
-    600 20px "Red Hat Display Variable",
+    600 20px var(--font-display),
     sans-serif;
   color: #3a4258;
   white-space: nowrap;
@@ -717,7 +717,7 @@ h1,
 }
 .nums dt {
   font:
-    500 clamp(34px, 3.3vw, 46px)/1 "Red Hat Display Variable",
+    500 clamp(34px, 3.3vw, 46px)/1 var(--font-display),
     sans-serif;
   letter-spacing: -0.03em;
   margin-bottom: 12px;
@@ -801,7 +801,7 @@ h1,
 }
 .plan .amt {
   font:
-    500 68px/1 "Red Hat Display Variable",
+    500 68px/1 var(--font-display),
     sans-serif;
   letter-spacing: -0.045em;
 }
@@ -886,7 +886,7 @@ h1,
   align-items: center;
   padding: 22px 0;
   font:
-    600 20px/1.3 "Red Hat Display Variable",
+    600 20px/1.3 var(--font-display),
     sans-serif;
 }
 .faq summary::-webkit-details-marker {
@@ -978,7 +978,7 @@ select,
 textarea {
   width: 100%;
   font:
-    16px/1.4 "Red Hat Text Variable",
+    16px/1.4 var(--font-text),
     sans-serif;
   color: var(--ink);
   background: #fff;
@@ -1052,7 +1052,7 @@ legend {
 .pick b {
   display: block;
   font:
-    600 18px "Red Hat Display Variable",
+    600 18px var(--font-display),
     sans-serif;
 }
 .pick input:checked + span {
@@ -1198,7 +1198,7 @@ footer a:hover {
     padding: 17px 0;
     border-bottom: 1px solid var(--line);
     font:
-      600 25px/1.2 "Red Hat Display Variable",
+      600 25px/1.2 var(--font-display),
       sans-serif;
   }
   .sheet p {
@@ -1878,14 +1878,14 @@ footer a:hover {
 }
 .tbl thead th {
   font:
-    600 21px "Red Hat Display Variable",
+    600 21px var(--font-display),
     sans-serif;
   border-bottom: 2px solid var(--ink);
 }
 .tbl thead span {
   display: block;
   font:
-    500 16px "Red Hat Text Variable",
+    500 16px var(--font-text),
     sans-serif;
   color: var(--mute);
 }
@@ -2680,5 +2680,258 @@ footer .logo img {
   }
   .faq .lead {
     margin: 10px 0 16px;
+  }
+}
+
+/* breadcrumbs */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 0;
+  margin-bottom: 18px;
+  font-size: 15px;
+  color: #cfd7ec;
+}
+.crumbs li + li::before {
+  content: "/";
+  margin: 0 10px;
+  color: #8494c2;
+}
+.crumbs a {
+  display: inline-block;
+  padding: 5px 0;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* single service pages */
+.shot {
+  align-self: end;
+  margin-bottom: -64px;
+}
+.shot img {
+  border: 8px solid #0b1024;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+.detail,
+.eg,
+.rel {
+  padding-top: 72px;
+}
+.detail .g {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 88px;
+  align-items: start;
+}
+.detail .g > div {
+  display: grid;
+  gap: 40px;
+}
+.detail .g > div h2 {
+  margin-bottom: 14px;
+  font-size: 32px;
+}
+.detail .g > div p {
+  max-width: 660px;
+  color: #343b4e;
+  font-size: 19px;
+}
+.detail aside {
+  padding: 32px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+.detail aside h2 {
+  margin-bottom: 18px;
+  font-size: 25px;
+}
+.detail aside h3 {
+  margin: 26px 0 8px;
+  font-size: 19px;
+}
+.detail aside p {
+  font-size: 16px;
+}
+.detail aside a,
+.readmore a {
+  color: var(--act);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.detail aside a {
+  display: inline-block;
+  color: var(--act2);
+  padding: 8px 0;
+}
+.eg h2,
+.rel h2 {
+  margin-bottom: 28px;
+}
+.eg ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.eg img {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.eg h3 {
+  margin: 18px 0 6px;
+  font-size: 23px;
+}
+.eg li p {
+  color: var(--mute);
+}
+.rel ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.rel a {
+  display: block;
+  height: 100%;
+  padding-top: 18px;
+  border-top: 1px solid #c9cdd7;
+}
+.rel h3 {
+  margin-bottom: 6px;
+  font-size: 21px;
+}
+.rel p {
+  color: var(--mute);
+}
+.eg a:hover h3,
+.rel a:hover h3,
+.srv h3 a:hover {
+  color: var(--act);
+}
+.readmore {
+  padding-top: 40px;
+}
+
+/* guides */
+.guidewrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 88px;
+  align-items: start;
+}
+.guidewrap aside {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 12px;
+  margin-top: 64px;
+  padding: 32px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+.guidewrap aside h2 {
+  font-size: 25px;
+}
+.guidewrap aside li {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.guidewrap aside b {
+  min-width: 64px;
+  font-size: 22px;
+}
+.guidewrap aside p {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+.guide {
+  font-size: 18px;
+}
+.guide h2 {
+  margin-top: 28px;
+}
+.guide ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+.guide li {
+  padding: 5px 0;
+}
+.guide small {
+  color: var(--mute);
+  font-size: 15px;
+}
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.guide th,
+.guide td {
+  padding: 14px 14px 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.guide thead th {
+  border-bottom: 2px solid var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .detail .g,
+  .guidewrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .guidewrap aside {
+    position: static;
+    margin: 0 0 24px;
+  }
+}
+@media (max-width: 700px) {
+  .shot {
+    margin-bottom: -44px;
+  }
+  .detail,
+  .eg,
+  .rel {
+    padding-top: 46px;
+  }
+  .detail .g {
+    gap: 34px;
+  }
+  .detail .g > div {
+    gap: 28px;
+  }
+  .detail .g > div h2 {
+    margin-bottom: 8px;
+    font-size: 26px;
+  }
+  .detail .g > div p {
+    font-size: 17px;
+  }
+  .detail aside {
+    padding: 24px;
+  }
+  .eg ul,
+  .rel ul {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .guide {
+    font-size: 17px;
+  }
+  .guide table {
+    font-size: 15px;
+  }
+  .crumbs ol {
+    margin-bottom: 12px;
   }
 }

@@ -10,7 +10,7 @@ export function Plans({ heading = true }: { heading?: boolean }) {
         {heading && (
           <div className="hd">
             <div>
-              <h2>Clear prices, before you ask</h2>
+              <h2>Website design packages with clear prices</h2>
               <p className="lead">
                 Choose by the number of pages you need. Domain and hosting are
                 separate costs that you pay directly.

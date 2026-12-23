@@ -13,6 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero
+        crumbs={[{ href: "/privacy", label: "Privacy" }]}
         title="Privacy"
         intro="What this website does, and doesn’t do, with your information."
       />

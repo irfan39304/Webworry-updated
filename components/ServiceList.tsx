@@ -19,7 +19,7 @@ export function ServiceList() {
         <ul>
           {services.map((service) => (
             <li key={service.slug}>
-              <Link href={`/services#${service.slug}`}>
+              <Link href={`/services/${service.slug}`}>
                 <h3>{service.title}</h3>
                 <p>{service.summary}</p>
               </Link>

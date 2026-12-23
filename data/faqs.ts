@@ -26,6 +26,11 @@ export const homeFaqs: Faq[] = [
     answer:
       "We’ll prepare a custom quote. The same goes for larger stores and special features.",
   },
+  {
+    question: "Do you work with businesses outside the US?",
+    answer:
+      "Yes. Most of our work is aimed at businesses in the US, but we take on clients anywhere. We work online and over WhatsApp, so distance isn’t a problem.",
+  },
 ];
 
 export const pricingFaqs: Faq[] = [

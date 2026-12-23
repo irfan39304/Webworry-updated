@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Points } from "@/components/Points";
 import { QuoteLink, WhatsAppLink } from "@/components/links";
 import { PageHero } from "@/components/PageHero";
@@ -9,15 +10,22 @@ import { serviceBySlug, serviceGroups } from "@/data/services";
 
 export const metadata: Metadata = pageMetadata(
   "/services",
-  "Website design services",
-  "Business websites, online stores, booking pages, startup launches, redesigns and repairs for small businesses across the US.",
+  "Website Design Services for Small Business",
+  "Website design services for small businesses and startups: new websites, online stores, booking pages, redesigns, repairs and SEO setup, from $100.",
 );
+
+/** Keeps names like Google capitalised in the middle of a sentence. */
+const lowerFirst = (title: string) =>
+  title.startsWith("Google")
+    ? title
+    : title.charAt(0).toLowerCase() + title.slice(1);
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
-        title="A website that does a job for your business"
+        crumbs={[{ href: "/services", label: "Services" }]}
+        title="Website design services for small businesses"
         intro="Start from nothing, add what’s missing, or fix what you have. Every service is priced before the work begins."
         actions={
           <>
@@ -50,22 +58,23 @@ export default function ServicesPage() {
           <section className="group" key={group.title}>
             <h2>{group.title}</h2>
             {group.slugs.map(serviceBySlug).map((service) => (
-              <article className="srv" id={service.slug} key={service.slug}>
+              <article className="srv" key={service.slug}>
                 <div>
-                  <h3>{service.title}</h3>
-                  <p>{service.detail}</p>
+                  <h3>
+                    <Link href={`/services/${service.slug}`}>
+                      {service.title}
+                    </Link>
+                  </h3>
+                  <p>{service.intro}</p>
                 </div>
                 <Points items={service.points} />
                 <aside>
                   <b>Good for</b>
                   {service.goodFor}
                   <br />
-                  <QuoteLink
-                    className="ask"
-                    note={`I'm interested in: ${service.title}. `}
-                  >
-                    Ask about this
-                  </QuoteLink>
+                  <Link className="ask" href={`/services/${service.slug}`}>
+                    More about {lowerFirst(service.title)}
+                  </Link>
                 </aside>
               </article>
             ))}

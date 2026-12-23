@@ -15,7 +15,11 @@ import { Devices, LAPTOP_SIZES } from "./Devices";
 import { imageSources } from "./Picture";
 
 const preload = (name: ImageName) => {
-  const { src, sizes = "", srcSet = "" } = imageSources(name, LAPTOP_SIZES);
+  const {
+    src,
+    sizes = "",
+    srcSet = "",
+  } = imageSources(name, name.endsWith("-phone") ? "200px" : LAPTOP_SIZES);
   const image = new Image();
   image.sizes = sizes;
   image.srcset = srcSet;

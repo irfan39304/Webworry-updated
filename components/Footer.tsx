@@ -13,16 +13,17 @@ const company = [
   { href: "/work", label: "Work" },
   { href: "/#process", label: "Process" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/guides/small-business-website-cost", label: "Website cost guide" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
 ];
 
 const listed = [
-  "business-websites",
-  "online-stores",
-  "bookings",
-  "startup-launches",
-  "redesigns",
+  "small-business-websites",
+  "ecommerce-website-design",
+  "startup-website-design",
+  "website-redesign",
+  "website-repairs-and-updates",
 ];
 
 export function Footer() {
@@ -32,7 +33,7 @@ export function Footer() {
         <div className="g">
           <div>
             <Link className="logo" href="/" aria-label={`${site.name} home`}>
-              <Picture name="logo-full" alt="" />
+              <Picture name="logo-full" alt="" sizes="330px" />
             </Link>
             <p>
               Websites for small businesses, startups and the people running
@@ -58,7 +59,7 @@ export function Footer() {
                 .filter((service) => listed.includes(service.slug))
                 .map((service) => (
                   <li key={service.slug}>
-                    <Link href={`/services#${service.slug}`}>
+                    <Link href={`/services/${service.slug}`}>
                       {service.title}
                     </Link>
                   </li>

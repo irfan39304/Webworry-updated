@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FaqSection } from "@/components/FaqSection";
 import { Hero } from "@/components/Hero";
+import { JsonLd } from "@/components/JsonLd";
 import { Plans } from "@/components/Plans";
 import { Process } from "@/components/Process";
 import { ServiceList } from "@/components/ServiceList";
@@ -9,9 +10,10 @@ import { Why } from "@/components/Why";
 import { WorkTabs } from "@/components/WorkTabs";
 import { homeFaqs } from "@/data/faqs";
 import { pageMetadata } from "@/data/metadata";
+import { homeData } from "@/data/structured";
 import { site } from "@/data/site";
 
-const title = "WebWorry | Websites for small businesses and startups";
+const title = "Small Business Website Design from $100 | WebWorry";
 
 export const metadata: Metadata = {
   ...pageMetadata("/", title, site.description),
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeData} />
       <Hero />
       <Trades />
       <WorkTabs />
